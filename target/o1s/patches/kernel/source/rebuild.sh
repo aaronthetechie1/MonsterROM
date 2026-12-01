@@ -40,7 +40,7 @@ export PLATFORM_VERSION=12
 export ANDROID_MAJOR_VERSION=s
 export TARGET_SOC=universal2100
 export LOCALVERSION= KBUILD_BUILD_USER=MonsterROM KBUILD_BUILD_HOST=o1s KBUILD_BUILD_VERSION=1
-KBUILD_BUILD_TIMESTAMP="$(date -u -d "@$(git show -s --format=%ct HEAD)" '+%Y-%m-%d %T UTC')"
+KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -u -d "@$(git show -s --format=%ct HEAD)" '+%a %b %e %T UTC %Y')"
 export KBUILD_BUILD_TIMESTAMP
 
 ARGS=(
