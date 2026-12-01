@@ -4,9 +4,9 @@ The standalone Java root service inherits Android's syscall filter. Use
 the existing empty-overlay fallback for this process when loading base
 framework assets. Regular zygote idmap creation retains its original path.
 
-diff --git a/smali_classes4/com/android/internal/content/om/OverlayConfig.smali b/smali_classes4/com/android/internal/content/om/OverlayConfig.smali
---- a/smali_classes4/com/android/internal/content/om/OverlayConfig.smali
-+++ b/smali_classes4/com/android/internal/content/om/OverlayConfig.smali
+diff --git a/smali_classes7/com/android/internal/content/om/OverlayConfig.smali b/smali_classes7/com/android/internal/content/om/OverlayConfig.smali
+--- a/smali_classes7/com/android/internal/content/om/OverlayConfig.smali
++++ b/smali_classes7/com/android/internal/content/om/OverlayConfig.smali
 @@ -1407,8 +1407,37 @@
  
      const/4 v2, 0x0
