@@ -113,3 +113,15 @@ diff --git a/res/values/arrays.xml b/res/values/arrays.xml
          <item>@string/sequenceitem_osmosis_message_app_data_notice</item>
          <item>@string/sequenceitem_notice</item>
          <item>@string/sequenceitem_disclaimer</item>
+
+diff --git a/res/layout/notice_activity.xml b/res/layout/notice_activity.xml
+--- a/res/layout/notice_activity.xml
++++ b/res/layout/notice_activity.xml
+@@ -2,5 +2,6 @@
+ <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+     <LinearLayout android:orientation="vertical" android:id="@id/tips_notice_layout" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp">
++        <ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" android:layout_marginBottom="16.0dp" android:adjustViewBounds="true" android:src="@drawable/suw_img_tips" />
+         <TextView android:textStyle="bold" android:id="@id/notice_description" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/ssw_notice_title_description_padding_top" android:layout_marginBottom="@dimen/ssw_notice_description_text_margin_bottom" android:layout_marginStart="@dimen/ssw_notice_title_description_padding_start" style="@style/ssw_notice_description_text_style" />
+     </LinearLayout>
+ </LinearLayout>
