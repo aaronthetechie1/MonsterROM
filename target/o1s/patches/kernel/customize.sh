@@ -33,6 +33,10 @@ for line in load_path.read_text().splitlines():
         out.append(line)
     elif name == "qbt2000_spidev.ko" and "fp_qbt2000.ko" in existing:
         out.append("fp_qbt2000.ko")
+    elif name == "dhd.ko" and "dhd_bcm4375.ko" in existing:
+        out.append("dhd_bcm4375.ko")
+if "dhd_bcm4375.ko" in existing and "dhd_bcm4375.ko" not in [pathlib.Path(x).name for x in out]:
+    out.append("dhd_bcm4375.ko")
 load_path.write_text("\n".join(out) + "\n")
 EOF
     mkdir -p "$VB_DIR/dep/lib/modules/5.4.305"
