@@ -14,4 +14,18 @@
     <string name="monsterrom_hma_save_error">Unable to save your app visibility choice.</string>
     <string name="monsterrom_hma_load_error">Unable to load your installed apps.</string>
     <string name="unica_boot_sound_title">Play boot sound effect</string>
+    <string name="keywords_unica_settings">MonsterROM_NEXT Settings</string>
+    <string name="menu_key_unica_top_settings">top_level_monsterrom</string>
+    <string name="unica_rom_version_title">ROM version</string>
+    <string name="unica_developer_name_title">Developer</string>
+    <string name="unica_ui_settings_title">UI settings</string>
+    <string name="unica_spoof_settings_title">Spoof settings</string>
+    <string name="unica_extra_settings_title">Extra settings</string>
+    <string name="unica_hma_summary">Prevent apps from detecting other installed apps.</string>
+    <string name="unica_menu_reboot_title">Reboot options</string>
+    <string name="unica_menu_item_reboot_title">Reboot</string>
+    <string name="unica_menu_item_reboot_recovery_title">Reboot to Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Reboot to Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Reboot to Download</string>
+    <string name="unica_updates_title">MonsterROM Updates</string>
 </resources>
