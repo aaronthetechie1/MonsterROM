@@ -62,14 +62,13 @@ while IFS= read -r -d '' FILE; do
     install -D -m 644 "$FILE" "apps/$REL"
 done < <(find mount -type f -name '*.apk' -print0)
 java -Xmx512m -classpath "$SIGNER_CLASSES:$TOOLS_DIR/bin/signapk.jar" PlatformSigner \
-    "$FW_DIR/SM-S947B_EUX/system/system/framework/framework-res.apk" "$PLATFORM_CERT" "$PLATFORM_KEY" "$TMP/apps"
-COUNT=0
+    "$FW_DIR/SM-S947B_EUX/system/system/framework/framework-res.apk" "$PLATFORM_CERT" "$PLATFORM_KEY" "$TMP/apps" | tee "$TMP/signer.log"
+COUNT="$(grep -c '^Signed .*\.apk$' "$TMP/signer.log" || true)"
 while IFS= read -r -d '' FILE; do
     REL="${FILE#apps/}"
     if ! cmp -s "$FILE" "mount/$REL"; then
         sudo tee "mount/$REL" < "$FILE" > /dev/null
         cmp "$FILE" "mount/$REL"
-        COUNT=$((COUNT + 1))
     fi
 done < <(find apps -type f -name '*.apk' -print0)
 [ "$COUNT" -eq "$EXPECTED" ] || { echo "Unexpected platform APK count in $MODULE: $COUNT" >&2; exit 1; }

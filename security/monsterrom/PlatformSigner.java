@@ -68,7 +68,7 @@ public class PlatformSigner {
         }
         String digest = HEX.formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(current.get(0).getEncoded()));
-        if (!isPlatformSource(digest)) {
+        if (!isPlatformSource(digest) && !current.get(0).equals(local)) {
             return false;
         }
         Path output = Files.createTempFile(apk.getParent(), ".monsterrom-", ".tmp");
