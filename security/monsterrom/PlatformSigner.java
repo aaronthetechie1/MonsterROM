@@ -42,13 +42,16 @@ public class PlatformSigner {
     // certificate before the real AOSP platform pair was restored. Migrate
     // those APKs as well instead of leaving a second platform signer behind.
     private static final String ALTERNATE_TEST = "a40da80a59d170caa950cf15c18c454d47a39b26989d8b640ecd745ba71bf5dc";
+    // SamsungContactsProvider and the rest of android.uid.shared use this shared certificate.
+    private static final String SAMSUNG_SHARED = "32c332b4ad0f837cda2e2b342974aea5d5708616dc40c9fbad665ab338cbea36";
     private static final Path SOUND_ASSISTANT_APK =
             Path.of("system", "system", "priv-app", "SoundAssistant", "SoundAssistant.apk");
     private static final HexFormat HEX = HexFormat.of();
 
     static boolean isPlatformSource(String digest) {
-        return digest.equals(SAMSUNG) || digest.equals(LEGACY_MONSTERROM) ||
-                digest.equals(AOSP_PLATFORM) || digest.equals(ALTERNATE_TEST);
+        return digest.equals(SAMSUNG) || digest.equals(SAMSUNG_SHARED) ||
+                digest.equals(LEGACY_MONSTERROM) || digest.equals(AOSP_PLATFORM) ||
+                digest.equals(ALTERNATE_TEST);
     }
 
     private static List<X509Certificate> verify(Path apk) throws Exception {

@@ -173,4 +173,27 @@ helper.write_text(pattern.sub(new_method, src, count=1))
 EOF
 fi
 
+if [ -f "$WORK_DIR/system/system/priv-app/SamsungContactsProvider/SamsungContactsProvider.apk" ]; then
+    LOG "- Allowing MonsterROM platform signature in SamsungContactsProvider secCall"
+    DECODE_APK "system" "system/priv-app/SamsungContactsProvider/SamsungContactsProvider.apk"
+    python3 - "$SRC_DIR/security/aosp_platform.x509.pem" "$APKTOOL_DIR/system/priv-app/SamsungContactsProvider/SamsungContactsProvider.apk" << 'EOF'
+import hashlib, subprocess, sys
+from pathlib import Path
+
+cert_pem, scp_dir = Path(sys.argv[1]), Path(sys.argv[2])
+der = subprocess.run(["openssl", "x509", "-in", str(cert_pem), "-outform", "DER"], capture_output=True, check=True).stdout
+cert_sha256 = hashlib.sha256(der).hexdigest()
+
+needle = '    const-string v1, "32c332b4ad0f837cda2e2b342974aea5d5708616dc40c9fbad665ab338cbea36"\n\n    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z'
+matches = [p for p in scp_dir.glob("smali*/**/*.smali") if "32c332b4ad0f837cda2e2b342974aea5d5708616dc40c9fbad665ab338cbea36" in p.read_text(errors="ignore")]
+assert len(matches) == 1, f"Expected 1 allowlist file in SamsungContactsProvider, found {len(matches)}"
+target = matches[0]
+src = target.read_text()
+if cert_sha256 not in src:
+    assert needle in src, f"Expected add-list pattern not found in {target}"
+    repl = needle + f'\n\n    const-string v1, "{cert_sha256}"\n\n    invoke-virtual {{v0, v1}}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z'
+    target.write_text(src.replace(needle, repl, 1))
+EOF
+fi
+
 source "$MODPATH/fsverity/customize.sh"
