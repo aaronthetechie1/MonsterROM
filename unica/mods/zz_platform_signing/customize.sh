@@ -41,12 +41,6 @@ fi
 
 java -Xmx1g -classpath "$SIGNER_CLASSES:$TOOLS_DIR/bin/signapk.jar" PlatformSigner \
     "$STOCK_PLATFORM_APK" "$SRC_DIR/security/aosp_platform.x509.pem" "$SRC_DIR/security/aosp_platform.pk8" "$WORK_DIR"
-STOCK_CONTACTS_APK="$FW_DIR/SM-S942B_EUX/system/system/priv-app/SamsungContactsProvider/SamsungContactsProvider.apk"
-if [ -f "$STOCK_CONTACTS_APK" ]; then
-    java -Xmx1g -classpath "$SIGNER_CLASSES:$TOOLS_DIR/bin/signapk.jar" PlatformSigner \
-        "$STOCK_CONTACTS_APK" "$SRC_DIR/security/aosp_platform.x509.pem" "$SRC_DIR/security/aosp_platform.pk8" "$WORK_DIR"
-fi
-unset STOCK_CONTACTS_APK
 rm "$SIGNER_CLASSES/PlatformSigner.class"
 rmdir "$SIGNER_CLASSES"
 unset SIGNER_CLASSES STOCK_PLATFORM_APK
