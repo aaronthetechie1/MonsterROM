@@ -187,10 +187,12 @@ fi
 if [[ "$TARGET_CODENAME" == "t2s" || "$TARGET_CODENAME" == "o1s" ]]; then
     SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_COMMON_CONFIG_DYN_RESOLUTION_CONTROL" --delete
 
-    APPLY_PATCH "system" "system/framework/framework.jar" \
-        "$MODPATH/resolution/framework.jar/0004-Match-the-fixed-resolution-G996B-panel.patch"
-    APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-        "$MODPATH/resolution/SecSettings.apk/0004-Match-the-fixed-resolution-G996B-panel.patch"
+    if $SOURCE_COMMON_SUPPORT_DYN_RESOLUTION_CONTROL; then
+        APPLY_PATCH "system" "system/framework/framework.jar" \
+            "$MODPATH/resolution/framework.jar/0004-Match-the-fixed-resolution-G996B-panel.patch"
+        APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+            "$MODPATH/resolution/SecSettings.apk/0004-Match-the-fixed-resolution-G996B-panel.patch"
+    fi
 
     TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")"
     for FILE in "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/media/"*.spi "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/media/lcd_density.txt"; do
@@ -616,7 +618,7 @@ TARGET_FIRMWARE_PATH="$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" 
 
 if [ ! -f "$FW_DIR/$TARGET_FIRMWARE_PATH/vendor/etc/permissions/android.hardware.strongbox_keystore.xml" ]; then
     SMALI_PATCH "system" "system/framework/framework.jar" \
-        "smali_classes6/com/samsung/android/service/DeviceIDProvisionService/DeviceIDProvisionManager\$DeviceIDProvisionWorker.smali" "return" \
+        "smali_classes7/com/samsung/android/service/DeviceIDProvisionService/DeviceIDProvisionManager\$DeviceIDProvisionWorker.smali" "return" \
         "isSupportStrongboxDeviceID()Z" \
         "false"
 fi
