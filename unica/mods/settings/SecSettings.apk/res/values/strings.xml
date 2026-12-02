@@ -7,14 +7,14 @@
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_vulkan_title">Enable Vulkan renderer</string>
     <string name="unica_vulkan_summary">Use Vulkan to render the interface after restarting.</string>
-    <string name="monsterrom_name" translatable="false">MonsterROM_NEXT</string>
+    <string name="monsterrom_name" translatable="false">Monster-Einstellungen</string>
     <string name="unica_games_spoof_title">Unlock higher FPS in games</string>
     <string name="unica_hma_title">Hide installed apps</string>
     <string name="monsterrom_hma_hint">Check the personal apps to hide from ordinary app queries when this switch is on. Android services, your launcher, device administrators, installers managing their own apps, and apps with full package inventory access keep their usual visibility.</string>
     <string name="monsterrom_hma_save_error">Unable to save your app visibility choice.</string>
     <string name="monsterrom_hma_load_error">Unable to load your installed apps.</string>
     <string name="unica_boot_sound_title">Play boot sound effect</string>
-    <string name="keywords_unica_settings">MonsterROM_NEXT Settings</string>
+    <string name="keywords_unica_settings">Monster-Einstellungen</string>
     <string name="menu_key_unica_top_settings">top_level_monsterrom</string>
     <string name="unica_rom_version_title">ROM version</string>
     <string name="unica_developer_name_title">Developer</string>
