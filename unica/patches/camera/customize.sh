@@ -461,6 +461,63 @@ if "cond_clear_second_done" not in src:
     invoke-static {p0}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;"""
     maker_base.write_text(pattern.sub(replacement, src, count=1))
     print("Patched MakerBase.smali in camera/customize.sh")
+
+# Ensure PreviewAnimationLayerView.onPreviewSnapShotError invokes pending callback (e.g. 64MP resolution switch)
+palv = next(cam_dir.glob("smali*/com/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView.smali"))
+psrc = palv.read_text()
+m_runnable = re.search(
+    r'const-string v0, "onPreviewSnapShotError : ignored, preview animation was cancelled".*?'
+    r'new-instance v0, (L[^;]+;)\s+const/4 v1, 0x1\s+invoke-direct \{v0, p0, v1\}, \1-><init>\(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I\)V.*?'
+    r'(:cond_1\s+const/4 v0, 0x1\s+iput-boolean v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->e:Z.*?\.end method)',
+    psrc,
+    re.S,
+)
+assert m_runnable, "PreviewAnimationLayerView onPreviewSnapShotError block not found"
+runnable_desc = m_runnable.group(1)
+runnable_path = next(cam_dir.glob(f"smali*/{runnable_desc[1:-1]}.smali"))
+m_cb_field = re.search(
+    r'iget-object v\d+, v\d+, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:Lcb/z1;)',
+    psrc,
+)
+assert m_cb_field, "PreviewAnimationLayerView Lcb/z1 callback field not found"
+cb_field = m_cb_field.group(1)
+
+if "const/4 v1, 0x2" not in m_runnable.group(2):
+    old_cond1 = m_runnable.group(2).removesuffix("\n.end method")
+    new_cond1 = (
+        ":cond_1\n"
+        "    const/4 v0, 0x1\n\n"
+        "    iput-boolean v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->e:Z\n\n"
+        f"    new-instance v0, {runnable_desc}\n\n"
+        "    const/4 v1, 0x2\n\n"
+        f"    invoke-direct {{{{v0, p0, v1}}}}, {runnable_desc}-><init>(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I)V\n\n"
+        "    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z\n\n"
+        "    return-void"
+    )
+    palv.write_text(psrc.replace(old_cond1, new_cond1, 1))
+    print("Patched PreviewAnimationLayerView.smali in camera/customize.sh")
+
+rsrc = runnable_path.read_text()
+if ":pswitch_1" not in rsrc:
+    r_pattern = re.compile(
+        r"(\s*:pswitch_data_0\s+\.packed-switch 0x0\s+:pswitch_0\s+)(\.end packed-switch)"
+    )
+    assert r_pattern.search(rsrc), "packed-switch not found in PreviewAnimationLayerView runnable"
+    pswitch1_body = (
+        "    :pswitch_1\n"
+        f"    iget-object p0, p0, {runnable_desc}->b:Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;\n\n"
+        f"    iget-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
+        "    if-eqz v0, :cond_snap_err_done\n\n"
+        "    invoke-interface {v0}, Lcb/z1;->c()V\n\n"
+        "    const/4 v0, 0x0\n\n"
+        f"    iput-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
+        "    :cond_snap_err_done\n"
+        "    return-void\n\n"
+    )
+    rsrc = rsrc.replace("    :pswitch_data_0", pswitch1_body + "    :pswitch_data_0", 1)
+    rsrc = r_pattern.sub(r"\1:pswitch_1\n    \2", rsrc, count=1)
+    runnable_path.write_text(rsrc)
+    print(f"Patched {runnable_path.name} in camera/customize.sh")
 EOF
 fi
 
