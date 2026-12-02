@@ -54,7 +54,7 @@ if [ -f "$SRC_DIR/security/${CERT_PREFIX}_platform.x509.pem" ]; then
 
     if [ -f "$WORK_DIR/system/system/priv-app/AODService_v80/AODService_v80.apk" ]; then
         DECODE_APK "system" "system/priv-app/AODService_v80/AODService_v80.apk"
-        AOD_YO6="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/smali_classes3/aod/yo6.smali"
+        AOD_YO6="$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/smali_classes3/aod/jr6.smali"
         if [ -f "$AOD_YO6" ] && ! grep -q "$CERT_SIGNATURE" "$AOD_YO6"; then
             python3 - "$AOD_YO6" "$CERT_SIGNATURE" << 'PYEOF'
 import pathlib, re, sys
@@ -69,7 +69,7 @@ repl = f"""    :cond_5
 
     invoke-direct {{v4, v5}}, Landroid/content/pm/Signature;-><init>(Ljava/lang/String;)V
 
-    invoke-static {{v4, v3}}, Laod/vn3;->n(Ljava/lang/Object;Ljava/lang/Object;)Z
+    invoke-static {{v4, v3}}, Laod/xp3;->j(Ljava/lang/Object;Ljava/lang/Object;)Z
 
     move-result v4
 
@@ -120,13 +120,13 @@ assert n == 1, f'Expected pattern not found in {p}'
 p.write_text(tn)
 PYEOF
         fi
-        if [ -f "$HB_BASE/smali_classes3/h60/b.smali" ] && ! grep -q "$CERT_SIGNATURE" "$HB_BASE/smali_classes3/h60/b.smali"; then
-            python3 - "$HB_BASE/smali_classes3/h60/b.smali" "$CERT_SIGNATURE" << 'PYEOF'
+        if [ -f "$HB_BASE/smali_classes3/o70/b.smali" ] && ! grep -q "$CERT_SIGNATURE" "$HB_BASE/smali_classes3/o70/b.smali"; then
+            python3 - "$HB_BASE/smali_classes3/o70/b.smali" "$CERT_SIGNATURE" << 'PYEOF'
 import pathlib, re, sys
 p = pathlib.Path(sys.argv[1])
 sig = sys.argv[2]
 t = p.read_text()
-pat = r'    if-eqz v2, :cond_1\s+sget-object p1, Lh60/b;->b:Ltl/b;'
+pat = r'    if-eqz v2, :cond_1\s+sget-object p1, Lo70/b;->b:Lzm/b;'
 repl = f"""    if-nez v2, :cond_valid
 
     new-instance v3, Landroid/content/pm/Signature;
@@ -144,7 +144,7 @@ repl = f"""    if-nez v2, :cond_valid
     if-eqz v2, :cond_1
 
     :cond_valid
-    sget-object p1, Lh60/b;->b:Ltl/b;"""
+    sget-object p1, Lo70/b;->b:Lzm/b;"""
 tn, n = re.subn(pat, repl, t, count=1)
 assert n == 1, f'Expected pattern not found in {p}'
 p.write_text(tn)

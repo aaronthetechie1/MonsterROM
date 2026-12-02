@@ -2,7 +2,7 @@ if [[ "$TARGET_CODENAME" != "t2s" && "$TARGET_CODENAME" != "o1s" ]]; then
     return 0
 fi
 
-STOCK_PLATFORM_APK="$FW_DIR/SM-S947B_EUX/system/system/framework/framework-res.apk"
+STOCK_PLATFORM_APK="$FW_DIR/SM-S942B_EUX/system/system/framework/framework-res.apk"
 SIGNER_CLASSES="$(mktemp -d "$OUT_DIR/platform-signer.XXXXXX")"
 javac -classpath "$TOOLS_DIR/bin/signapk.jar" -d "$SIGNER_CLASSES" "$SRC_DIR/security/monsterrom/PlatformSigner.java"
 "$SRC_DIR/security/monsterrom/prepare-apex-keys.sh"
@@ -49,7 +49,7 @@ unset SIGNER_CLASSES STOCK_PLATFORM_APK
 if [ -f "$WORK_DIR/system/system/priv-app/SamsungAccount/SamsungAccount.apk" ]; then
     LOG "- Patching SamsungAccount to report stock platform signature to Samsung servers"
     DECODE_APK "system" "system/priv-app/SamsungAccount/SamsungAccount.apk"
-    python3 - "$FW_DIR/SM-S947B_EUX/system/system/framework/framework-res.apk" "$APKTOOL_DIR/system/priv-app/SamsungAccount/SamsungAccount.apk" << 'EOF'
+    python3 - "$FW_DIR/SM-S942B_EUX/system/system/framework/framework-res.apk" "$APKTOOL_DIR/system/priv-app/SamsungAccount/SamsungAccount.apk" << 'EOF'
 import subprocess, sys, zipfile
 from pathlib import Path
 
