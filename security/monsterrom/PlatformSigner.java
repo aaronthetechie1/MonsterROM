@@ -48,10 +48,13 @@ public class PlatformSigner {
             Path.of("system", "system", "priv-app", "SoundAssistant", "SoundAssistant.apk");
     private static final HexFormat HEX = HexFormat.of();
 
+    static boolean isPlatformPolicySource(String digest) {
+        return digest.equals(SAMSUNG) || digest.equals(LEGACY_MONSTERROM) ||
+                digest.equals(AOSP_PLATFORM) || digest.equals(ALTERNATE_TEST);
+    }
+
     static boolean isPlatformSource(String digest) {
-        return digest.equals(SAMSUNG) || digest.equals(SAMSUNG_SHARED) ||
-                digest.equals(LEGACY_MONSTERROM) || digest.equals(AOSP_PLATFORM) ||
-                digest.equals(ALTERNATE_TEST);
+        return isPlatformPolicySource(digest) || digest.equals(SAMSUNG_SHARED);
     }
 
     private static List<X509Certificate> verify(Path apk) throws Exception {
@@ -130,7 +133,7 @@ public class PlatformSigner {
             String oldCert = certificate.getAttribute("signature");
             if (!oldCert.equalsIgnoreCase(newCert)) {
                 // Policy values are full DER certificates. Match the same sources as APK signing.
-                if (!isPlatformSource(HEX.formatHex(sha256.digest(HEX.parseHex(oldCert))))) {
+                if (!isPlatformPolicySource(HEX.formatHex(sha256.digest(HEX.parseHex(oldCert))))) {
                     continue;
                 }
                 certificate.setAttribute("signature", newCert);
