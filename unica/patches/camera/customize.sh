@@ -508,7 +508,7 @@ if "const/4 v1, 0x2" not in m_runnable.group(2):
         "    iput-boolean v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->e:Z\n\n"
         f"    new-instance v0, {runnable_desc}\n\n"
         "    const/4 v1, 0x2\n\n"
-        f"    invoke-direct {{{{v0, p0, v1}}}}, {runnable_desc}-><init>(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I)V\n\n"
+        f"    invoke-direct {{v0, p0, v1}}, {runnable_desc}-><init>(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I)V\n\n"
         "    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z\n\n"
         "    return-void"
     )
