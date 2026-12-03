@@ -500,7 +500,20 @@ m_cb_field = re.search(
 assert m_cb_field, "PreviewAnimationLayerView Lcb/z1 callback field not found"
 cb_field = m_cb_field.group(1)
 
-if "const/4 v1, 0x2" not in m_runnable.group(2):
+m_pres = re.search(
+    r'iget-object p0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:L[^;]+;)\s+check-cast p0, (L[^;]+;)',
+    psrc,
+)
+assert m_pres, "PreviewAnimationLayerView presenter field not found"
+pres_field, pres_cls = m_pres.group(1), m_pres.group(2)
+m_handler = re.search(
+    rf'check-cast v\d+, {re.escape(pres_cls)}\s+iget-object [^,]+, v\d+, {re.escape(pres_cls)}->([a-zA-Z0-9_]+:Landroid/os/Handler;)',
+    psrc,
+)
+assert m_handler, "PreviewAnimationLayerPresenter Handler field not found"
+handler_field = m_handler.group(1)
+
+if handler_field not in m_runnable.group(2):
     old_cond1 = m_runnable.group(2).removesuffix("\n.end method")
     new_cond1 = (
         ":cond_1\n"
@@ -509,7 +522,10 @@ if "const/4 v1, 0x2" not in m_runnable.group(2):
         f"    new-instance v0, {runnable_desc}\n\n"
         "    const/4 v1, 0x2\n\n"
         f"    invoke-direct {{v0, p0, v1}}, {runnable_desc}-><init>(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I)V\n\n"
-        "    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z\n\n"
+        f"    iget-object v1, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{pres_field}\n\n"
+        f"    check-cast v1, {pres_cls}\n\n"
+        f"    iget-object v1, v1, {pres_cls}->{handler_field}\n\n"
+        "    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z\n\n"
         "    return-void"
     )
     palv.write_text(psrc.replace(old_cond1, new_cond1, 1))
