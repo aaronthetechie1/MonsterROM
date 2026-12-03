@@ -90,7 +90,36 @@ PYEOF
     if [ -f "$WORK_DIR/system/system/app/HoneyBoard/HoneyBoard.apk" ]; then
         DECODE_APK "system" "system/app/HoneyBoard/HoneyBoard.apk"
         HB_BASE="$APKTOOL_DIR/system/app/HoneyBoard/HoneyBoard.apk"
-        if [ -f "$HB_BASE/smali/j/b.smali" ] && ! grep -q "$CERT_SIGNATURE" "$HB_BASE/smali/j/b.smali"; then
+        if [ -f "$HB_BASE/smali/f7/b.smali" ] && ! grep -q "$CERT_SIGNATURE" "$HB_BASE/smali/f7/b.smali"; then
+            python3 - "$HB_BASE/smali/f7/b.smali" "$CERT_SIGNATURE" << 'PYEOF'
+import pathlib, re, sys
+p = pathlib.Path(sys.argv[1])
+sig = sys.argv[2]
+t = p.read_text()
+pat = r'    if-eqz v3, :cond_1\s+sget-object p0, Lf7/b;->a:Lf11/d;'
+repl = f"""    if-nez v3, :cond_valid
+
+    new-instance v4, Landroid/content/pm/Signature;
+
+    const-string v3, "{sig}"
+
+    invoke-direct {{v4, v3}}, Landroid/content/pm/Signature;-><init>(Ljava/lang/String;)V
+
+    aget-object v3, p0, v2
+
+    invoke-virtual {{v4, v3}}, Landroid/content/pm/Signature;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_1
+
+    :cond_valid
+    sget-object p0, Lf7/b;->a:Lf11/d;"""
+tn, n = re.subn(pat, repl, t, count=1)
+assert n == 1, f'Expected pattern not found in {p}'
+p.write_text(tn)
+PYEOF
+        elif [ -f "$HB_BASE/smali/j/b.smali" ] && ! grep -q "$CERT_SIGNATURE" "$HB_BASE/smali/j/b.smali"; then
             python3 - "$HB_BASE/smali/j/b.smali" "$CERT_SIGNATURE" << 'PYEOF'
 import pathlib, re, sys
 p = pathlib.Path(sys.argv[1])

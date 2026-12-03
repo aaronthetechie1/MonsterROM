@@ -362,6 +362,24 @@ if [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"high_res.arcsoft.v1"* ]] && \
     EVAL "cp -a "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libhigh_res.arcsoft.so" "$WORK_DIR/system/system/lib64/libhigh_res.arcsoft.so""
     SET_METADATA "system" "system/lib64/libhigh_res.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
+if [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"super_night.mpi.v2"* ]]; then
+    for lib in \
+        libAIQSolution_MPI.camera.samsung.so \
+        libLocalTM_pcc.camera.samsung.so \
+        libMultiFrameProcessing30.camera.samsung.so \
+        libMultiFrameProcessing30.snapwrapper.camera.samsung.so \
+        libMultiFrameProcessing30Tuning.camera.samsung.so \
+        libObjectDetector_v1.camera.samsung.so \
+        libSwIsp_core.camera.samsung.so \
+        libSwIsp_wrapper_v1.camera.samsung.so; do
+        if [ ! -f "$WORK_DIR/system/system/lib64/$lib" ] && \
+                [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/$lib" ]; then
+            LOG "- Adding target $lib for super_night.mpi.v2"
+            EVAL "cp -a \"$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/$lib\" \"$WORK_DIR/system/system/lib64/$lib\""
+            SET_METADATA "system" "system/lib64/$lib" 0 0 644 "u:object_r:system_lib_file:s0"
+        fi
+    done
+fi
 
 # Replace ARMv8.4 FEAT_LRCPC2 stlur* instructions with ARMv8.0 stur* for ARMv8.2 targets
 python3 - "$WORK_DIR/system/system/lib64" << 'EOF'
