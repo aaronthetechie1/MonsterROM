@@ -552,6 +552,39 @@ if ":cond_snap_err_done" not in rsrc:
     )
     runnable_path.write_text(rsrc.replace(r_anchor, r_repl, 1))
     print(f"Patched {runnable_path.name} in camera/customize.sh")
+
+# Use Surface instead of SurfaceView for PixelCopy preview snapshots (fixes error 3 on S21 HAL)
+for smali in cam_dir.glob("smali*/ud/*.smali"):
+    usrc = smali.read_text()
+    if "Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;" not in usrc:
+        continue
+    old_pc = (
+        "    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z\n\n"
+        "    move-result p1\n\n"
+        "    if-nez p1, :cond_3\n\n"
+        "    goto :goto_0\n\n"
+        "    :cond_3\n"
+        "    if-nez p2, :cond_4\n\n"
+        "    invoke-static {p0, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_4\n"
+        "    invoke-static {p0, p2, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+    )
+    new_pc = (
+        "    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z\n\n"
+        "    move-result v0\n\n"
+        "    if-nez v0, :cond_3\n\n"
+        "    goto :goto_0\n\n"
+        "    :cond_3\n"
+        "    if-nez p2, :cond_4\n\n"
+        "    invoke-static {p1, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_4\n"
+        "    invoke-static {p1, p2, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+    )
+    assert old_pc in usrc, f"PixelCopy SurfaceView block not found in {smali.name}"
+    smali.write_text(usrc.replace(old_pc, new_pc, 1))
+    print(f"Patched {smali.name} PixelCopy Surface fallback in camera/customize.sh")
 EOF
 fi
 
