@@ -532,13 +532,13 @@ if handler_field not in m_runnable.group(2):
     print("Patched PreviewAnimationLayerView.smali in camera/customize.sh")
 
 rsrc = runnable_path.read_text()
-if ":pswitch_1" not in rsrc:
-    r_pattern = re.compile(
-        r"(\s*:pswitch_data_0\s+\.packed-switch 0x0\s+:pswitch_0\s+)(\.end packed-switch)"
-    )
-    assert r_pattern.search(rsrc), "packed-switch not found in PreviewAnimationLayerView runnable"
-    pswitch1_body = (
-        "    :pswitch_1\n"
+if ":cond_snap_err_done" not in rsrc:
+    r_anchor = f"    iget v0, p0, {runnable_desc}->a:I\n\n    packed-switch v0, :pswitch_data_0"
+    assert r_anchor in rsrc, "run() dispatch not found in PreviewAnimationLayerView runnable"
+    r_repl = (
+        f"    iget v0, p0, {runnable_desc}->a:I\n\n"
+        "    const/4 v1, 0x2\n\n"
+        "    if-ne v0, v1, :cond_not_snap_err\n\n"
         f"    iget-object p0, p0, {runnable_desc}->b:Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;\n\n"
         f"    iget-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
         "    if-eqz v0, :cond_snap_err_done\n\n"
@@ -547,10 +547,10 @@ if ":pswitch_1" not in rsrc:
         f"    iput-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
         "    :cond_snap_err_done\n"
         "    return-void\n\n"
+        "    :cond_not_snap_err\n"
+        "    packed-switch v0, :pswitch_data_0"
     )
-    rsrc = rsrc.replace("    :pswitch_data_0", pswitch1_body + "    :pswitch_data_0", 1)
-    rsrc = r_pattern.sub(r"\1:pswitch_1\n    \2", rsrc, count=1)
-    runnable_path.write_text(rsrc)
+    runnable_path.write_text(rsrc.replace(r_anchor, r_repl, 1))
     print(f"Patched {runnable_path.name} in camera/customize.sh")
 EOF
 fi
