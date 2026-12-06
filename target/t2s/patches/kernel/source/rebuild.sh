@@ -36,7 +36,7 @@ git apply "$PATCH_DIR"/[0-9]*.patch
 # Chiclet's vanilla configuration omits the optional KernelSU source.
 sed -i '/^source "drivers\/kernelsu\/Kconfig"$/d' drivers/Kconfig
 export LOCALVERSION= KBUILD_BUILD_USER=MonsterROM KBUILD_BUILD_HOST=t2s KBUILD_BUILD_VERSION=1
-KBUILD_BUILD_TIMESTAMP="$(date -u -d "@$(git show -s --format=%ct HEAD)" '+%Y-%m-%d %T UTC')"
+KBUILD_BUILD_TIMESTAMP="$(LC_ALL=C date -u -d "@$(git show -s --format=%ct HEAD)" '+%a %b %e %T UTC %Y')"
 export KBUILD_BUILD_TIMESTAMP
 ARGS=(ARCH=arm64 LLVM=1 LLVM_IAS=1 O="$BUILD/obj")
 make "${ARGS[@]}" exynos2100_defconfig t2s.config
