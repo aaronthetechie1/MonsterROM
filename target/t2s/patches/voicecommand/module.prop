@@ -1,4 +1,0 @@
-id=voicecommand
-name=Camera VoiceCommand (S21+ Stock)
-author=Samsung
-description=Use stock S21+ (SM-G996B) libVoiceCommandEngine.so and libtensorflowlite_jni_voicecommand.so to prevent SIGSEGV crashes in Camera voice commands.
