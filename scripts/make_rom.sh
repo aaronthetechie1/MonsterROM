@@ -100,6 +100,15 @@ PRINT_USAGE()
 
 PREPARE_SCRIPT "$@"
 
+if [ -z "${ROM_DEVELOPER:-}" ] && [ -t 0 ]; then
+    DEFAULT_DEV="$(GET_PROP "system" "ro.unica.developer" 2>/dev/null || true)"
+    [ -z "$DEFAULT_DEV" ] && DEFAULT_DEV="$(git -C "$SRC_DIR" config user.name 2>/dev/null || true)"
+    [ -z "$DEFAULT_DEV" ] && DEFAULT_DEV="Unknown"
+    read -r -p "Enter developer name [$DEFAULT_DEV]: " INPUT_DEV
+    ROM_DEVELOPER="${INPUT_DEV:-$DEFAULT_DEV}"
+fi
+export ROM_DEVELOPER="${ROM_DEVELOPER:-Unknown}"
+
 if $FORCE; then
     BUILD_ROM=true
 else
@@ -163,6 +172,13 @@ if $BUILD_ROM; then
     BUILD_APKS
 
     echo -n "$(GET_WORK_DIR_HASH)" > "$WORK_DIR/.completed"
+fi
+
+if [ -f "$WORK_DIR/system/system/build.prop" ] && [[ "$(GET_PROP "system" "ro.unica.developer")" != "$ROM_DEVELOPER" ]]; then
+    SET_PROP "system" "ro.unica.developer" "$ROM_DEVELOPER"
+    if ! grep -q "^ro\.unica\.developer " "$WORK_DIR/system/system/etc/selinux/plat_property_contexts" 2>/dev/null; then
+        echo "ro.unica.developer u:object_r:build_prop:s0 exact string" >> "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
+    fi
 fi
 
 if $BUILD_TARGET_FILES || $BUILD_FLASHABLE_ZIP; then
