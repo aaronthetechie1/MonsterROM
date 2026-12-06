@@ -100,12 +100,16 @@ PRINT_USAGE()
 
 PREPARE_SCRIPT "$@"
 
-if [ -z "${ROM_DEVELOPER:-}" ] && [ -t 0 ]; then
+if [ -z "${ROM_DEVELOPER:-}" ]; then
     DEFAULT_DEV="$(GET_PROP "system" "ro.unica.developer" 2>/dev/null || true)"
     [ -z "$DEFAULT_DEV" ] && DEFAULT_DEV="$(git -C "$SRC_DIR" config user.name 2>/dev/null || true)"
     [ -z "$DEFAULT_DEV" ] && DEFAULT_DEV="Unknown"
-    read -r -p "Enter developer name [$DEFAULT_DEV]: " INPUT_DEV
-    ROM_DEVELOPER="${INPUT_DEV:-$DEFAULT_DEV}"
+    if [ -t 0 ]; then
+        read -r -p "Enter developer name [$DEFAULT_DEV]: " INPUT_DEV
+        ROM_DEVELOPER="${INPUT_DEV:-$DEFAULT_DEV}"
+    else
+        ROM_DEVELOPER="$DEFAULT_DEV"
+    fi
 fi
 export ROM_DEVELOPER="${ROM_DEVELOPER:-Unknown}"
 
