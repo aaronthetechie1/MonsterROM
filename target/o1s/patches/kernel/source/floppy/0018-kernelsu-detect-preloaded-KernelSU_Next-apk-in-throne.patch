@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MonsterROM Builder <monsterrom-builder@localhost>
+Date: Sun, 6 Dec 2026 16:40:00 +0100
+Subject: [PATCH 18/18] kernelsu: detect preloaded KernelSU_Next.apk in throne_tracker
+
+Samsung preload installs preloaded APKs under /data/app/<Name>/<Name>.apk
+(e.g. /data/app/KernelSU_Next/KernelSU_Next.apk) instead of base.apk.
+Allow throne_tracker to match KernelSU_Next.apk alongside base.apk.
+---
+ drivers/kernelsu/kernel/manager/throne_tracker.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/kernelsu/kernel/manager/throne_tracker.c b/drivers/kernelsu/kernel/manager/throne_tracker.c
+index 000000000..000000000 100644
+--- a/drivers/kernelsu/kernel/manager/throne_tracker.c
++++ b/drivers/kernelsu/kernel/manager/throne_tracker.c
+@@ -156,7 +156,9 @@ FILLDIR_RETURN_TYPE my_actor(struct dir_context *ctx, const char *name,
+ 		data->depth = my_ctx->depth - 1;
+ 		list_add_tail(&data->list, my_ctx->data_path_list);
+ 	} else {
+-		if ((namelen == 8) && (strncmp(name, "base.apk", namelen) == 0)) {
++		if (((namelen == 8) && (strncmp(name, "base.apk", namelen) == 0)) ||
++		    ((namelen == 17) &&
++		     (strncmp(name, "KernelSU_Next.apk", namelen) == 0))) {
+ 			if (maybe_manager_apk_dir(my_ctx->parent_dir)) {
+ 				snprintf((char *)my_ctx->private_data, DATA_PATH_LEN, "%s/%.*s", my_ctx->parent_dir, namelen, name);
+ 				strcpy(cached_manager_apk_path, (char *)my_ctx->private_data);
+-- 
+2.43.0
