@@ -4,7 +4,7 @@ Subject: [PATCH] Show the MonsterROM notice in the beta setup flow
 diff --git a/smali/k9/e.smali b/smali/k9/e.smali
 --- a/smali/k9/e.smali
 +++ b/smali/k9/e.smali
-@@ -715,43 +715,6 @@
+@@ -762,43 +762,6 @@
  
      if-eqz v14, :cond_16
  
@@ -42,7 +42,7 @@ diff --git a/smali/k9/e.smali b/smali/k9/e.smali
 -
 -    move-result v10
 -
--    if-lez v10, :cond_3e
+-    if-lez v10, :cond_40
 -
 -    :cond_15
      invoke-virtual {v7, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
