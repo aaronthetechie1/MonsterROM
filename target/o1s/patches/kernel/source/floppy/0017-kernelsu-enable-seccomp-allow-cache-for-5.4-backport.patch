@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MonsterROM Builder <monsterrom-builder@localhost>
+Date: Wed, 02 Dec 2026 19:10:00 +0100
+Subject: [PATCH 17/17] kernelsu: enable seccomp_cache for backported 5.4 action_cache
+
+---
+diff --git a/drivers/kernelsu/kernel/hook/setuid_hook.c b/drivers/kernelsu/kernel/hook/setuid_hook.c
+index 5ea4daa64..980b12381 100644
+--- a/drivers/kernelsu/kernel/hook/setuid_hook.c
++++ b/drivers/kernelsu/kernel/hook/setuid_hook.c
+@@ -110,11 +110,9 @@ int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
+ 
+     if (unlikely(is_uid_manager(new_uid))) {
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+         if (current->seccomp.mode == SECCOMP_MODE_FILTER && current->seccomp.filter) {
+             ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+         }
+-#endif
+ 
+ #ifdef KSU_KPROBES_HOOK
+         ksu_set_task_tracepoint_flag(current);
+@@ -126,11 +124,9 @@ int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
+     }
+ 
+     if (ksu_is_allow_uid_for_current(new_uid)) {
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+         if (current->seccomp.mode == SECCOMP_MODE_FILTER && current->seccomp.filter) {
+             ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+         }
+-#endif
+ 
+ #ifdef KSU_KPROBES_HOOK
+ 		ksu_set_task_tracepoint_flag(current);
+diff --git a/drivers/kernelsu/kernel/infra/seccomp_cache.c b/drivers/kernelsu/kernel/infra/seccomp_cache.c
+index 74fea37bf..e9c49e017 100644
+--- a/drivers/kernelsu/kernel/infra/seccomp_cache.c
++++ b/drivers/kernelsu/kernel/infra/seccomp_cache.c
+@@ -1,5 +1,4 @@
+ #include <linux/version.h>
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+ #include <linux/fs.h>
+ #include <linux/nsproxy.h>
+ #include <linux/sched/task.h>
+@@ -64,4 +63,3 @@ void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr)
+     }
+ #endif
+ }
+-#endif // #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+\ No newline at end of file
+diff --git a/drivers/kernelsu/kernel/infra/seccomp_cache.h b/drivers/kernelsu/kernel/infra/seccomp_cache.h
+index 5900f288d..7838a0d1c 100644
+--- a/drivers/kernelsu/kernel/infra/seccomp_cache.h
++++ b/drivers/kernelsu/kernel/infra/seccomp_cache.h
+@@ -4,9 +4,7 @@
+ #include <linux/fs.h>
+ #include <linux/version.h>
+ 
+-#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+ extern void ksu_seccomp_clear_cache(struct seccomp_filter *filter, int nr);
+ extern void ksu_seccomp_allow_cache(struct seccomp_filter *filter, int nr);
+-#endif // #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0)
+ 
+ #endif
