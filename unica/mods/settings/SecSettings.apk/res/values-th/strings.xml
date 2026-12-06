@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">ต้องรีสตาร์ทเพื่อปรับใช้การตั้งค่านี้</string>
     <string name="unica_dialog_reboot_negative">ไม่ใช่ตอนนี้</string>
@@ -7,4 +7,23 @@
     <string name="unica_native_blur_title">เปิดใช้งาน live blur</string>
     <string name="unica_games_spoof_title">ปลดล็อค FPS ที่สูงขี้นในเกม</string>
     <string name="unica_boot_sound_title">เล่นเสียงขณะบูตเครื่อง</string>
+    <string name="unica_vulkan_title">เปิดใช้งานตัวเรนเดอร์ Vulkan</string>
+    <string name="unica_vulkan_summary">ใช้ Vulkan สำหรับเรนเดอร์อินเทอร์เฟซหลังจากรีสตาร์ท</string>
+    <string name="unica_hma_title">ซ่อนแอปที่ติดตั้งไว้</string>
+    <string name="monsterrom_hma_hint">เลือกแอปส่วนตัวที่ต้องการซ่อนจากการค้นหาของแอปทั่วไปเมื่อเปิดสวิตช์นี้ บริการของ Android ลอนเชอร์ ผู้ดูแลระบบอุปกรณ์ ตัวติดตั้งที่จัดการแอปของตัวเอง และแอปที่มีสิทธิ์เข้าถึงรายการแพ็กเกจทั้งหมดจะยังคงมองเห็นได้ตามปกติ</string>
+    <string name="monsterrom_hma_save_error">ไม่สามารถบันทึกตัวเลือกการแสดงผลของแอปได้</string>
+    <string name="monsterrom_hma_load_error">ไม่สามารถโหลดแอปที่ติดตั้งไว้ได้</string>
+    <string name="keywords_unica_settings">การตั้งค่า MonsterROM</string>
+    <string name="unica_rom_version_title">เวอร์ชัน ROM</string>
+    <string name="unica_developer_name_title">ผู้พัฒนา</string>
+    <string name="unica_ui_settings_title">การตั้งค่า UI</string>
+    <string name="unica_spoof_settings_title">การตั้งค่าการปลอมแปลง</string>
+    <string name="unica_extra_settings_title">การตั้งค่าเพิ่มเติม</string>
+    <string name="unica_hma_summary">ป้องกันไม่ให้แอปตรวจพบแอปอื่นที่ติดตั้งอยู่</string>
+    <string name="unica_menu_reboot_title">ตัวเลือกการรีบูต</string>
+    <string name="unica_menu_item_reboot_title">รีบูต</string>
+    <string name="unica_menu_item_reboot_recovery_title">รีบูตเข้าสู่ Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">รีบูตเข้าสู่ Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">รีบูตเข้าสู่ Download</string>
+    <string name="unica_updates_title">อัปเดต MonsterROM</string>
 </resources>

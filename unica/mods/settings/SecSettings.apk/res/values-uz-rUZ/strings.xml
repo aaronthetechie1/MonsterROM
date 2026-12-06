@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">"O'zgarishlarni qabul qilish uchun qayta ishga tushirish talab qilinadi."</string>
     <string name="unica_dialog_reboot_negative">Hozir emas</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">"O'yinlarda yuqori FPS ni ochish"</string>
     <string name="unica_hma_title">"O'rnatilgan ilovalarni yashirish"</string>
     <string name="unica_boot_sound_title">Yoqilayotganda ovoz effektini yoqish</string>
+    <string name="unica_vulkan_title">Vulkan renderini yoqish</string>
+    <string name="unica_vulkan_summary">Qayta ishga tushirgandan so‘ng interfeysni ko‘rsatish uchun Vulkan’dan foydalanish.</string>
+    <string name="monsterrom_hma_hint">Ushbu kalit yoqilganda oddiy ilova so‘rovlaridan yashiriladigan shaxsiy ilovalarni belgilang. Android xizmatlari, launcher, qurilma administratorlari, o‘z ilovalarini boshqaruvchi o‘rnatuvchilar va to‘liq paket ro‘yxatiga kirish huquqiga ega ilovalar odatiy ko‘rinishni saqlaydi.</string>
+    <string name="monsterrom_hma_save_error">Ilova ko‘rinishi tanlovini saqlab bo‘lmadi.</string>
+    <string name="monsterrom_hma_load_error">O‘rnatilgan ilovalarni yuklab bo‘lmadi.</string>
+    <string name="keywords_unica_settings">MonsterROM sozlamalari</string>
+    <string name="unica_rom_version_title">ROM versiyasi</string>
+    <string name="unica_developer_name_title">Dasturchi</string>
+    <string name="unica_ui_settings_title">Interfeys sozlamalari</string>
+    <string name="unica_spoof_settings_title">Soxtalashtirish sozlamalari</string>
+    <string name="unica_extra_settings_title">Qo‘shimcha sozlamalar</string>
+    <string name="unica_hma_summary">Ilovalarning boshqa o‘rnatilgan ilovalarni aniqlashining oldini oladi.</string>
+    <string name="unica_menu_reboot_title">Qayta yuklash parametrlari</string>
+    <string name="unica_menu_item_reboot_title">Qayta yuklash</string>
+    <string name="unica_menu_item_reboot_recovery_title">Recovery rejimiga qayta yuklash</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Fastboot rejimiga qayta yuklash</string>
+    <string name="unica_menu_item_reboot_download_title">Download rejimiga qayta yuklash</string>
+    <string name="unica_updates_title">MonsterROM yangilanishlari</string>
 </resources>

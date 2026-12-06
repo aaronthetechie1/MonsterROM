@@ -15,7 +15,7 @@
     <string name="monsterrom_hma_load_error">Unable to load your installed apps.</string>
     <string name="unica_boot_sound_title">Play boot sound effect</string>
     <string name="keywords_unica_settings">Monster-Einstellungen</string>
-    <string name="menu_key_unica_top_settings">top_level_monsterrom</string>
+    <string name="menu_key_unica_top_settings" translatable="false">top_level_monsterrom</string>
     <string name="unica_rom_version_title">ROM version</string>
     <string name="unica_developer_name_title">Developer</string>
     <string name="unica_ui_settings_title">UI settings</string>

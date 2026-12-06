@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Um die Änderungen anzuwenden, wird ein Neustart benötigt.</string>
     <string name="unica_dialog_reboot_negative">Später</string>
@@ -22,4 +22,9 @@
     <string name="unica_menu_item_reboot_fastboot_title">Neustart zum Fastboot-Modus</string>
     <string name="unica_menu_item_reboot_download_title">Neustart zum Download-Modus</string>
     <string name="unica_updates_title">MonsterROM Updates</string>
+    <string name="unica_vulkan_title">Vulkan-Renderer aktivieren</string>
+    <string name="unica_vulkan_summary">Vulkan nach einem Neustart zum Rendern der Oberfläche verwenden.</string>
+    <string name="monsterrom_hma_hint">Wähle die persönlichen Apps aus, die bei aktiviertem Schalter vor normalen App-Abfragen verborgen werden sollen. Android-Dienste, dein Launcher, Geräteadministratoren, Installer für eigene Apps und Apps mit vollständigem Paketzugriff behalten ihre normale Sichtbarkeit.</string>
+    <string name="monsterrom_hma_save_error">App-Sichtbarkeitsauswahl konnte nicht gespeichert werden.</string>
+    <string name="monsterrom_hma_load_error">Installierte Apps konnten nicht geladen werden.</string>
 </resources>

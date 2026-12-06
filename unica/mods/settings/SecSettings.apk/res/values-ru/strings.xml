@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Для применения изменений необходима перезагрузка.</string>
     <string name="unica_dialog_reboot_negative">Не сейчас</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Разблокировка более высокого FPS в играх</string>
     <string name="unica_hma_title">Скрыть установленные приложения</string>
     <string name="unica_boot_sound_title">Звук включения устройства</string>
+    <string name="unica_vulkan_title">Включить рендеринг Vulkan</string>
+    <string name="unica_vulkan_summary">Использовать Vulkan для отрисовки интерфейса после перезагрузки.</string>
+    <string name="monsterrom_hma_hint">Отметьте личные приложения, которые нужно скрыть от обычных запросов приложений при включённом переключателе. Службы Android, лаунчер, администраторы устройства, установщики собственных приложений и приложения с полным доступом к списку пакетов сохраняют обычную видимость.</string>
+    <string name="monsterrom_hma_save_error">Не удалось сохранить выбор видимости приложений.</string>
+    <string name="monsterrom_hma_load_error">Не удалось загрузить установленные приложения.</string>
+    <string name="keywords_unica_settings">Настройки MonsterROM</string>
+    <string name="unica_rom_version_title">Версия ROM</string>
+    <string name="unica_developer_name_title">Разработчик</string>
+    <string name="unica_ui_settings_title">Настройки интерфейса</string>
+    <string name="unica_spoof_settings_title">Настройки подмены</string>
+    <string name="unica_extra_settings_title">Дополнительные настройки</string>
+    <string name="unica_hma_summary">Запретить приложениям обнаруживать другие установленные приложения.</string>
+    <string name="unica_menu_reboot_title">Параметры перезагрузки</string>
+    <string name="unica_menu_item_reboot_title">Перезагрузить</string>
+    <string name="unica_menu_item_reboot_recovery_title">Перезагрузить в Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Перезагрузить в Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Перезагрузить в Download</string>
+    <string name="unica_updates_title">Обновления MonsterROM</string>
 </resources>

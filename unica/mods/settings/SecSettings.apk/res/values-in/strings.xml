@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Untuk menerapkan perubahan, diperlukan memulai ulang.</string>
     <string name="unica_dialog_reboot_negative">Tidak sekarang</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Buka FPS lebih tinggi dalam gim</string>
     <string name="unica_hma_title">Sembunyikan aplikasi terpasang</string>
     <string name="unica_boot_sound_title">Aktifkan suara saat dihidupkan</string>
+    <string name="unica_vulkan_title">Aktifkan perender Vulkan</string>
+    <string name="unica_vulkan_summary">Gunakan Vulkan untuk merender antarmuka setelah memulai ulang.</string>
+    <string name="monsterrom_hma_hint">Centang aplikasi pribadi untuk disembunyikan dari kueri aplikasi biasa saat tombol ini aktif. Layanan Android, peluncur, administrator perangkat, penginstal yang mengelola aplikasinya sendiri, dan aplikasi dengan akses daftar paket penuh tetap mempertahankan visibilitas normalnya.</string>
+    <string name="monsterrom_hma_save_error">Tidak dapat menyimpan pilihan visibilitas aplikasi.</string>
+    <string name="monsterrom_hma_load_error">Tidak dapat memuat aplikasi terpasang.</string>
+    <string name="keywords_unica_settings">Pengaturan MonsterROM</string>
+    <string name="unica_rom_version_title">Versi ROM</string>
+    <string name="unica_developer_name_title">Pengembang</string>
+    <string name="unica_ui_settings_title">Pengaturan UI</string>
+    <string name="unica_spoof_settings_title">Pengaturan Spoof</string>
+    <string name="unica_extra_settings_title">Pengaturan tambahan</string>
+    <string name="unica_hma_summary">Mencegah aplikasi mendeteksi aplikasi terpasang lainnya.</string>
+    <string name="unica_menu_reboot_title">Opsi mulai ulang</string>
+    <string name="unica_menu_item_reboot_title">Mulai ulang</string>
+    <string name="unica_menu_item_reboot_recovery_title">Mulai ulang ke Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Mulai ulang ke Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Mulai ulang ke Download</string>
+    <string name="unica_updates_title">Pembaruan MonsterROM</string>
 </resources>

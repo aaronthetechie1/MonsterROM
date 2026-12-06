@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Per applicare le impostazioni, riavvia il dispositivo.</string>
     <string name="unica_dialog_reboot_negative">Più tardi</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Sblocca opzioni grafiche extra per giochi</string>
     <string name="unica_hma_title">Nascondi app installate</string>
     <string name="unica_boot_sound_title">Riproduci suono di avvio</string>
+    <string name="unica_vulkan_title">Abilita renderer Vulkan</string>
+    <string name="unica_vulkan_summary">Usa Vulkan per il rendering dell’interfaccia dopo il riavvio.</string>
+    <string name="monsterrom_hma_hint">Seleziona le app personali da nascondere alle normali interrogazioni delle app quando questo interruttore è attivo. I servizi Android, il launcher, gli amministratori del dispositivo, gli installer che gestiscono le proprie app e le app con accesso completo ai pacchetti mantengono la visibilità abituale.</string>
+    <string name="monsterrom_hma_save_error">Impossibile salvare la scelta di visibilità delle app.</string>
+    <string name="monsterrom_hma_load_error">Impossibile caricare le app installate.</string>
+    <string name="keywords_unica_settings">Impostazioni MonsterROM</string>
+    <string name="unica_rom_version_title">Versione ROM</string>
+    <string name="unica_developer_name_title">Sviluppatore</string>
+    <string name="unica_ui_settings_title">Impostazioni interfaccia</string>
+    <string name="unica_spoof_settings_title">Impostazioni spoofing</string>
+    <string name="unica_extra_settings_title">Impostazioni extra</string>
+    <string name="unica_hma_summary">Impedisce alle app di rilevare altre app installate.</string>
+    <string name="unica_menu_reboot_title">Opzioni di riavvio</string>
+    <string name="unica_menu_item_reboot_title">Riavvia</string>
+    <string name="unica_menu_item_reboot_recovery_title">Riavvia in Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Riavvia in Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Riavvia in Download</string>
+    <string name="unica_updates_title">Aggiornamenti MonsterROM</string>
 </resources>

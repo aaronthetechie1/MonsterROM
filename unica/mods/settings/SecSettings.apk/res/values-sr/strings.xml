@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Да бисте применили промене, потребно је поновно покретање.</string>
     <string name="unica_dialog_reboot_negative">Не сада</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Откључај већи FPS у играма</string>
     <string name="unica_hma_title">Сакриј инсталиране апликације</string>
     <string name="unica_boot_sound_title">Пусти звук током покретања уређаја</string>
+    <string name="unica_vulkan_title">Омогући Vulkan рендеровање</string>
+    <string name="unica_vulkan_summary">Користи Vulkan за приказ интерфејса након поновног покретања.</string>
+    <string name="monsterrom_hma_hint">Изаберите личне апликације које желите да сакријете од уобичајених упита апликација када је овај прекидач укључен. Android сервиси, покретач, администратори уређаја, инсталери за сопствене апликације и апликације са пуним приступом пакетима задржавају уобичајену видљивост.</string>
+    <string name="monsterrom_hma_save_error">Није могуће сачувати избор видљивости апликација.</string>
+    <string name="monsterrom_hma_load_error">Није могуће учитати инсталиране апликације.</string>
+    <string name="keywords_unica_settings">MonsterROM подешавања</string>
+    <string name="unica_rom_version_title">Верзија ROM-а</string>
+    <string name="unica_developer_name_title">Програмер</string>
+    <string name="unica_ui_settings_title">Подешавања интерфејса</string>
+    <string name="unica_spoof_settings_title">Подешавања лажирања</string>
+    <string name="unica_extra_settings_title">Додатна подешавања</string>
+    <string name="unica_hma_summary">Спречава апликације да открију друге инсталиране апликације.</string>
+    <string name="unica_menu_reboot_title">Опције поновног покретања</string>
+    <string name="unica_menu_item_reboot_title">Поново покрени</string>
+    <string name="unica_menu_item_reboot_recovery_title">Поново покрени у Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Поново покрени у Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Поново покрени у Download</string>
+    <string name="unica_updates_title">MonsterROM ажурирања</string>
 </resources>

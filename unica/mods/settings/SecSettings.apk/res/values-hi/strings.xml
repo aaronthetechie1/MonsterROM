@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">बदलाव लागू करने के लिए रीस्टार्ट करना ज़रूरी है।</string>
     <string name="unica_dialog_reboot_negative">अभी नहीं</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">गेम्स में ज़्यादा FPS अनलॉक करें</string>
     <string name="unica_hma_title">इंस्टॉल किए गए ऐप्स छिपाएँ</string>
     <string name="unica_boot_sound_title">पावर ऑन करते समय आवाज़ चालू करें</string>
+    <string name="unica_vulkan_title">Vulkan रेंडरर सक्षम करें</string>
+    <string name="unica_vulkan_summary">रीस्टार्ट के बाद इंटरफ़ेस रेंडर करने के लिए Vulkan का उपयोग करें।</string>
+    <string name="monsterrom_hma_hint">यह स्विच चालू होने पर सामान्य ऐप क्वेरी से छिपाने के लिए व्यक्तिगत ऐप्स चुनें। Android सेवाएं, आपका लॉन्चर, डिवाइस एडमिनिस्ट्रेटर, अपने स्वयं के ऐप्स प्रबंधित करने वाले इंस्टॉलर और पूर्ण पैकेज इन्वेंट्री एक्सेस वाले ऐप्स अपनी सामान्य दृश्यता बनाए रखते हैं।</string>
+    <string name="monsterrom_hma_save_error">आपकी ऐप दृश्यता चयन सहेजा नहीं जा सका।</string>
+    <string name="monsterrom_hma_load_error">आपके इंस्टॉल किए गए ऐप्स लोड नहीं किए जा सके।</string>
+    <string name="keywords_unica_settings">MonsterROM सेटिंग्स</string>
+    <string name="unica_rom_version_title">ROM संस्करण</string>
+    <string name="unica_developer_name_title">डेवलपर</string>
+    <string name="unica_ui_settings_title">UI सेटिंग्स</string>
+    <string name="unica_spoof_settings_title">स्पूफ सेटिंग्स</string>
+    <string name="unica_extra_settings_title">अतिरिक्त सेटिंग्स</string>
+    <string name="unica_hma_summary">ऐप्स को अन्य इंस्टॉल किए गए ऐप्स का पता लगाने से रोकें।</string>
+    <string name="unica_menu_reboot_title">रीबूट विकल्प</string>
+    <string name="unica_menu_item_reboot_title">रीबूट करें</string>
+    <string name="unica_menu_item_reboot_recovery_title">Recovery में रीबूट करें</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Fastboot में रीबूट करें</string>
+    <string name="unica_menu_item_reboot_download_title">Download मोड में रीबूट करें</string>
+    <string name="unica_updates_title">MonsterROM अपडेट</string>
 </resources>

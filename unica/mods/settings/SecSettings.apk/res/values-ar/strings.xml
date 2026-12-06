@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">لتطبيق التغييرات، يلزم إعادة تشغيل الهاتف.</string>
     <string name="unica_dialog_reboot_negative">ليس الآن</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">فتح معدل إطارات أعلى في الألعاب</string>
     <string name="unica_hma_title">إخفاء التطبيقات المثبتة</string>
     <string name="unica_boot_sound_title">تفعيل صوت الإقلاع</string>
+    <string name="unica_vulkan_title">تمكين عارض Vulkan</string>
+    <string name="unica_vulkan_summary">استخدام Vulkan لعرض الواجهة بعد إعادة التشغيل.</string>
+    <string name="monsterrom_hma_hint">حدد التطبيقات الشخصية لإخفائها عن استعلامات التطبيقات العادية عند تفعيل هذا المفتاح. تحتفظ خدمات Android والمشغل ومسؤولو الجهاز والمثبتات التي تدير تطبيقاتها الخاصة والتطبيقات ذات الوصول الكامل لقائمة الحزم برؤيتها المعتادة.</string>
+    <string name="monsterrom_hma_save_error">تعذر حفظ خيار إخفاء التطبيقات.</string>
+    <string name="monsterrom_hma_load_error">تعذر تحميل التطبيقات المثبتة.</string>
+    <string name="keywords_unica_settings">إعدادات MonsterROM</string>
+    <string name="unica_rom_version_title">إصدار ROM</string>
+    <string name="unica_developer_name_title">المطور</string>
+    <string name="unica_ui_settings_title">إعدادات الواجهة</string>
+    <string name="unica_spoof_settings_title">إعدادات المحاكاة</string>
+    <string name="unica_extra_settings_title">إعدادات إضافية</string>
+    <string name="unica_hma_summary">منع التطبيقات من اكتشاف التطبيقات المثبتة الأخرى.</string>
+    <string name="unica_menu_reboot_title">خيارات إعادة التشغيل</string>
+    <string name="unica_menu_item_reboot_title">إعادة التشغيل</string>
+    <string name="unica_menu_item_reboot_recovery_title">إعادة التشغيل إلى Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">إعادة التشغيل إلى Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">إعادة التشغيل إلى Download</string>
+    <string name="unica_updates_title">تحديثات MonsterROM</string>
 </resources>
