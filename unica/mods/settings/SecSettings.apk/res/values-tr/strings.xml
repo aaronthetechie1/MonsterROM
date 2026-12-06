@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Değişikliklerin uygulanabilmesi için cihazın yeniden başlatılması gerekiyor.</string>
     <string name="unica_dialog_reboot_negative">Şimdi değil</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Oyunlardaki kilitli grafik ayarlarını aç</string>
     <string name="unica_hma_title">Yüklü uygulamaları gizle</string>
     <string name="unica_boot_sound_title">Cihaz açılış sesini etkinleştir</string>
+    <string name="unica_vulkan_title">Vulkan oluşturucuyu etkinleştir</string>
+    <string name="unica_vulkan_summary">Yeniden başlattıktan sonra arayüzü oluşturmak için Vulkan kullan.</string>
+    <string name="monsterrom_hma_hint">Bu anahtar açıkken normal uygulama sorgularından gizlenecek kişisel uygulamaları seçin. Android hizmetleri, başlatıcınız, cihaz yöneticileri, kendi uygulamalarını yöneten yükleyiciler ve tam paket listesi erişimine sahip uygulamalar normal görünürlüğünü korur.</string>
+    <string name="monsterrom_hma_save_error">Uygulama görünürlüğü seçiminiz kaydedilemedi.</string>
+    <string name="monsterrom_hma_load_error">Yüklü uygulamalar yüklenemedi.</string>
+    <string name="keywords_unica_settings">MonsterROM Ayarları</string>
+    <string name="unica_rom_version_title">ROM sürümü</string>
+    <string name="unica_developer_name_title">Geliştirici</string>
+    <string name="unica_ui_settings_title">Arayüz ayarları</string>
+    <string name="unica_spoof_settings_title">Sahtecilik ayarları</string>
+    <string name="unica_extra_settings_title">Ekstra ayarlar</string>
+    <string name="unica_hma_summary">Uygulamaların diğer yüklü uygulamaları algılamasını önler.</string>
+    <string name="unica_menu_reboot_title">Yeniden başlatma seçenekleri</string>
+    <string name="unica_menu_item_reboot_title">Yeniden başlat</string>
+    <string name="unica_menu_item_reboot_recovery_title">Recovery modunda yeniden başlat</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Fastboot modunda yeniden başlat</string>
+    <string name="unica_menu_item_reboot_download_title">Download modunda yeniden başlat</string>
+    <string name="unica_updates_title">MonsterROM Güncellemeleri</string>
 </resources>

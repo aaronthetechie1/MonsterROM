@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">請重新啟動以套用更改。</string>
     <string name="unica_dialog_reboot_negative">暫時不要</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">解鎖遊戲FPS</string>
     <string name="unica_hma_title">隱藏已安裝的應用程式</string>
     <string name="unica_boot_sound_title">開機音效</string>
+    <string name="unica_vulkan_title">啟用 Vulkan 轉譯器</string>
+    <string name="unica_vulkan_summary">重新啟動後使用 Vulkan 轉譯介面。</string>
+    <string name="monsterrom_hma_hint">開啟此開關後，勾選要對一般應用程式查詢隱藏的個人應用程式。Android 服務、啟動器、裝置管理員、管理自身應用程式的安裝程式以及具有完整套件清單存取權的應用程式將維持正常可見性。</string>
+    <string name="monsterrom_hma_save_error">無法儲存你的應用程式可見性選擇。</string>
+    <string name="monsterrom_hma_load_error">無法載入已安裝的應用程式。</string>
+    <string name="keywords_unica_settings">MonsterROM 設定</string>
+    <string name="unica_rom_version_title">ROM 版本</string>
+    <string name="unica_developer_name_title">開發人員</string>
+    <string name="unica_ui_settings_title">介面設定</string>
+    <string name="unica_spoof_settings_title">偽裝設定</string>
+    <string name="unica_extra_settings_title">額外設定</string>
+    <string name="unica_hma_summary">防止應用程式偵測其他已安裝的應用程式。</string>
+    <string name="unica_menu_reboot_title">重新啟動選項</string>
+    <string name="unica_menu_item_reboot_title">重新啟動</string>
+    <string name="unica_menu_item_reboot_recovery_title">重新啟動至 Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">重新啟動至 Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">重新啟動至 Download</string>
+    <string name="unica_updates_title">MonsterROM 更新</string>
 </resources>

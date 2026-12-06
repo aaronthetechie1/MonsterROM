@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Pentru aplicarea modificărilor, este necesară o repornire.</string>
     <string name="unica_dialog_reboot_negative">Nu acum</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Deblocare FPS mai mare în jocuri</string>
     <string name="unica_hma_title">Ascundeți aplicațiile instalate</string>
     <string name="unica_boot_sound_title">Redare sunet de pornire</string>
+    <string name="unica_vulkan_title">Activează randarea Vulkan</string>
+    <string name="unica_vulkan_summary">Folosește Vulkan pentru randarea interfeței după repornire.</string>
+    <string name="monsterrom_hma_hint">Bifează aplicațiile personale pentru a le ascunde de interogările obișnuite ale aplicațiilor când acest comutator este activat. Serviciile Android, lansatorul, administratorii dispozitivului, programele de instalare pentru propriile aplicații și aplicațiile cu acces complet la pachete își păstrează vizibilitatea obișnuită.</string>
+    <string name="monsterrom_hma_save_error">Nu s-a putut salva alegerea de vizibilitate a aplicațiilor.</string>
+    <string name="monsterrom_hma_load_error">Nu s-au putut încărca aplicațiile instalate.</string>
+    <string name="keywords_unica_settings">Setări MonsterROM</string>
+    <string name="unica_rom_version_title">Versiune ROM</string>
+    <string name="unica_developer_name_title">Dezvoltator</string>
+    <string name="unica_ui_settings_title">Setări interfață</string>
+    <string name="unica_spoof_settings_title">Setări falsificare</string>
+    <string name="unica_extra_settings_title">Setări suplimentare</string>
+    <string name="unica_hma_summary">Împiedică aplicațiile să detecteze alte aplicații instalate.</string>
+    <string name="unica_menu_reboot_title">Opțiuni de repornire</string>
+    <string name="unica_menu_item_reboot_title">Repornire</string>
+    <string name="unica_menu_item_reboot_recovery_title">Repornire în Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Repornire în Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Repornire în Download</string>
+    <string name="unica_updates_title">Actualizări MonsterROM</string>
 </resources>

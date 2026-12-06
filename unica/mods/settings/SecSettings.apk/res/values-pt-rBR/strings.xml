@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Necessário reiniciar para aplicar as alterações.</string>
     <string name="unica_dialog_reboot_negative">Agora não</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Desbloquear FPS em jogos</string>
     <string name="unica_hma_title">Ocultar apps instalados</string>
     <string name="unica_boot_sound_title">Tocar som de inicialização</string>
+    <string name="unica_vulkan_title">Ativar renderizador Vulkan</string>
+    <string name="unica_vulkan_summary">Usar Vulkan para renderizar a interface após reiniciar.</string>
+    <string name="monsterrom_hma_hint">Marque os apps pessoais para ocultá-los das consultas comuns quando esta opção estiver ativada. Serviços do Android, seu launcher, administradores do dispositivo, instaladores que gerenciam seus próprios apps e apps com acesso completo aos pacotes mantêm a visibilidade normal.</string>
+    <string name="monsterrom_hma_save_error">Não foi possível salvar sua escolha de visibilidade dos apps.</string>
+    <string name="monsterrom_hma_load_error">Não foi possível carregar os apps instalados.</string>
+    <string name="keywords_unica_settings">Configurações do MonsterROM</string>
+    <string name="unica_rom_version_title">Versão da ROM</string>
+    <string name="unica_developer_name_title">Desenvolvedor</string>
+    <string name="unica_ui_settings_title">Configurações de interface</string>
+    <string name="unica_spoof_settings_title">Configurações de simulação</string>
+    <string name="unica_extra_settings_title">Configurações extras</string>
+    <string name="unica_hma_summary">Impede que os apps detectem outros apps instalados.</string>
+    <string name="unica_menu_reboot_title">Opções de reinicialização</string>
+    <string name="unica_menu_item_reboot_title">Reiniciar</string>
+    <string name="unica_menu_item_reboot_recovery_title">Reiniciar para Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Reiniciar para Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Reiniciar para Download</string>
+    <string name="unica_updates_title">Atualizações do MonsterROM</string>
 </resources>

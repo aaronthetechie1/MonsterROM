@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Për të aplikuar ndryshimet, kërkohet një rinisje.</string>
     <string name="unica_dialog_reboot_negative">Jo tani</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Aktivizo FPS të lartë në lojra</string>
     <string name="unica_hma_title">Fshih aplikacionet e instaluara</string>
     <string name="unica_boot_sound_title">Luaj zërin e ndezjes</string>
+    <string name="unica_vulkan_title">Aktivizo renderimin Vulkan</string>
+    <string name="unica_vulkan_summary">Përdor Vulkan për shfaqjen e ndërfaqes pas rinisjes.</string>
+    <string name="monsterrom_hma_hint">Zgjidhni aplikacionet personale për t’i fshehur nga pyetjet e zakonshme të aplikacioneve kur ky çelës është aktiv. Shërbimet e Android, launcher-i, administratorët e pajisjes, instaluesit e aplikacioneve të veta dhe aplikacionet me qasje të plotë te paketat ruajnë dukshmërinë normale.</string>
+    <string name="monsterrom_hma_save_error">Zgjedhja e dukshmërisë së aplikacioneve nuk u ruajt dot.</string>
+    <string name="monsterrom_hma_load_error">Aplikacionet e instaluara nuk u ngarkuan dot.</string>
+    <string name="keywords_unica_settings">Cilësimet e MonsterROM</string>
+    <string name="unica_rom_version_title">Versioni i ROM</string>
+    <string name="unica_developer_name_title">Zhvilluesi</string>
+    <string name="unica_ui_settings_title">Cilësimet e ndërfaqes</string>
+    <string name="unica_spoof_settings_title">Cilësimet e maskimit</string>
+    <string name="unica_extra_settings_title">Cilësime shtesë</string>
+    <string name="unica_hma_summary">Ndalon aplikacionet të zbulojnë aplikacione të tjera të instaluara.</string>
+    <string name="unica_menu_reboot_title">Opsionet e rinisjes</string>
+    <string name="unica_menu_item_reboot_title">Rinis</string>
+    <string name="unica_menu_item_reboot_recovery_title">Rinis në Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Rinis në Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Rinis në Download</string>
+    <string name="unica_updates_title">Përditësimet e MonsterROM</string>
 </resources>

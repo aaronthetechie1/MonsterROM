@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Để áp dụng các thay đổi, cần phải khởi động lại.</string>
     <string name="unica_dialog_reboot_negative">Không phải bây giờ</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Mở khóa lựa chọn FPS cao trong trò chơi</string>
     <string name="unica_hma_title">Ẩn các ứng dụng đã cài đặt</string>
     <string name="unica_boot_sound_title">Phát âm thanh khi bật nguồn</string>
+    <string name="unica_vulkan_title">Bật trình kết xuất Vulkan</string>
+    <string name="unica_vulkan_summary">Dùng Vulkan để kết xuất giao diện sau khi khởi động lại.</string>
+    <string name="monsterrom_hma_hint">Chọn các ứng dụng cá nhân để ẩn khỏi các truy vấn ứng dụng thông thường khi công tắc này bật. Dịch vụ Android, trình khởi chạy, quản trị viên thiết bị, trình cài đặt quản lý ứng dụng riêng và ứng dụng có quyền truy cập toàn bộ danh sách gói vẫn giữ nguyên khả năng hiển thị.</string>
+    <string name="monsterrom_hma_save_error">Không thể lưu lựa chọn hiển thị ứng dụng.</string>
+    <string name="monsterrom_hma_load_error">Không thể tải các ứng dụng đã cài đặt.</string>
+    <string name="keywords_unica_settings">Cài đặt MonsterROM</string>
+    <string name="unica_rom_version_title">Phiên bản ROM</string>
+    <string name="unica_developer_name_title">Nhà phát triển</string>
+    <string name="unica_ui_settings_title">Cài đặt giao diện</string>
+    <string name="unica_spoof_settings_title">Cài đặt giả mạo</string>
+    <string name="unica_extra_settings_title">Cài đặt bổ sung</string>
+    <string name="unica_hma_summary">Ngăn ứng dụng phát hiện các ứng dụng đã cài đặt khác.</string>
+    <string name="unica_menu_reboot_title">Tùy chọn khởi động lại</string>
+    <string name="unica_menu_item_reboot_title">Khởi động lại</string>
+    <string name="unica_menu_item_reboot_recovery_title">Khởi động lại vào Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Khởi động lại vào Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Khởi động lại vào Download</string>
+    <string name="unica_updates_title">Cập nhật MonsterROM</string>
 </resources>

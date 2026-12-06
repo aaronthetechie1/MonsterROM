@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="unica_dialog_reboot_msg">Aby zastosować zmiany, wymagane jest ponowne uruchomienie.</string>
     <string name="unica_dialog_reboot_negative">Nie teraz</string>
@@ -8,4 +8,22 @@
     <string name="unica_games_spoof_title">Odblokuj więcej FPS w grach</string>
     <string name="unica_hma_title">Ukryj zainstalowane aplikacje</string>
     <string name="unica_boot_sound_title">Odtwórz dźwięk uruchamiania</string>
+    <string name="unica_vulkan_title">Włącz renderer Vulkan</string>
+    <string name="unica_vulkan_summary">Używaj Vulkan do renderowania interfejsu po ponownym uruchomieniu.</string>
+    <string name="monsterrom_hma_hint">Zaznacz aplikacje osobiste, które mają być ukrywane przed zwykłymi zapytaniami aplikacji, gdy ten przełącznik jest włączony. Usługi Androida, launcher, administratorzy urządzenia, instalatory zarządzające własnymi aplikacjami oraz aplikacje z pełnym dostępem do listy pakietów zachowują zwykłą widoczność.</string>
+    <string name="monsterrom_hma_save_error">Nie można zapisać wyboru widoczności aplikacji.</string>
+    <string name="monsterrom_hma_load_error">Nie można wczytać zainstalowanych aplikacji.</string>
+    <string name="keywords_unica_settings">Ustawienia MonsterROM</string>
+    <string name="unica_rom_version_title">Wersja ROM</string>
+    <string name="unica_developer_name_title">Twórca</string>
+    <string name="unica_ui_settings_title">Ustawienia interfejsu</string>
+    <string name="unica_spoof_settings_title">Ustawienia maskowania</string>
+    <string name="unica_extra_settings_title">Dodatkowe ustawienia</string>
+    <string name="unica_hma_summary">Zapobiega wykrywaniu innych zainstalowanych aplikacji.</string>
+    <string name="unica_menu_reboot_title">Opcje ponownego uruchomienia</string>
+    <string name="unica_menu_item_reboot_title">Uruchom ponownie</string>
+    <string name="unica_menu_item_reboot_recovery_title">Uruchom ponownie w trybie Recovery</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Uruchom ponownie w trybie Fastboot</string>
+    <string name="unica_menu_item_reboot_download_title">Uruchom ponownie w trybie Download</string>
+    <string name="unica_updates_title">Aktualizacje MonsterROM</string>
 </resources>
