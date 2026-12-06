@@ -1,20 +1,44 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: MonsterROM Builder <monsterrom-builder@localhost>
-Date: Sun, 6 Dec 2026 16:40:00 +0100
+Date: Sun, 6 Dec 2026 21:47:00 +0100
 Subject: [PATCH 18/18] kernelsu: detect preloaded KernelSU_Next.apk in throne_tracker
 
 Samsung preload installs preloaded APKs under /data/app/<Name>/<Name>.apk
-(e.g. /data/app/KernelSU_Next/KernelSU_Next.apk) instead of base.apk.
-Allow throne_tracker to match KernelSU_Next.apk alongside base.apk.
+(e.g. /data/app/KernelSU_Next/KernelSU_Next.apk) instead of
+/data/app/~~.../com.rifsxd.ksunext-.../base.apk.
+Allow throne_tracker to match KernelSU_Next.apk alongside base.apk, and
+map /data/app/KernelSU_Next to com.rifsxd.ksunext in crown_manager().
 ---
- drivers/kernelsu/kernel/manager/throne_tracker.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/kernelsu/kernel/manager/throne_tracker.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/kernelsu/kernel/manager/throne_tracker.c b/drivers/kernelsu/kernel/manager/throne_tracker.c
 index 000000000..000000000 100644
 --- a/drivers/kernelsu/kernel/manager/throne_tracker.c
 +++ b/drivers/kernelsu/kernel/manager/throne_tracker.c
-@@ -156,7 +156,9 @@ FILLDIR_RETURN_TYPE my_actor(struct dir_context *ctx, const char *name,
+@@ -51,12 +51,16 @@ static void crown_manager(const char *apk, struct list_head *uid_data)
+ 	if (last_slash)
+ 		*last_slash = '\0'; // strip /base.apk
+ 
+-	if (get_pkg_from_apk_dir_path(pkg, dir_path) < 0) {
+-		pr_err("Failed to get package name from apk dir path: %s\n", dir_path);
+-		return;
++	if (strcmp(dir_path, "/data/app/KernelSU_Next") == 0) {
++		target_pkg = "com.rifsxd.ksunext";
++	} else {
++		if (get_pkg_from_apk_dir_path(pkg, dir_path) < 0) {
++			pr_err("Failed to get package name from apk dir path: %s\n", dir_path);
++			return;
++		}
++		pr_info("manager pkg: %s\n", pkg);
++		target_pkg = pkg;
+ 	}
+-	pr_info("manager pkg: %s\n", pkg);
+-	target_pkg = pkg;
+ #endif
+ 
+ 	list_for_each_entry (np, list, list) {
+@@ -156,7 +160,9 @@ FILLDIR_RETURN_TYPE my_actor(struct dir_context *ctx, const char *name,
  		data->depth = my_ctx->depth - 1;
  		list_add_tail(&data->list, my_ctx->data_path_list);
  	} else {
