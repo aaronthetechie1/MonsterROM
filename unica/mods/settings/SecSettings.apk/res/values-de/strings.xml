@@ -8,4 +8,18 @@
     <string name="unica_games_spoof_title">Höhere FPS in Spielen entsperren</string>
     <string name="unica_hma_title">Installierte Apps verstecken</string>
     <string name="unica_boot_sound_title">Soundeffekt beim Hochfahren abspielen</string>
+    <string name="keywords_unica_settings">Monster-Einstellungen</string>
+    <string name="menu_key_unica_top_settings">top_level_monsterrom</string>
+    <string name="unica_rom_version_title">ROM-Version</string>
+    <string name="unica_developer_name_title">Entwickler</string>
+    <string name="unica_ui_settings_title">UI-Einstellungen</string>
+    <string name="unica_spoof_settings_title">Spoofing-Einstellungen</string>
+    <string name="unica_extra_settings_title">Weitere Einstellungen</string>
+    <string name="unica_hma_summary">Verhindern, dass Apps andere installierte Apps erkennen.</string>
+    <string name="unica_menu_reboot_title">Neustart-Optionen</string>
+    <string name="unica_menu_item_reboot_title">Neustart</string>
+    <string name="unica_menu_item_reboot_recovery_title">Neustart zum Recovery-Modus</string>
+    <string name="unica_menu_item_reboot_fastboot_title">Neustart zum Fastboot-Modus</string>
+    <string name="unica_menu_item_reboot_download_title">Neustart zum Download-Modus</string>
+    <string name="unica_updates_title">MonsterROM Updates</string>
 </resources>
