@@ -26,19 +26,19 @@ diff --git a/res/layout-sw600dp/welcome_activity.xml b/res/layout-sw600dp/welcom
 diff --git a/res/layout/intro_spinner_activity.xml b/res/layout/intro_spinner_activity.xml
 --- a/res/layout/intro_spinner_activity.xml
 +++ b/res/layout/intro_spinner_activity.xml
-@@ -6,6 +6,7 @@
-     </LinearLayout>
-     <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/root_layout" android:paddingTop="@dimen/ssw_welcome_page_layout_margin_top" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
-         <com.samsung.android.vanillavibes.motion.text.view.MotionTextView android:textColor="@color/color_ffffff_nodark" android:gravity="center" android:id="@id/title_text" android:layout_width="match_parent" android:layout_height="122.0dp" android:text="@string/intro_upper_title" android:layout_marginStart="20.0dp" android:layout_marginEnd="20.0dp" style="@style/ssw_intro_title_text_style" />
-+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="4dp" android:text="@string/monsterrom_setup_name" android:textColor="?android:attr/textColorSecondary" android:textSize="16sp" />
-         <View android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
-         <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/select_locale" android:background="@drawable/ripple_text_button" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/ssw_start_button_margin_top" android:layout_marginStart="74.0dp" android:layout_marginEnd="71.0dp">
-             <TextView android:textSize="@dimen/ssw_welcome_page_language_spinner_text_size" android:textColor="@color/color_fafaff_nodark" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/main_locale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_marginEnd="6.0dp" style="@style/NewSEC600" />
+@@ -10,6 +10,7 @@
+         </FrameLayout>
+         <LinearLayout android:gravity="center" android:orientation="vertical" android:paddingTop="@dimen/ssw_welcome_page_layout_margin_top" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
+             <com.samsung.android.vanillavibes.motion.text.view.MotionTextView android:textColor="@color/color_ffffff_nodark" android:gravity="center" android:id="@id/title_text" android:layout_width="match_parent" android:layout_height="122.0dp" android:text="@string/intro_upper_title" android:layout_marginStart="20.0dp" android:layout_marginEnd="20.0dp" style="@style/ssw_intro_title_text_style" />
++            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="4dp" android:text="@string/monsterrom_setup_name" android:textColor="?android:attr/textColorSecondary" android:textSize="16sp" />
+             <View android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+             <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/select_locale" android:background="@drawable/ripple_text_button" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/ssw_start_button_margin_top" android:layout_marginStart="74.0dp" android:layout_marginEnd="71.0dp">
+                 <TextView android:textSize="@dimen/ssw_welcome_page_language_spinner_text_size" android:textColor="@color/color_fafaff_nodark" android:ellipsize="end" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/main_locale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_marginEnd="6.0dp" style="@style/NewSEC600" />
 diff --git a/res/layout-sw600dp/intro_spinner_activity.xml b/res/layout-sw600dp/intro_spinner_activity.xml
 --- a/res/layout-sw600dp/intro_spinner_activity.xml
 +++ b/res/layout-sw600dp/intro_spinner_activity.xml
-@@ -8,6 +8,7 @@
-         <LinearLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="@integer/ssw_oobe_intro_upper_weight" />
+@@ -12,6 +12,7 @@
+         </LinearLayout>
          <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="@integer/ssw_oobe_intro_lower_weight">
              <com.samsung.android.vanillavibes.motion.text.view.MotionTextView android:textColor="@color/color_ffffff_nodark" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/title_text" android:layout_width="@dimen/ssw_outro_page_title_width" android:layout_height="wrap_content" android:text="@string/intro_upper_title" android:lineSpacingExtra="5.0dp" style="@style/ssw_intro_title_text_style" />
 +            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:layout_marginTop="4dp" android:text="@string/monsterrom_setup_name" android:textColor="?android:attr/textColorSecondary" android:textSize="16sp" />
@@ -113,3 +113,4 @@ diff --git a/res/values/arrays.xml b/res/values/arrays.xml
          <item>@string/sequenceitem_osmosis_message_app_data_notice</item>
          <item>@string/sequenceitem_notice</item>
          <item>@string/sequenceitem_disclaimer</item>
+
