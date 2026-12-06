@@ -103,7 +103,7 @@ if ! grep -q "ENABLE_SINGLE_TAKE_LITE.*true" "$WORK_DIR/system/system/cameradata
             ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" \
                 "etc/singletake/SmartCrop/SmartCrop.tflite" 0 0 644 "u:object_r:vendor_configs_file:s0"
         fi
-    elif [[ "$TARGET_CODENAME" == "t2s" ]] && [ -f "$WORK_DIR/vendor/etc/singletake/SmartCrop/SmartCrop.tflite" ]; then
+    elif [[ "$TARGET_CODENAME" == "t2s" || "$TARGET_CODENAME" == "o1s" ]] && [ -f "$WORK_DIR/vendor/etc/singletake/SmartCrop/SmartCrop.tflite" ]; then
         DECODE_APK "system" "system/priv-app/SingleTakeService/SingleTakeService.apk"
         SMART_CROP_READER="$APKTOOL_DIR/system/priv-app/SingleTakeService/SingleTakeService.apk/lib/arm64-v8a/libfixsal.so"
         # SaliencySnapOps::openSnapSession stores the model type before opening SNAP.
@@ -350,6 +350,80 @@ if [[ "$SOURCE_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"super_resolution_raw.arcsoft"
     DELETE_FROM_WORK_DIR "system" "system/lib64/libsuperresolutionraw_wrapper_v2.camera.samsung.so"
     DELETE_FROM_WORK_DIR "system" "system/lib64/libsuperresolution_raw.arcsoft.so"
 fi
+if [[ "$SOURCE_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"image_codec.samsung.v2"* ]] && \
+        [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"image_codec.samsung.v1"* ]]; then
+    TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO="${TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO/image_codec.samsung.v1/image_codec.samsung.v2}"
+    SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_CONFIG_VENDOR_LIB_INFO" "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO"
+fi
+if [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"high_res.arcsoft.v1"* ]] && \
+        [ ! -f "$WORK_DIR/system/system/lib64/libhigh_res.arcsoft.so" ] && \
+        [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libhigh_res.arcsoft.so" ]; then
+    LOG "- Adding target libhigh_res.arcsoft.so for high_res.arcsoft.v1"
+    EVAL "cp -a "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/libhigh_res.arcsoft.so" "$WORK_DIR/system/system/lib64/libhigh_res.arcsoft.so""
+    SET_METADATA "system" "system/lib64/libhigh_res.arcsoft.so" 0 0 644 "u:object_r:system_lib_file:s0"
+fi
+if [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"super_night.mpi.v2"* ]]; then
+    for lib in \
+        libAIQSolution_MPI.camera.samsung.so \
+        libLocalTM_pcc.camera.samsung.so \
+        libMultiFrameProcessing30.camera.samsung.so \
+        libMultiFrameProcessing30.snapwrapper.camera.samsung.so \
+        libMultiFrameProcessing30Tuning.camera.samsung.so \
+        libObjectDetector_v1.camera.samsung.so \
+        libSwIsp_core.camera.samsung.so \
+        libSwIsp_wrapper_v1.camera.samsung.so; do
+        if [ ! -f "$WORK_DIR/system/system/lib64/$lib" ] && \
+                [ -f "$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/$lib" ]; then
+            LOG "- Adding target $lib for super_night.mpi.v2"
+            EVAL "cp -a \"$FW_DIR/$TARGET_FIRMWARE_PATH/system/system/lib64/$lib\" \"$WORK_DIR/system/system/lib64/$lib\""
+            SET_METADATA "system" "system/lib64/$lib" 0 0 644 "u:object_r:system_lib_file:s0"
+        fi
+    done
+fi
+
+# Replace ARMv8.4 FEAT_LRCPC2 stlur* instructions with ARMv8.0 stur* for ARMv8.2 targets
+python3 - "$WORK_DIR/system/system/lib64" << 'EOF'
+import os, struct, sys
+
+lib_dir = sys.argv[1]
+targets = [
+    "libSmartScan.camera.samsung.so",
+    "libDocRectifyWrapper.camera.samsung.so",
+    "libaifrc.aidl.quram.so",
+    "libimagecodec.quram.so",
+]
+for name in targets:
+    path = os.path.join(lib_dir, name)
+    if not os.path.isfile(path):
+        continue
+    data = bytearray(open(path, "rb").read())
+    e_shoff = struct.unpack_from("<Q", data, 40)[0]
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", data, 58)
+    shstr_off = struct.unpack_from("<Q", data, e_shoff + e_shstrndx * e_shentsize + 24)[0]
+    shstr_sz = struct.unpack_from("<Q", data, e_shoff + e_shstrndx * e_shentsize + 32)[0]
+    shstr = data[shstr_off:shstr_off + shstr_sz]
+    patched = 0
+    for i in range(e_shnum):
+        off = e_shoff + i * e_shentsize
+        sh_name, sh_type, sh_flags, _, sh_offset, sh_size = struct.unpack_from("<IIQQQQ", data, off)
+        sname = shstr[sh_name:shstr.find(0, sh_name)].decode(errors="ignore")
+        if sname == ".text" and (sh_flags & 4):
+            for pos in range(sh_offset, sh_offset + sh_size, 4):
+                insn = struct.unpack_from("<I", data, pos)[0]
+                # Integer STLURB/STLURH/STLUR (size 00/01/10/11, bits 29:21 = 011001000, bits 11:10 = 00)
+                if (insn & 0x3fe00c00) == 0x19000000:
+                    new_insn = insn ^ 0x21000000  # -> STURB/STURH/STUR
+                    struct.pack_into("<I", data, pos, new_insn)
+                    patched += 1
+                # SIMD/FP STLUR (bits 29:21 = 011101000, bits 11:10 = 10)
+                elif (insn & 0x3fe00c00) == 0x1d000800:
+                    new_insn = insn ^ 0x21000800  # -> STUR (SIMD/FP)
+                    struct.pack_into("<I", data, pos, new_insn)
+                    patched += 1
+    if patched:
+        open(path, "wb").write(data)
+        print(f"Patched {patched} FEAT_LRCPC2 instructions in {name}")
+EOF
 SOURCE_CAMERA_DOCUMENTSCAN_SOLUTIONS="$(GET_FLOATING_FEATURE_CONFIG "$FW_DIR/$SOURCE_FIRMWARE_PATH/system/system/etc/floating_feature.xml" "SEC_FLOATING_FEATURE_CAMERA_DOCUMENTSCAN_SOLUTIONS")"
 TARGET_CAMERA_DOCUMENTSCAN_SOLUTIONS="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_CAMERA_DOCUMENTSCAN_SOLUTIONS")"
 if [[ "$SOURCE_CAMERA_DOCUMENTSCAN_SOLUTIONS" == *"AI_DEWARPING"* ]] && \
@@ -363,6 +437,155 @@ fi
 if [ -f "$WORK_DIR/system/system/lib64/libImageSegmenter_v1.camera.samsung.so" ] && \
         [ ! -d "$WORK_DIR/vendor/etc/portrait_data/LF_segmenter" ]; then
     DELETE_FROM_WORK_DIR "system" "system/lib64/libImageSegmenter_v1.camera.samsung.so"
+fi
+
+
+# Clear unsupported secondPicCbImgSizeConfig (e.g. 4032x3024 on S21 64MP CameraDevice-50)
+if [ -f "$WORK_DIR/system/system/priv-app/SamsungCamera/SamsungCamera.apk" ]; then
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+    python3 - "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" << 'EOF'
+import re, sys
+from pathlib import Path
+
+cam_dir = Path(sys.argv[1])
+maker_base = next(cam_dir.glob("smali*/com/samsung/android/camera/core2/maker/MakerBase.smali"))
+src = maker_base.read_text()
+pattern = re.compile(
+    r"(    iget-object p0, p2, Lcom/samsung/android/camera/core2/container/DeviceConfiguration;->n:Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;\n(?:\s*\.line \d+\n)*\s*invoke-static \{p0\}, Ljava/util/Optional;->ofNullable\(Ljava/lang/Object;\)Ljava/util/Optional;)"
+)
+if "cond_clear_second_done" not in src:
+    assert pattern.search(src), "MakerBase secondPicCbImgSizeConfig block not found"
+    replacement = """    iget-object p0, p2, Lcom/samsung/android/camera/core2/container/DeviceConfiguration;->n:Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;
+
+    if-eqz p0, :cond_clear_second_done
+
+    invoke-virtual {p1, v0}, Lcom/samsung/android/camera/core2/CamCapability;->E(Ljava/lang/Integer;)Ljava/util/List;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;->a:Landroid/util/Size;
+
+    invoke-interface {v1, v2}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_clear_second_done
+
+    const/4 p0, 0x0
+
+    iput-object p0, p2, Lcom/samsung/android/camera/core2/container/DeviceConfiguration;->n:Lcom/samsung/android/camera/core2/container/PicCbImgSizeConfig;
+
+    :cond_clear_second_done
+    invoke-static {p0}, Ljava/util/Optional;->ofNullable(Ljava/lang/Object;)Ljava/util/Optional;"""
+    maker_base.write_text(pattern.sub(replacement, src, count=1))
+    print("Patched MakerBase.smali in camera/customize.sh")
+
+# Ensure PreviewAnimationLayerView.onPreviewSnapShotError invokes pending callback (e.g. 64MP resolution switch)
+palv = next(cam_dir.glob("smali*/com/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView.smali"))
+psrc = palv.read_text()
+m_runnable = re.search(
+    r'const-string v0, "onPreviewSnapShotError : ignored, preview animation was cancelled".*?'
+    r'new-instance v0, (L[^;]+;)\s+const/4 v1, 0x1\s+invoke-direct \{v0, p0, v1\}, \1-><init>\(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I\)V.*?'
+    r'(:cond_1\s+const/4 v0, 0x1\s+iput-boolean v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->e:Z.*?\.end method)',
+    psrc,
+    re.S,
+)
+assert m_runnable, "PreviewAnimationLayerView onPreviewSnapShotError block not found"
+runnable_desc = m_runnable.group(1)
+runnable_path = next(cam_dir.glob(f"smali*/{runnable_desc[1:-1]}.smali"))
+m_cb_field = re.search(
+    r'iget-object v\d+, v\d+, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:Lcb/z1;)',
+    psrc,
+)
+assert m_cb_field, "PreviewAnimationLayerView Lcb/z1 callback field not found"
+cb_field = m_cb_field.group(1)
+
+m_pres = re.search(
+    r'iget-object p0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:L[^;]+;)\s+check-cast p0, (L[^;]+;)',
+    psrc,
+)
+assert m_pres, "PreviewAnimationLayerView presenter field not found"
+pres_field, pres_cls = m_pres.group(1), m_pres.group(2)
+m_handler = re.search(
+    rf'check-cast v\d+, {re.escape(pres_cls)}\s+iget-object [^,]+, v\d+, {re.escape(pres_cls)}->([a-zA-Z0-9_]+:Landroid/os/Handler;)',
+    psrc,
+)
+assert m_handler, "PreviewAnimationLayerPresenter Handler field not found"
+handler_field = m_handler.group(1)
+
+if handler_field not in m_runnable.group(2):
+    old_cond1 = m_runnable.group(2).removesuffix("\n.end method")
+    new_cond1 = (
+        ":cond_1\n"
+        "    const/4 v0, 0x1\n\n"
+        "    iput-boolean v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->e:Z\n\n"
+        f"    new-instance v0, {runnable_desc}\n\n"
+        "    const/4 v1, 0x2\n\n"
+        f"    invoke-direct {{v0, p0, v1}}, {runnable_desc}-><init>(Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;I)V\n\n"
+        f"    iget-object v1, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{pres_field}\n\n"
+        f"    check-cast v1, {pres_cls}\n\n"
+        f"    iget-object v1, v1, {pres_cls}->{handler_field}\n\n"
+        "    invoke-virtual {v1, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z\n\n"
+        "    return-void"
+    )
+    palv.write_text(psrc.replace(old_cond1, new_cond1, 1))
+    print("Patched PreviewAnimationLayerView.smali in camera/customize.sh")
+
+rsrc = runnable_path.read_text()
+if ":cond_snap_err_done" not in rsrc:
+    r_anchor = f"    iget v0, p0, {runnable_desc}->a:I\n\n    packed-switch v0, :pswitch_data_0"
+    assert r_anchor in rsrc, "run() dispatch not found in PreviewAnimationLayerView runnable"
+    r_repl = (
+        f"    iget v0, p0, {runnable_desc}->a:I\n\n"
+        "    const/4 v1, 0x2\n\n"
+        "    if-ne v0, v1, :cond_not_snap_err\n\n"
+        f"    iget-object p0, p0, {runnable_desc}->b:Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;\n\n"
+        f"    iget-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
+        "    if-eqz v0, :cond_snap_err_done\n\n"
+        "    invoke-interface {v0}, Lcb/z1;->c()V\n\n"
+        "    const/4 v0, 0x0\n\n"
+        f"    iput-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
+        "    :cond_snap_err_done\n"
+        "    return-void\n\n"
+        "    :cond_not_snap_err\n"
+        "    packed-switch v0, :pswitch_data_0"
+    )
+    runnable_path.write_text(rsrc.replace(r_anchor, r_repl, 1))
+    print(f"Patched {runnable_path.name} in camera/customize.sh")
+
+# Use Surface instead of SurfaceView for PixelCopy preview snapshots (fixes error 3 on S21 HAL)
+for smali in cam_dir.glob("smali*/ud/*.smali"):
+    usrc = smali.read_text()
+    if "Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;" not in usrc:
+        continue
+    old_pc = (
+        "    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z\n\n"
+        "    move-result p1\n\n"
+        "    if-nez p1, :cond_3\n\n"
+        "    goto :goto_0\n\n"
+        "    :cond_3\n"
+        "    if-nez p2, :cond_4\n\n"
+        "    invoke-static {p0, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_4\n"
+        "    invoke-static {p0, p2, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+    )
+    new_pc = (
+        "    invoke-virtual {p1}, Landroid/view/Surface;->isValid()Z\n\n"
+        "    move-result v0\n\n"
+        "    if-nez v0, :cond_3\n\n"
+        "    goto :goto_0\n\n"
+        "    :cond_3\n"
+        "    if-nez p2, :cond_4\n\n"
+        "    invoke-static {p1, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V\n\n"
+        "    return-void\n\n"
+        "    :cond_4\n"
+        "    invoke-static {p1, p2, p3, p4, p5}, Landroid/view/PixelCopy;->request(Landroid/view/Surface;Landroid/graphics/Rect;Landroid/graphics/Bitmap;Landroid/view/PixelCopy$OnPixelCopyFinishedListener;Landroid/os/Handler;)V"
+    )
+    assert old_pc in usrc, f"PixelCopy SurfaceView block not found in {smali.name}"
+    smali.write_text(usrc.replace(old_pc, new_pc, 1))
+    print(f"Patched {smali.name} PixelCopy Surface fallback in camera/customize.sh")
+EOF
 fi
 
 # Fix device model number in photo/video metadata
