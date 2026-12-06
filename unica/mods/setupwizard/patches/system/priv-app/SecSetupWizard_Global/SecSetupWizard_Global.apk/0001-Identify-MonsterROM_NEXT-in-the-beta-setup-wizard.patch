@@ -52,7 +52,7 @@ diff --git a/res/values/strings.xml b/res/values/strings.xml
      <string name="xos_qr_module_style">@string/qs_qr_module_style</string>
      <string name="yes_agree_baidu">Allow Baidu location services to collect anonymous location data. This will occur even when no applications are running.</string>
      <string name="your_choice">Your Choices</string>
-+    <string name="monsterrom_setup_name" translatable="false">MonsterROM_NEXT @ROM_VERSION@</string>
++    <string name="monsterrom_setup_name" translatable="false">MonsterROM @ROM_VERSION@</string>
  </resources>
 diff --git a/res/values/arrays.xml b/res/values/arrays.xml
 --- a/res/values/arrays.xml

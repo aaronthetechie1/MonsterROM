@@ -9,7 +9,11 @@ APPLY_PATCH "system" "system/priv-app/SecSetupWizard_Global/SecSetupWizard_Globa
     "$SETUP_PATCH_DIR/0002-Show-the-MonsterROM-notice-in-the-beta-setup-flow.patch"
 
 SETUP_DEVICE_NAME="${TARGET_NAME%% (*}"
-SETUP_ROM_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
+SETUP_ROM_VERSION="${ROM_VERSION%%-*}"
+SETUP_ROM_VERSION="${SETUP_ROM_VERSION%+}"
+if [ -z "$SETUP_ROM_VERSION" ] && [ -f "$SRC_DIR/unica/configs/version.sh" ]; then
+    SETUP_ROM_VERSION="$(awk -F= '/^VERSION_(MAJOR|MINOR|PATCH)=/ { v = (v ? v "." : "") $2 } END { print v }' "$SRC_DIR/unica/configs/version.sh")"
+fi
 
 for f in "$SETUP_APK_DIR"/res/values*/strings.xml; do
     [ -f "$f" ] || continue
