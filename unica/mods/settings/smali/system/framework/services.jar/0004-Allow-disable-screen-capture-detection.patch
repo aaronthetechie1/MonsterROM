@@ -32,7 +32,7 @@ diff --git a/smali_classes2/com/android/server/wm/ScreenRecordingCallbackControl
 diff --git a/smali_classes2/com/android/server/wm/WindowManagerService.smali b/smali_classes2/com/android/server/wm/WindowManagerService.smali
 --- a/smali_classes2/com/android/server/wm/WindowManagerService.smali
 +++ b/smali_classes2/com/android/server/wm/WindowManagerService.smali
-@@ -10716,6 +10716,29 @@
+@@ -28733,6 +28733,29 @@
  
      if-eqz v0, :cond_1
  
