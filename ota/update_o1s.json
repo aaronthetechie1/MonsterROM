@@ -1,0 +1,12 @@
+{
+  "rom_name": "MonsterROM 9.5.2",
+  "rom_device": "o1s",
+  "rom_version": "9.5.2",
+  "rom_latest": 20261207,
+  "banner_img": "",
+  "changelog_md": "- One UI 9.5 / Android 17 QPR2 (SM-S942B)\n- MonsterUpdater (1-zu-1 Download-UI)\n- SM-G991N (Korean Variant) Support\n- Monster Settings Extra-Optionen & KernelSU Next Fix",
+  "download_url": "https://sourceforge.net/projects/monsterrom/files/o1s/MonsterROM_9.5.2-a9b4e801-dirty_20261207_o1s-sign.zip/download",
+  "file_size": "6.41 GB",
+  "sha256": "607bbd9b39c6f8f64ce2acf065ae4b43b65bae66cf00421201a4849131ece150",
+  "rom_date": "December 7, 2026"
+}
