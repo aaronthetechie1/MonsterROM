@@ -65,12 +65,17 @@ PREPARE_SCRIPT()
         OUTPUT_FILE+="$(grep "^device" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
         if $INCREMENTAL; then
             local SOURCE_BUILD_INFO
+            local SOURCE_VERSION
+            local TARGET_VERSION
 
             EVAL "unzip -p \"$SOURCE_ZIP\" \"build_info.txt\"" || exit 1
             SOURCE_BUILD_INFO="$(unzip -p "$SOURCE_ZIP" "build_info.txt")"
+            SOURCE_VERSION="$(grep "^version" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
+            TARGET_VERSION="$(grep "^version" <<< "$TARGET_BUILD_INFO" | cut -d "=" -f 2 -s)"
 
             OUTPUT_FILE+="-INCREMENTAL_"
             OUTPUT_FILE+="$(grep "^timestamp" <<< "$SOURCE_BUILD_INFO" | cut -d "=" -f 2 -s)"
+            OUTPUT_FILE+="_${SOURCE_VERSION}-${TARGET_VERSION}"
         fi
         if ! $DEBUG || $ROM_IS_OFFICIAL; then
             OUTPUT_FILE+="-sign"
