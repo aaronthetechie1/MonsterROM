@@ -134,6 +134,138 @@ if old in s:
 PYEOF
         fi
         unset SMART_CROP_SMALI
+        # Exynos 2100 camera HAL does not provide UNIHAL_RM_SUPPORTED scores,
+        # so ensure FrameInfo.rmScores is non-null and -1.0f clarity does not
+        # reject frames in Z0.a.
+        SINGLETAKE_SMALI_DIR="$APKTOOL_DIR/system/priv-app/SingleTakeService/SingleTakeService.apk/smali"
+        if [ -d "$SINGLETAKE_SMALI_DIR" ]; then
+            python3 - "$SINGLETAKE_SMALI_DIR" << 'PYEOF'
+import sys
+from pathlib import Path
+
+base = Path(sys.argv[1])
+
+fi = base / "com/samsung/android/singletake/service/json/FrameInfo.smali"
+if fi.exists():
+    s = fi.read_text()
+    old_fi = """    iput-object v0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->mFileName:Ljava/lang/String;
+
+    return-void"""
+    new_fi = """    iput-object v0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->mFileName:Ljava/lang/String;
+
+    new-instance v0, Lcom/samsung/android/singletake/service/json/RMScores;
+
+    invoke-direct {v0}, Lcom/samsung/android/singletake/service/json/RMScores;-><init>()V
+
+    iput-object v0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    return-void"""
+    if old_fi in s:
+        fi.write_text(s.replace(old_fi, new_fi, 1))
+
+jc = base / "j0/c.smali"
+if jc.exists():
+    s = jc.read_text()
+    old_jc = "    iput-object v6, v2, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;"
+    new_jc = """    if-eqz v6, :cond_skip_rm
+
+    iput-object v6, v2, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    :cond_skip_rm"""
+    if ":cond_skip_rm" not in s and old_jc in s:
+        jc.write_text(s.replace(old_jc, new_jc, 1))
+
+za = base / "Z0/a.smali"
+if za.exists():
+    s = za.read_text()
+    old_b = """    iget-object v4, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    iget v4, v4, Lcom/samsung/android/singletake/service/json/RMScores;->clarityScore:F"""
+    new_b = """    iget-object v4, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    if-nez v4, :cond_has_rm_b
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_has_rm_b
+    iget v4, v4, Lcom/samsung/android/singletake/service/json/RMScores;->clarityScore:F"""
+    if ":cond_has_rm_b" not in s and old_b in s:
+        s = s.replace(old_b, new_b, 1)
+
+    old_b2 = """    cmpl-float v1, v0, v1
+
+    if-eqz v1, :cond_2"""
+    new_b2 = """    cmpl-float v1, v0, v1
+
+    if-nez v1, :cond_not_neg1_b
+
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_not_neg1_b"""
+    if ":cond_not_neg1_b" not in s and old_b2 in s:
+        s = s.replace(old_b2, new_b2, 1)
+
+    old_c = """    iget-object p0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    iget p0, p0, Lcom/samsung/android/singletake/service/json/RMScores;->exposureScore:F"""
+    new_c = """    iget-object p0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    if-eqz p0, :cond_no_rm_c
+
+    iget v0, p0, Lcom/samsung/android/singletake/service/json/RMScores;->clarityScore:F
+
+    const/high16 v1, -0x40800000    # -1.0f
+
+    cmpl-float v0, v0, v1
+
+    if-eqz v0, :cond_no_rm_c
+
+    iget p0, p0, Lcom/samsung/android/singletake/service/json/RMScores;->exposureScore:F
+
+    goto :goto_check_exp_c
+
+    :cond_no_rm_c
+    const/4 p0, 0x0
+
+    return p0
+
+    :goto_check_exp_c
+    const/4 v1, 0x0"""
+    if ":cond_no_rm_c" not in s and old_c in s:
+        s = s.replace(old_c, new_c, 1)
+
+    old_d = """    iget-object p0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    iget p0, p0, Lcom/samsung/android/singletake/service/json/RMScores;->clarityScore:F"""
+    new_d = """    iget-object p0, p0, Lcom/samsung/android/singletake/service/json/FrameInfo;->rmScores:Lcom/samsung/android/singletake/service/json/RMScores;
+
+    if-eqz p0, :cond_no_rm_d
+
+    iget p0, p0, Lcom/samsung/android/singletake/service/json/RMScores;->clarityScore:F
+
+    const/high16 v0, -0x40800000    # -1.0f
+
+    cmpl-float v0, p0, v0
+
+    if-nez v0, :cond_check_clarity_d
+
+    :cond_no_rm_d
+    const/4 p0, 0x0
+
+    return p0
+
+    :cond_check_clarity_d"""
+    if ":cond_no_rm_d" not in s and old_d in s:
+        s = s.replace(old_d, new_d, 1)
+
+    za.write_text(s)
+PYEOF
+        fi
+        unset SINGLETAKE_SMALI_DIR
     else
         # TODO handle this condition
         # shellcheck disable=SC2034

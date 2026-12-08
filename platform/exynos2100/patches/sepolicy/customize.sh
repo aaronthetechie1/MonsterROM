@@ -42,3 +42,14 @@ if ! grep -q "(allow priv_app_30_0 hal_snap_service" "$WORK_DIR/vendor/etc/selin
 (allow priv_app_30_0 snap_hidl (fd (use)))
 EOF
 fi
+
+# SingleTakeService runs in platform_app_36 (mapped to platform_app_30_0).
+if ! grep -q "(allow platform_app_30_0 hal_snap_service" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"; then
+    LOG "- Allowing platform_app to access hal_snap_service"
+    cat << 'EOF' >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+(allow platform_app_30_0 hal_snap_service (service_manager (find)))
+(allow platform_app_30_0 snap_hidl (binder (call transfer)))
+(allow snap_hidl platform_app_30_0 (binder (transfer)))
+(allow platform_app_30_0 snap_hidl (fd (use)))
+EOF
+fi
