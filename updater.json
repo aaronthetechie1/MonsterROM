@@ -1,0 +1,7 @@
+{
+  "versionCode": 52,
+  "versionName": "1.0.51",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/45b0d8379143439a4fbce53c0c3b7a7791bde26c/MonsterUpdater.apk",
+  "sha256": "91ede72a8a086e4d7b2b56dfda3ca6e9e2579aa7d1fca752722a60333d08ba80",
+  "changelog": "- Added compatibility validation for local ZIP updates (checks updater-binary, device codename, and incremental base version/timestamp)"
+}
