@@ -36,3 +36,15 @@ if [[ "$TARGET_CODENAME" != "t2s" && "$TARGET_CODENAME" != "o1s" ]]; then
     APPLY_PATCH "system" "system/framework/services.jar" \
         "$MODPATH/vendor_warning/services.jar/0001-Disable-vendor-mismatch-warning.patch"
 fi
+
+# Allow third-party lockscreen widgets (e.g. TWidget) on user builds in AODService_v80
+if [ -f "$WORK_DIR/system/system/priv-app/AODService_v80/AODService_v80.apk" ]; then
+    SMALI_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
+        "smali_classes3/aod/jr6.smali" "return" \
+        'b(Landroid/content/Context;Ljava/lang/String;)Z' \
+        'true'
+    SMALI_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
+        "smali_classes2/aod/a10.smali" "return" \
+        'a(Ljava/lang/String;)Z' \
+        'true'
+fi
