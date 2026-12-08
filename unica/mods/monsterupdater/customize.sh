@@ -1,6 +1,54 @@
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
+LOG_STEP_IN "- Checking for latest MonsterUpdater APK on updater branch"
+MU_APK_PATH="$MODPATH/system/priv-app/MonsterUpdater/MonsterUpdater.apk"
+MU_META_URL="https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/updater/updater.json?t=$(date +%s)"
+if command -v curl >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1; then
+    MU_TMP_APK="$(mktemp)"
+    if python3 - "$MU_META_URL" "$MU_APK_PATH" "$MU_TMP_APK" <<'PYEOF'
+import hashlib, json, subprocess, sys, urllib.request
+
+meta_url, dest_apk, tmp_apk = sys.argv[1:4]
+req = urllib.request.Request(meta_url, headers={"Cache-Control": "no-cache"})
+with urllib.request.urlopen(req, timeout=15) as r:
+    meta = json.loads(r.read().decode("utf-8"))
+
+dl_url = meta.get("downloadUrl", "").strip()
+expected_sha = meta.get("sha256", "").strip().lower()
+if not dl_url:
+    raise RuntimeError("Missing downloadUrl in updater.json")
+
+with urllib.request.urlopen(dl_url, timeout=60) as r, open(tmp_apk, "wb") as f:
+    while True:
+        chunk = r.read(65536)
+        if not chunk:
+            break
+        f.write(chunk)
+
+if expected_sha:
+    h = hashlib.sha256()
+    with open(tmp_apk, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    actual = h.hexdigest().lower()
+    if actual != expected_sha:
+        raise RuntimeError(f"SHA256 mismatch: {actual} != {expected_sha}")
+
+print(f"Downloaded MonsterUpdater {meta.get('versionName', '')} ({meta.get('versionCode', '')})")
+PYEOF
+    then
+        mv -f "$MU_TMP_APK" "$MU_APK_PATH"
+        chmod 644 "$MU_APK_PATH"
+    else
+        rm -f "$MU_TMP_APK"
+        LOGW "Failed to fetch MonsterUpdater APK from GitHub; using local copy"
+    fi
+fi
+unset MU_APK_PATH MU_META_URL MU_TMP_APK
+LOG_STEP_OUT
+
+
 ADD_TO_WORK_DIR "$MODPATH" "system" "." 0 0 755 "u:object_r:system_file:s0"
 
 LOG_STEP_IN "- Patching SecSettings to use MonsterUpdater"
