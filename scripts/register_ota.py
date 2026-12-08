@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register a MonsterROM OTA ZIP in ota/update_<device>.json on the updater branch."""
+"""Upload a MonsterROM OTA ZIP to SourceForge and register it on the updater branch."""
 
 from __future__ import annotations
 
@@ -15,8 +15,9 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+SOURCEFORGE_PROJECT_DEFAULT = "monsterrom"
 SOURCEFORGE_URL_TEMPLATE = (
-    "https://sourceforge.net/projects/monsterrom/files/{device}/{zip_name}/download"
+    "https://sourceforge.net/projects/{project}/files/{sf_dir}/{zip_name}/download"
 )
 
 
@@ -80,7 +81,7 @@ def get_git_commits(repo: Path, since_ref: str | None, limit: int = 10) -> list[
     return [line for line in out.splitlines() if line.strip()]
 
 
-def prompt_changelog(repo: Path, suggested: list[str]) -> str:
+def prompt_changelog(suggested: list[str]) -> str:
     print("\nRecent commits on current branch:")
     for line in suggested:
         print(f"  {line}")
@@ -100,9 +101,43 @@ def prompt_changelog(repo: Path, suggested: list[str]) -> str:
     return "\n".join(lines) if lines else "\n".join(suggested)
 
 
+def resolve_sf_user(repo: Path, cli_user: str | None) -> str:
+    if cli_user:
+        return cli_user
+    env_user = os.environ.get("SF_USER", "").strip()
+    if env_user:
+        return env_user
+    res = subprocess.run(
+        ["git", "-C", str(repo), "config", "--get", "sourceforge.user"],
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    if res.returncode == 0 and res.stdout.strip():
+        return res.stdout.strip()
+    user = input("SourceForge username (saved to git config sourceforge.user): ").strip()
+    if not user:
+        raise SystemExit("Error: SourceForge username is required for upload (or pass --no-upload)")
+    subprocess.run(["git", "-C", str(repo), "config", "sourceforge.user", user], check=True)
+    return user
+
+
+def upload_to_sourceforge(zip_path: Path, sf_user: str, sf_project: str, sf_dir: str) -> None:
+    remote_dest = f"{sf_user}@frs.sourceforge.net:/home/frs/project/{sf_project}/{sf_dir}/"
+    if shutil.which("rsync"):
+        cmd = ["rsync", "-avP", "-e", "ssh", str(zip_path), remote_dest]
+    elif shutil.which("scp"):
+        cmd = ["scp", str(zip_path), remote_dest]
+    else:
+        raise SystemExit("Error: neither rsync nor scp is installed")
+
+    print(f"Uploading {zip_path.name} to {remote_dest} ...")
+    subprocess.run(cmd, check=True)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Automatically register a MonsterROM OTA ZIP on the updater branch."
+        description="Upload a MonsterROM OTA ZIP to SourceForge and register it on the updater branch."
     )
     parser.add_argument("zip_path", type=Path, help="Path to the signed OTA .zip file")
     parser.add_argument("--url", help="Custom download URL (defaults to SourceForge path)")
@@ -115,10 +150,18 @@ def main() -> int:
         help="Auto-generate changelog from git commits (optionally pass base ref, e.g. 15533a58)",
     )
     parser.add_argument("--rom-name", help="Override rom_name (e.g. 'MonsterROM 9.6.0')")
+    parser.add_argument("--sf-user", help="SourceForge username (or set SF_USER / git config sourceforge.user)")
+    parser.add_argument(
+        "--sf-project",
+        default=SOURCEFORGE_PROJECT_DEFAULT,
+        help=f"SourceForge project name (default: {SOURCEFORGE_PROJECT_DEFAULT})",
+    )
+    parser.add_argument("--sf-dir", help="SourceForge subfolder (defaults to device codename)")
+    parser.add_argument("--no-upload", action="store_true", help="Skip SourceForge upload")
     parser.add_argument("--remote", default="fork", help="Git remote (default: fork)")
     parser.add_argument("--branch", default="updater", help="Target branch (default: updater)")
     parser.add_argument("--no-push", action="store_true", help="Commit locally without pushing")
-    parser.add_argument("--dry-run", action="store_true", help="Print JSON entry and exit")
+    parser.add_argument("--dry-run", action="store_true", help="Print upload command + JSON entry and exit")
     args = parser.parse_args()
 
     zip_path = args.zip_path.resolve()
@@ -132,11 +175,12 @@ def main() -> int:
     if not device or not rom_version:
         raise SystemExit("Error: build_info.txt must contain 'device' and 'version'")
 
+    sf_dir = args.sf_dir or device
     base_ver = rom_version.split("-", 1)[0]
     rom_name = args.rom_name or f"MonsterROM {base_ver}"
     zip_name = zip_path.name
     download_url = args.url or SOURCEFORGE_URL_TEMPLATE.format(
-        device=device, zip_name=zip_name
+        project=args.sf_project, sf_dir=sf_dir, zip_name=zip_name
     )
     rom_date = format_rom_date(info.get("timestamp"))
     file_size = format_size(zip_path.stat().st_size)
@@ -152,7 +196,7 @@ def main() -> int:
         since_ref = None if args.from_git == "AUTO" else args.from_git
         changelog_md = "\n".join(get_git_commits(repo_root, since_ref))
     else:
-        changelog_md = prompt_changelog(repo_root, get_git_commits(repo_root, None))
+        changelog_md = prompt_changelog(get_git_commits(repo_root, None))
 
     entry = {
         "zip_name": zip_name,
@@ -165,8 +209,18 @@ def main() -> int:
     }
 
     if args.dry_run:
+        if not args.no_upload:
+            sf_user = args.sf_user or os.environ.get("SF_USER") or "<sf-user>"
+            print(
+                f"[dry-run] Would upload: rsync -avP -e ssh {zip_path} "
+                f"{sf_user}@frs.sourceforge.net:/home/frs/project/{args.sf_project}/{sf_dir}/"
+            )
         print(json.dumps(entry, indent=2, ensure_ascii=False))
         return 0
+
+    if not args.no_upload:
+        sf_user = resolve_sf_user(repo_root, args.sf_user)
+        upload_to_sourceforge(zip_path, sf_user, args.sf_project, sf_dir)
 
     print(f"Fetching {args.remote}/{args.branch}...")
     run_git(repo_root, ["fetch", args.remote, args.branch])
