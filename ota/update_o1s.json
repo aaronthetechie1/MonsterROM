@@ -1,12 +1,12 @@
 {
-  "rom_name": "MonsterROM 9.5.2",
+  "rom_name": "MonsterROM 9.6.0",
   "rom_device": "o1s",
-  "rom_version": "9.5.2",
-  "rom_latest": 20261207,
+  "rom_version": "9.6.0",
+  "rom_latest": 20261208,
   "banner_img": "",
-  "changelog_md": "- One UI 9.5 / Android 17 QPR2 (SM-S942B)\n- MonsterUpdater (1-zu-1 Download-UI)\n- SM-G991N (Korean Variant) Support\n- Monster Settings Extra-Optionen & KernelSU Next Fix",
-  "download_url": "https://sourceforge.net/projects/monsterrom/files/o1s/MonsterROM_9.5.2-a9b4e801-dirty_20261207_o1s-sign.zip/download",
-  "file_size": "6.41 GB",
-  "sha256": "607bbd9b39c6f8f64ce2acf065ae4b43b65bae66cf00421201a4849131ece150",
-  "rom_date": "December 7, 2026"
+  "changelog_md": "- Initial public MonsterROM 9.6.0 release with incremental OTA support\n- One UI 9.5 / Android 17 QPR2 base from Galaxy S26 (SM-S942B)\n- Korean SM-G991N variant support\n- MonsterUpdater v1.0.6 (One UI / FotaAgent UI, self-update branch, Last Update menu, One UI button recoil)\n- Bluetooth A2DP audio fix (disabled A2DP hardware offload)\n- Codec2 SBWC disabled for SkiaVK / Vulkan compatibility\n- Samsung Language Core support (libenn_user_lib.so + public.libraries.txt)\n- Single Take fixes (hal_snap_service SELinux access, SmartCrop crash fix, libFacialBasedSelfieCorrection)\n- Ported services.jar & framework.jar smali patches to SM-S942B\n- KernelSU Next preload detection & Monster Settings extra options",
+  "download_url": "https://sourceforge.net/projects/monsterrom/files/o1s/MonsterROM_9.6.0-b11cfe87_20261208_o1s-INCREMENTAL_1796682597-sign.zip/download",
+  "file_size": "233 MB",
+  "sha256": "e8ba2141f2172a74098877bd304d46505933a0672bb60946621264163a6bcd5b",
+  "rom_date": "December 8, 2026"
 }
