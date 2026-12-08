@@ -110,6 +110,30 @@ if ! grep -q "ENABLE_SINGLE_TAKE_LITE.*true" "$WORK_DIR/system/system/cameradata
         # Type 2 selects the S21+ TFLite file and its GPU options.
         HEX_PATCH "$SMART_CROP_READER" "891b0094600a00b98b1b0094680a40b9" "40008052600a00b98b1b0094680a40b9"
         unset SMART_CROP_READER
+        SMART_CROP_SMALI="$APKTOOL_DIR/system/priv-app/SingleTakeService/SingleTakeService.apk/smali/com/samsung/android/singletake/service/stc/engines/EngineSalientSmartCrop.smali"
+        if [ -f "$SMART_CROP_SMALI" ]; then
+            python3 - "$SMART_CROP_SMALI" << 'PYEOF'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+s = p.read_text()
+old = """.method public final k()V
+    .locals 1
+
+    sget-boolean v0, Lp0/c;->d:Z"""
+new = """.method public final k()V
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/samsung/android/singletake/service/stc/engines/EngineSalientSmartCrop;->b:Z
+
+    if-eqz v0, :cond_0
+
+    sget-boolean v0, Lp0/c;->d:Z"""
+if old in s:
+    p.write_text(s.replace(old, new, 1))
+PYEOF
+        fi
+        unset SMART_CROP_SMALI
     else
         # TODO handle this condition
         # shellcheck disable=SC2034

@@ -31,3 +31,14 @@ for FILE in passwd group; do
     fi
 done
 unset FILE ENTRY DEST
+
+# Allow priv_app (e.g. SingleTakeService) to access the vendor SNAP AIDL service.
+if ! grep -q "(allow priv_app_30_0 hal_snap_service" "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"; then
+    LOG "- Allowing priv_app to access hal_snap_service"
+    cat << 'EOF' >> "$WORK_DIR/vendor/etc/selinux/vendor_sepolicy.cil"
+(allow priv_app_30_0 hal_snap_service (service_manager (find)))
+(allow priv_app_30_0 snap_hidl (binder (call transfer)))
+(allow snap_hidl priv_app_30_0 (binder (transfer)))
+(allow priv_app_30_0 snap_hidl (fd (use)))
+EOF
+fi
