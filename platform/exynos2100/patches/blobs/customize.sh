@@ -81,3 +81,20 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/libdk_native_keymint.so"
 ADD_TO_WORK_DIR "r9sxxx" "system" "system/lib64/libdk_native_keymaster.so" 0 0 644 "u:object_r:system_lib_file:s0"
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.keymint-V1-ndk.so"
 LOG_STEP_OUT
+
+LOG_STEP_IN "- Adding ENN user libs for Samsung Language Core"
+for LIB in \
+    libenn_user_lib.so \
+    libenn_common_utils.so \
+    libenn_engine_lib.so \
+    libenn_model.so \
+    libenn_user_driver_cpu.so \
+    libenn_user_driver_gpu_lib.so \
+    libenn_user_driver_unified.so \
+    libenn_cpu_operators.so; do
+    ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib64/$LIB" 0 0 644 "u:object_r:same_process_hal_file:s0"
+done
+if ! grep -qx "libenn_user_lib.so" "$WORK_DIR/vendor/etc/public.libraries.txt"; then
+    EVAL "echo \"libenn_user_lib.so\" >> \"$WORK_DIR/vendor/etc/public.libraries.txt\""
+fi
+LOG_STEP_OUT
