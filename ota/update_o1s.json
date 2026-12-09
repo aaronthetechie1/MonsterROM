@@ -1,15 +1,5 @@
 {
   "rom_name": "MonsterROM 9.6.0",
   "rom_device": "o1s",
-  "updates": [
-    {
-      "zip_name": "MonsterROM_9.6.0-b11cfe87-9.6.0-15533a58-sign.zip",
-      "rom_version": "9.6.0-15533a58",
-      "rom_date": "December 8, 2026",
-      "file_size": "230 MB",
-      "download_url": "https://sourceforge.net/projects/monsterrom/files/o1s/MonsterROM_9.6.0-15533a58_20261208_o1s-INCREMENTAL_1796718582-sign.zip/download",
-      "sha256": "6f484e5a0e199ffa2ad7bbb650c732f97ede95af53a202e477e5f30f250d8e08",
-      "changelog_md": "- MonsterUpdater v1.0.50: ZIP-name version-chain OTA matching, FotaAgent 1:1 UI, adaptive FloatingToolbarLayout blur, and ic_oui_motion icon\n- Added KernelSU Next Superuser prompt & silent root self-updates\n- Optimized OTA downloads with HTTP Range resume, automatic retries, WakeLock/WifiLock, and promoted live notifications\n- Added allowed-system-preload-monsterupdater.xml for clean priv-app preload\n- Removed ROM version and changelog entry from Monster Settings\n- Fixed Samsung Language Core (libenn_user_lib.so) and Single Take camera SELinux/SmartCrop issues"
-    }
-  ]
+  "updates": []
 }
