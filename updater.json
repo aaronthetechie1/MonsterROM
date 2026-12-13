@@ -1,7 +1,7 @@
 {
-  "versionCode": 53,
-  "versionName": "1.0.52",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/61367c4c74b391af1f14c41b1e14327ee62de4d9/MonsterUpdater.apk",
-  "sha256": "11f1524f35ba32352616817f471f666026a7d65b67b4ce5168ec9e252c07a5e7",
-  "changelog": "- Fetch OTA manifests and changelogs from the updater branch instead of seventeenQPR2"
+  "versionCode": 54,
+  "versionName": "1.0.53",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/93a3f14a80340b03130fd3ddaa902146cd55dd2a/MonsterUpdater.apk",
+  "sha256": "4d988eee92213228004edbb061f18c66c0a1a3a63a7ff1d50f83f6ecbd4107f7",
+  "changelog": "- Add Release / Internal Test update channel switcher with encrypted internal manifest support"
 }
