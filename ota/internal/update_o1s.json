@@ -1,0 +1,7 @@
+{
+  "enc": "aes-256-gcm",
+  "iter": 120000,
+  "salt": "I74uAfpASGVzXr6mu+Yyxw==",
+  "iv": "wVIrVUYPMmJlNAWL",
+  "ct": "kM89mEC3zAJsnS2sTdbiY5maNHHwVJLZ1JtZ6RdyOJM978wrkZfz/UKsGYgtQeoyn7dZ5DN0Rw4TFS5WmPfn2JPa2LP1o+gCGN7jJJt3s2bjzLRIl9uxNgIi76RD"
+}
