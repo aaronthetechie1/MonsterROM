@@ -20,14 +20,19 @@ if [[ "$VERSION" != *"15682573"*"r596125"*"clang version 22.0.2"* ]]; then
     exit 1
 fi
 
-REVISION=dc17ad08a8b4f7fcabd3f949d9c83ff11c5f80ee
-UPSTREAM="${FLOPPY_SOURCE:-https://github.com/FlopKernel-Series/flop_exynos2100_kernel.git}"
+REVISION=54a26963c14018d786fa543bbed939ce8426d7a7
+UPSTREAM="${FLOPPY_SOURCE:-https://github.com/FlopKernel-Series/flop_exynos2100_kernel-5.10.git}"
 if [[ -d "$UPSTREAM" ]]; then
     UPSTREAM="$(realpath -e "$UPSTREAM")"
 fi
 
 BUILD="$(mktemp -d "$OUT/.floppy.XXXXXXXX")"
 trap 'rm -rf -- "$BUILD"' EXIT
+if ! command -v python >/dev/null 2>&1; then
+    mkdir -p "$BUILD/bin"
+    ln -sf "$(command -v python3)" "$BUILD/bin/python"
+    export PATH="$BUILD/bin:$PATH"
+fi
 git init -q "$BUILD/src"
 cd "$BUILD/src"
 git fetch --quiet --no-tags --depth=1 "$UPSTREAM" "$REVISION"
@@ -52,18 +57,26 @@ ARGS=(
     CROSS_COMPILE_ARM32=arm-linux-gnueabi-
     O="$BUILD/obj"
 )
-make "${ARGS[@]}" exynos2100-unified_defconfig oneui95-o1s.config
+make "${ARGS[@]}" vendor/exynos2100-perf_defconfig vendor/unified.config ksunext.config oneui95-o1s.config
 make "${ARGS[@]}" olddefconfig
 grep -Fxq 'CONFIG_FAKE_UNAME_5_15=y' "$BUILD/obj/.config"
 grep -Fxq 'CONFIG_KSU_NEXT=y' "$BUILD/obj/.config"
+grep -Fxq 'CONFIG_MALI_MIDGARD_R54P1=m' "$BUILD/obj/.config"
 make "${ARGS[@]}" -j"${JOBS:-$(nproc)}" Image modules dtbs
 
 gzip -9nc "$BUILD/obj/arch/arm64/boot/Image" > "$BUILD/Image.gz"
-make "${ARGS[@]}" \
-    INSTALL_MOD_STRIP="--strip-debug --keep-section=.ARM.attributes" \
-    INSTALL_MOD_PATH="$BUILD/mod_out" \
-    modules_install
+make "${ARGS[@]}"     INSTALL_MOD_STRIP="--strip-debug --keep-section=.ARM.attributes"     INSTALL_MOD_PATH="$BUILD/mod_out"     modules_install
+
+MOD_VER_DIR="$(find "$BUILD/mod_out/lib/modules" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+bash "$BUILD/src/kernel_build/scripts/gen_modules_load.sh" "$MOD_VER_DIR" "$BUILD/modules.load" "$BUILD/src"
+grep -Ev '^(mali_kbase_r38p0|mali_kbase_r38p1|mali_kbase_r49p1)\.ko$' "$BUILD/modules.load" > "$BUILD/modules.load.filtered"
+mv -f "$BUILD/modules.load.filtered" "$BUILD/modules.load"
+
+python3 "$BUILD/src/kernel_build/dtb/mkdtboimg.py" create "$BUILD/dtb.img"     --custom0=0x00000000 --custom1=0xff000000 --version=0 --page_size=2048     "$BUILD/obj/arch/arm64/boot/dts/exynos/exynos2100.dtb"
+
+python3 "$BUILD/src/kernel_build/dtb/mkdtboimg.py" cfg_create "$BUILD/dtbo.img"     "$BUILD/src/kernel_build/dtconfigs/o1s.cfg"     -d "$BUILD/obj/arch/arm64/boot/dts/exynos/o1s"
 
 mkdir -p "$OUT/vendor/lib/modules"
+rm -f "$OUT/vendor/lib/modules/"*.ko
 find "$BUILD/mod_out" -type f -name '*.ko' -exec install -m 644 {} "$OUT/vendor/lib/modules/" \;
-install -m 644 "$BUILD/obj/Module.symvers" "$BUILD/Image.gz" "$OUT/"
+install -m 644 "$BUILD/obj/Module.symvers" "$BUILD/Image.gz" "$BUILD/dtb.img" "$BUILD/dtbo.img" "$BUILD/modules.load" "$OUT/"
