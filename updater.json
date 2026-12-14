@@ -1,7 +1,7 @@
 {
-  "versionCode": 55,
-  "versionName": "1.0.54",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/81fffca287774e48062a41a629f932c23b719a8b/MonsterUpdater.apk",
-  "sha256": "08e07eeafc75ea7fb1d1b93d271423c11a39d6128572fbe06ad9bc596aba2823",
-  "changelog": "- Persist Internal Test channel password in Android Keystore for salt rotation\n- Bypass CDN cache when checking update manifests"
+  "versionCode": 56,
+  "versionName": "1.0.55",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/f031c3e460c690008b5d5d491c5d4df5adf0b2b3/MonsterUpdater.apk",
+  "sha256": "5f3d8c05983ddaf8602994652f6e913f62283bc7962cd25599d085a02268322d",
+  "changelog": "- Use native One UI submenu for Release / Internal Test update channel selection"
 }
