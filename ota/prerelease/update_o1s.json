@@ -7,7 +7,7 @@
       "rom_version": "9.6.1-a70acbc0",
       "rom_date": "December 14, 2026",
       "file_size": "253 MB",
-      "download_url": "https://sourceforge.net/projects/monsterrom/files/o1s/MonsterROM_9.6.0-537d567d-dirty-9.6.1-a70acbc0-sign.zip/download",
+      "download_url": "https://downloads.sourceforge.net/project/monsterrom/o1s/MonsterROM_9.6.0-537d567d-dirty-9.6.1-a70acbc0-sign.zip",
       "sha256": "5cec170f936fc0732fa9faafbacba893c5db8d08e91755a3e29d4ae7fde21b0d",
       "changelog_md": "- Rebase kernel to Floppy v2.0.0 (Linux 5.10.275) with Mali r54p1, KernelSU-Next & SUSFS v2.4.0\n- Fix Smart View / Flip Cover support\n- Update MonsterUpdater to v1.0.56 with Pre-Release & Internal Test update channels"
     }

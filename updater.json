@@ -1,7 +1,7 @@
 {
-  "versionCode": 57,
-  "versionName": "1.0.56",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/e4e077a940eac829c9e753af5ad846c6f05bacbb/MonsterUpdater.apk",
-  "sha256": "55229d7cf648917c3acf591dc535532f7fcfae69451e2f4fb886c873777c1c6e",
-  "changelog": "- Add open Pre-Release update channel alongside Release and Internal Test"
+  "versionCode": 58,
+  "versionName": "1.0.57",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/4c8c4c2ff104b5acd131f8c23cf25e7285fcbda0/MonsterUpdater.apk",
+  "sha256": "df7c98b64529b3ce68d9c79ce698a9f55222f5b369ecda93348953c9080f913a",
+  "changelog": "- Fix SourceForge HTTP 403 by using downloads.sourceforge.net mirror redirector\n- Add automatic retries for MonsterUpdater self-update downloads"
 }
