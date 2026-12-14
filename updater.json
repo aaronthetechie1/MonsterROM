@@ -1,7 +1,7 @@
 {
-  "versionCode": 56,
-  "versionName": "1.0.55",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/f031c3e460c690008b5d5d491c5d4df5adf0b2b3/MonsterUpdater.apk",
-  "sha256": "5f3d8c05983ddaf8602994652f6e913f62283bc7962cd25599d085a02268322d",
-  "changelog": "- Use native One UI submenu for Release / Internal Test update channel selection"
+  "versionCode": 57,
+  "versionName": "1.0.56",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/e4e077a940eac829c9e753af5ad846c6f05bacbb/MonsterUpdater.apk",
+  "sha256": "55229d7cf648917c3acf591dc535532f7fcfae69451e2f4fb886c873777c1c6e",
+  "changelog": "- Add open Pre-Release update channel alongside Release and Internal Test"
 }
