@@ -744,6 +744,133 @@ for smali in cam_dir.glob("smali*/ud/*.smali"):
 EOF
 fi
 
+# S26 document scan runs AI dewarp (task 0) and shadow removal (task 1) through
+# midas_enhancedocumentscan. Targets without that model tree fail the whole
+# task list, then SamsungCamera calls Bitmap.copy on the null result.
+if [ -f "$WORK_DIR/system/system/priv-app/SamsungCamera/SamsungCamera.apk" ] && \
+        [ ! -f "$WORK_DIR/vendor/etc/midas_enhancedocumentscan/configs/enhanced_doc_scan_config.json" ]; then
+    DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+    python3 - "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" << 'DOCSCAN_EOF'
+import sys
+from pathlib import Path
+
+cam_dir = Path(sys.argv[1])
+
+task_anchor = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Ljava/util/function/Consumer;)V
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string v1, "getSolutionIndexList : taskList = "
+"""
+task_insert = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Ljava/util/function/Consumer;)V
+
+    const/4 v1, 0x1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    :goto_monsterrom_shadow
+    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :goto_monsterrom_shadow
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/util/ArrayList;->indexOf(Ljava/lang/Object;)I
+
+    move-result v3
+
+    if-ltz v3, :cond_monsterrom_dewarp
+
+    const/16 v1, 0x10
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v3, v1}, Ljava/util/ArrayList;->set(ILjava/lang/Object;)Ljava/lang/Object;
+
+    :cond_monsterrom_dewarp
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string v1, "getSolutionIndexList : taskList = "
+"""
+task_files = [p for p in cam_dir.glob("smali*/ie/d.smali") if "getSolutionIndexList : taskList = " in p.read_text()]
+assert len(task_files) == 1, f"expected one document-scan task list, found {task_files}"
+task_src = task_files[0].read_text()
+if ":goto_monsterrom_shadow" not in task_src:
+    assert task_src.count(task_anchor) == 1, "document-scan task-list anchor not unique"
+    task_files[0].write_text(task_src.replace(task_anchor, task_insert, 1))
+    print(f"Patched {task_files[0].name} document-scan task list in camera/customize.sh")
+
+copy_anchor = """    monitor-exit p0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result p0
+
+    if-nez p0, :cond_29
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_29
+    iget-object p0, v0, Lje/s;->a:Landroid/graphics/Bitmap;
+
+    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-virtual {p0, v1, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
+
+    move-result-object p0"""
+copy_insert = """    monitor-exit p0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    if-nez v2, :cond_monsterrom_scan
+
+    const-string p0, "ScanManager"
+
+    const-string v2, "requestSingleScan result bitmap is null"
+
+    invoke-static {p0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+
+    move-object v2, v1
+
+    :cond_monsterrom_scan
+    if-eq v2, v1, :cond_29
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    move-result p0
+
+    if-nez p0, :cond_29
+
+    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
+
+    :cond_29
+    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
+
+    invoke-virtual {v2, v1, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
+
+    move-result-object p0"""
+copy_files = [p for p in cam_dir.glob("smali*/*/*.smali") if "requestSingleScan SingleRectifyProcessor is null" in p.read_text()]
+assert len(copy_files) == 1, f"expected one requestSingleScan runnable, found {copy_files}"
+copy_src = copy_files[0].read_text()
+if "requestSingleScan result bitmap is null" not in copy_src:
+    assert copy_src.count(copy_anchor) == 1, "requestSingleScan Bitmap.copy anchor not unique"
+    copy_files[0].write_text(copy_src.replace(copy_anchor, copy_insert, 1))
+    print(f"Patched {copy_files[0].name} requestSingleScan null bitmap in camera/customize.sh")
+DOCSCAN_EOF
+fi
+
 # Fix device model number in photo/video metadata
 while IFS= read -r f; do
     HEX_PATCH "$f" "726f2e70726f647563742e6d6f64656c00" "726f2e626f6f742e656d2e6d6f64656c00"
