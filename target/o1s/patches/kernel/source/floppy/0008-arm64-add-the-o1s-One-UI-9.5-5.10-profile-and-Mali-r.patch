@@ -8,7 +8,7 @@ new file mode 100644
 index 000000000..005d3e833
 --- /dev/null
 +++ b/arch/arm64/configs/oneui95-o1s.config
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +CONFIG_LOCALVERSION="-Floppy-v2.0.0-KN-o1s"
 +CONFIG_CMDLINE="mali.version=r54p1"
 +CONFIG_CMDLINE_EXTEND=y
@@ -16,6 +16,7 @@ index 000000000..005d3e833
 +CONFIG_KSU_NEXT=y
 +CONFIG_KSU=y
 +CONFIG_KSU_SUSFS=y
++CONFIG_MALI_EXYNOS_BLOCK_RPM_WHILE_SUSPEND_RESUME=y
 diff --git a/init/main.c b/init/main.c
 index 246004bc0..350d6720e 100644
 --- a/init/main.c
