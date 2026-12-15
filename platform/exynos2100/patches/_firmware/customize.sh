@@ -18,7 +18,7 @@ CHECK_FW_PROP "system" "ro.product.device" "m1s"
 CHECK_FW_PROP "system" "ro.build.version.oneui" "90500"
 CHECK_FW_PROP "system" "ro.build.version.sdk_full" "37.2"
 for PARTITION in system system_ext product; do
-    CHECK_FW_PROP "$PARTITION" "ro.$PARTITION.build.version.incremental" "S942BXXU6ZZKV"
+    CHECK_FW_PROP "$PARTITION" "ro.$PARTITION.build.version.incremental" "S942BXXU7ZZLC"
 done
 
 EXPECTED_TARGET_MODEL="SM-G996B"
