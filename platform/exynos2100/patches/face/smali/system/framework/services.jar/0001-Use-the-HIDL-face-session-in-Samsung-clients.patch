@@ -141,10 +141,10 @@ diff --git a/smali/com/android/server/biometrics/sensors/face/aidl/SemFaceTAUnlo
 diff --git a/smali/com/android/server/biometrics/sensors/face/aidl/FaceProvider$$ExternalSyntheticLambda6.smali b/smali/com/android/server/biometrics/sensors/face/aidl/FaceProvider$$ExternalSyntheticLambda6.smali
 --- a/smali/com/android/server/biometrics/sensors/face/aidl/FaceProvider$$ExternalSyntheticLambda6.smali
 +++ b/smali/com/android/server/biometrics/sensors/face/aidl/FaceProvider$$ExternalSyntheticLambda6.smali
-@@ -482,9 +482,9 @@
+@@ -495,9 +495,9 @@
      if-eqz v1, :cond_f
  
-     :try_start_0
+     :try_start_1
 -    iget-object v1, v1, Lcom/android/server/biometrics/sensors/face/aidl/AidlSession;->mSession:Landroid/hardware/biometrics/face/ISession;
 -
 -    check-cast v1, Lcom/android/server/biometrics/sensors/face/aidl/ISessionWrapper;
@@ -153,4 +153,4 @@ diff --git a/smali/com/android/server/biometrics/sensors/face/aidl/FaceProvider$
 +    move-result-object v1
  
      invoke-virtual {v1}, Lcom/android/server/biometrics/sensors/face/aidl/ISessionWrapper;->close()V
-     :try_end_0
+     :try_end_1
