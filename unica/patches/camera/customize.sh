@@ -968,7 +968,7 @@ task_insert = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Lja
 
     const-string v1, "getSolutionIndexList : taskList = "
 """
-task_files = [p for p in cam_dir.glob("smali*/ie/d.smali") if "getSolutionIndexList : taskList = " in p.read_text()]
+task_files = [p for p in cam_dir.glob("smali*/*/d.smali") if "getSolutionIndexList : taskList = " in p.read_text()]
 assert len(task_files) == 1, f"expected one document-scan task list, found {task_files}"
 task_src = task_files[0].read_text()
 if ":goto_monsterrom_shadow" not in task_src:
