@@ -39,12 +39,20 @@ fi
 
 # Allow third-party lockscreen widgets (e.g. TWidget) on user builds in AODService_v80
 if [ -f "$WORK_DIR/system/system/priv-app/AODService_v80/AODService_v80.apk" ]; then
+    DECODE_APK "system" "system/priv-app/AODService_v80/AODService_v80.apk"
+    AOD_SIGN_SMALI="$(grep -rl "b(Landroid/content/Context;Ljava/lang/String;)Z" "$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"/smali*/aod/ | xargs -r grep -l "signingInfo" | head -n 1)"
+    AOD_TILE_SMALI="$(grep -rl "isAllowedTile : " "$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk"/smali*/aod/ | xargs -r grep -l "AppWidgetPolicy" | head -n 1)"
+    [ -n "$AOD_SIGN_SMALI" ] || ABORT "AODService_v80 signature check smali not found"
+    [ -n "$AOD_TILE_SMALI" ] || ABORT "AODService_v80 AppWidgetPolicy smali not found"
+    AOD_SIGN_SMALI="${AOD_SIGN_SMALI#$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/}"
+    AOD_TILE_SMALI="${AOD_TILE_SMALI#$APKTOOL_DIR/system/priv-app/AODService_v80/AODService_v80.apk/}"
     SMALI_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
-        "smali_classes3/aod/jr6.smali" "return" \
+        "$AOD_SIGN_SMALI" "return" \
         'b(Landroid/content/Context;Ljava/lang/String;)Z' \
         'true'
     SMALI_PATCH "system" "system/priv-app/AODService_v80/AODService_v80.apk" \
-        "smali_classes2/aod/a10.smali" "return" \
+        "$AOD_TILE_SMALI" "return" \
         'a(Ljava/lang/String;)Z' \
         'true'
+    unset AOD_SIGN_SMALI AOD_TILE_SMALI
 fi
