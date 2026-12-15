@@ -741,6 +741,172 @@ for smali in cam_dir.glob("smali*/ud/*.smali"):
     assert old_pc in usrc, f"PixelCopy SurfaceView block not found in {smali.name}"
     smali.write_text(usrc.replace(old_pc, new_pc, 1))
     print(f"Patched {smali.name} PixelCopy Surface fallback in camera/customize.sh")
+
+# Compute 35mm equivalent focal length fallback when HAL omits originalFocalLengthIn35mmFilm*
+scc = next(cam_dir.glob("smali*/com/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics.smali"))
+ssrc = scc.read_text()
+if "fallbackFocal35mm" not in ssrc:
+    ssrc = scc.read_text()
+
+    m_k = re.search(
+        r'const-string v\d+, "samsung\.android\.lens\.info\.originalFocalLengthIn35mmFilm"\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'\s*invoke-direct \{[^}]+\}, Landroid/hardware/camera2/CameraCharacteristics\$Key;-><init>\(Ljava/lang/String;Ljava/lang/Class;\)V\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'\s*sput-object v\d+, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->([A-Za-z0-9_]+):Landroid/hardware/camera2/CameraCharacteristics\$Key;',
+        ssrc,
+    )
+    m_l = re.search(
+        r'const-string v\d+, "samsung\.android\.lens\.info\.originalFocalLengthIn35mmFilmFloat"\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'\s*const-class v\d+, Ljava/lang/Float;\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'\s*invoke-direct \{[^}]+\}, Landroid/hardware/camera2/CameraCharacteristics\$Key;-><init>\(Ljava/lang/String;Ljava/lang/Class;\)V\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'\s*sput-object v\d+, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->([A-Za-z0-9_]+):Landroid/hardware/camera2/CameraCharacteristics\$Key;',
+        ssrc,
+    )
+    assert m_k and m_l, 'originalFocalLengthIn35mmFilm keys not found'
+    k_field, l_field = m_k.group(1), m_l.group(1)
+
+    pat_try = re.compile(
+        r'    :try_start_0\n'
+        r'    invoke-virtual \{p0, p1\}, Landroid/hardware/camera2/CameraCharacteristics;->get\(Landroid/hardware/camera2/CameraCharacteristics\$Key;\)Ljava/lang/Object;\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'    move-result-object p0\n'
+        r'    :try_end_0\n'
+        r'    \.catch Ljava/lang/Exception; \{:try_start_0 \.\. :try_end_0\} :catch_0\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'    return-object p0\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'    :catch_0\n'
+        r'    move-exception p0\n'
+        r'(?:\s*\.line \d+\n|\s*\n)*'
+        r'    new-instance v2, Ljava/lang/StringBuilder;'
+    )
+    assert pat_try.search(ssrc), 'try/catch block in SemCameraCharacteristics.a not found'
+    new_try = (
+        '    :try_start_0\n'
+        '    invoke-virtual {p0, p1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;\n\n'
+        '    move-result-object v2\n'
+        '    :try_end_0\n'
+        '    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n'
+        '    if-nez v2, :cond_focal_ret\n\n'
+        '    invoke-static {p0, p1}, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->fallbackFocal35mm(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;\n\n'
+        '    move-result-object v2\n\n'
+        '    :cond_focal_ret\n'
+        '    return-object v2\n\n'
+        '    :catch_0\n'
+        '    move-exception v3\n\n'
+        '    invoke-static {p0, p1}, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->fallbackFocal35mm(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;\n\n'
+        '    move-result-object v2\n\n'
+        '    if-eqz v2, :cond_focal_err\n\n'
+        '    return-object v2\n\n'
+        '    :cond_focal_err\n'
+        '    move-object p0, v3\n\n'
+        '    new-instance v2, Ljava/lang/StringBuilder;'
+    )
+    ssrc = pat_try.sub(new_try, ssrc, count=1)
+
+    helper = f'''
+    .method private static fallbackFocal35mm(Landroid/hardware/camera2/CameraCharacteristics;Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+        .locals 8
+
+        const/4 v0, 0x0
+
+        sget-object v1, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->{k_field}:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+        if-eq p1, v1, :cond_is_focal
+
+        sget-object v2, Lcom/samsung/android/camera/core2/local/vendorkey/SemCameraCharacteristics;->{l_field}:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+        if-eq p1, v2, :cond_is_focal
+
+        return-object v0
+
+        :cond_is_focal
+        sget-object v2, Landroid/hardware/camera2/CameraCharacteristics;->LENS_INFO_AVAILABLE_FOCAL_LENGTHS:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+        invoke-virtual {{p0, v2}}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+        move-result-object v2
+
+        check-cast v2, [F
+
+        if-eqz v2, :cond_ret_null
+
+        array-length v3, v2
+
+        if-lez v3, :cond_ret_null
+
+        const/4 v3, 0x0
+
+        aget v2, v2, v3
+
+        sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_PHYSICAL_SIZE:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+        invoke-virtual {{p0, v3}}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+        move-result-object v3
+
+        check-cast v3, Landroid/util/SizeF;
+
+        if-eqz v3, :cond_ret_null
+
+        invoke-virtual {{v3}}, Landroid/util/SizeF;->getWidth()F
+
+        move-result v4
+
+        invoke-virtual {{v3}}, Landroid/util/SizeF;->getHeight()F
+
+        move-result v3
+
+        float-to-double v4, v4
+
+        float-to-double v6, v3
+
+        invoke-static {{v4, v5, v6, v7}}, Ljava/lang/Math;->hypot(DD)D
+
+        move-result-wide v4
+
+        double-to-float v3, v4
+
+        const/4 v4, 0x0
+
+        cmpl-float v4, v3, v4
+
+        if-lez v4, :cond_ret_null
+
+        const v4, 0x422d1104
+
+        mul-float/2addr v2, v4
+
+        div-float/2addr v2, v3
+
+        if-ne p1, v1, :cond_ret_float
+
+        invoke-static {{v2}}, Ljava/lang/Math;->round(F)I
+
+        move-result v2
+
+        invoke-static {{v2}}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+        move-result-object v0
+
+        return-object v0
+
+        :cond_ret_float
+        invoke-static {{v2}}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+        move-result-object v0
+
+        :cond_ret_null
+        return-object v0
+    .end method
+    '''
+    ssrc = ssrc + helper
+    scc.write_text(ssrc)
+    print("Patched SemCameraCharacteristics.smali 35mm focal length fallback in camera/customize.sh")
 EOF
 fi
 
