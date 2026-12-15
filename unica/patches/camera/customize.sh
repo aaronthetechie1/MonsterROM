@@ -917,7 +917,7 @@ if [ -f "$WORK_DIR/system/system/priv-app/SamsungCamera/SamsungCamera.apk" ] && 
         [ ! -f "$WORK_DIR/vendor/etc/midas_enhancedocumentscan/configs/enhanced_doc_scan_config.json" ]; then
     DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
     python3 - "$APKTOOL_DIR/system/priv-app/SamsungCamera/SamsungCamera.apk" << 'DOCSCAN_EOF'
-import sys
+import re, sys
 from pathlib import Path
 
 cam_dir = Path(sys.argv[1])
