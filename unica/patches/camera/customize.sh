@@ -650,11 +650,11 @@ assert m_runnable, "PreviewAnimationLayerView onPreviewSnapShotError block not f
 runnable_desc = m_runnable.group(1)
 runnable_path = next(cam_dir.glob(f"smali*/{runnable_desc[1:-1]}.smali"))
 m_cb_field = re.search(
-    r'iget-object v\d+, v\d+, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:Lcb/z1;)',
+    r'iget-object v\d+, v\d+, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:(L[^;]+;))\s+if-eqz v\d+, :cond_\w+\s+invoke-interface \{v\d+\}, \2->c\(\)V',
     psrc,
 )
-assert m_cb_field, "PreviewAnimationLayerView Lcb/z1 callback field not found"
-cb_field = m_cb_field.group(1)
+assert m_cb_field, "PreviewAnimationLayerView callback field not found"
+cb_field, cb_cls = m_cb_field.group(1), m_cb_field.group(2)
 
 m_pres = re.search(
     r'iget-object p0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->([a-zA-Z0-9_]+:L[^;]+;)\s+check-cast p0, (L[^;]+;)',
@@ -698,7 +698,7 @@ if ":cond_snap_err_done" not in rsrc:
         f"    iget-object p0, p0, {runnable_desc}->b:Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;\n\n"
         f"    iget-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
         "    if-eqz v0, :cond_snap_err_done\n\n"
-        "    invoke-interface {v0}, Lcb/z1;->c()V\n\n"
+        f"    invoke-interface {{v0}}, {cb_cls}->c()V\n\n"
         "    const/4 v0, 0x0\n\n"
         f"    iput-object v0, p0, Lcom/sec/android/app/camera/layer/previewanimation/PreviewAnimationLayerView;->{cb_field}\n\n"
         "    :cond_snap_err_done\n"
@@ -710,7 +710,7 @@ if ":cond_snap_err_done" not in rsrc:
     print(f"Patched {runnable_path.name} in camera/customize.sh")
 
 # Use Surface instead of SurfaceView for PixelCopy preview snapshots (fixes error 3 on S21 HAL)
-for smali in cam_dir.glob("smali*/ud/*.smali"):
+for smali in cam_dir.glob("smali*/*/*.smali"):
     usrc = smali.read_text()
     if "Landroid/view/PixelCopy;->request(Landroid/view/SurfaceView;" not in usrc:
         continue
