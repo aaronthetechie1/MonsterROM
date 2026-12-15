@@ -113,7 +113,7 @@ if ! grep -q "ENABLE_SINGLE_TAKE_LITE.*true" "$WORK_DIR/system/system/cameradata
         SMART_CROP_SMALI="$APKTOOL_DIR/system/priv-app/SingleTakeService/SingleTakeService.apk/smali/com/samsung/android/singletake/service/stc/engines/EngineSalientSmartCrop.smali"
         if [ -f "$SMART_CROP_SMALI" ]; then
             python3 - "$SMART_CROP_SMALI" << 'PYEOF'
-import sys
+import re, sys
 from pathlib import Path
 p = Path(sys.argv[1])
 s = p.read_text()
@@ -976,63 +976,48 @@ if ":goto_monsterrom_shadow" not in task_src:
     task_files[0].write_text(task_src.replace(task_anchor, task_insert, 1))
     print(f"Patched {task_files[0].name} document-scan task list in camera/customize.sh")
 
-copy_anchor = """    monitor-exit p0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
-
-    move-result p0
-
-    if-nez p0, :cond_29
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
-
-    :cond_29
-    iget-object p0, v0, Lje/s;->a:Landroid/graphics/Bitmap;
-
-    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    invoke-virtual {p0, v1, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
-
-    move-result-object p0"""
-copy_insert = """    monitor-exit p0
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    if-nez v2, :cond_monsterrom_scan
-
-    const-string p0, "ScanManager"
-
-    const-string v2, "requestSingleScan result bitmap is null"
-
-    invoke-static {p0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
-
-    move-object v2, v1
-
-    :cond_monsterrom_scan
-    if-eq v2, v1, :cond_29
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z
-
-    move-result p0
-
-    if-nez p0, :cond_29
-
-    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V
-
-    :cond_29
-    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;
-
-    invoke-virtual {v2, v1, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;
-
-    move-result-object p0"""
-copy_files = [p for p in cam_dir.glob("smali*/*/*.smali") if "requestSingleScan SingleRectifyProcessor is null" in p.read_text()]
+copy_files = [p for p in cam_dir.rglob("*.smali") if "requestSingleScan SingleRectifyProcessor is null" in p.read_text()]
 assert len(copy_files) == 1, f"expected one requestSingleScan runnable, found {copy_files}"
 copy_src = copy_files[0].read_text()
 if "requestSingleScan result bitmap is null" not in copy_src:
-    assert copy_src.count(copy_anchor) == 1, "requestSingleScan Bitmap.copy anchor not unique"
-    copy_files[0].write_text(copy_src.replace(copy_anchor, copy_insert, 1))
+    copy_pat = re.compile(
+        r'    monitor-exit p0\n'
+        r'    :try_end_2\n'
+        r'    \.catchall \{:try_start_2 \.\. :try_end_2\} :catchall_1\n\n'
+        r'    invoke-virtual \{v1\}, Landroid/graphics/Bitmap;->isRecycled\(\)Z\n\n'
+        r'    move-result p0\n\n'
+        r'    if-nez p0, :(cond_\w+)\n\n'
+        r'    invoke-virtual \{v1\}, Landroid/graphics/Bitmap;->recycle\(\)V\n\n'
+        r'    :\1\n'
+        r'    iget-object p0, v0, L[^;]+;->a:Landroid/graphics/Bitmap;\n\n'
+        r'    sget-object v1, Landroid/graphics/Bitmap\$Config;->ARGB_8888:Landroid/graphics/Bitmap\$Config;\n\n'
+        r'    invoke-virtual \{p0, v1, v6\}, Landroid/graphics/Bitmap;->copy\(Landroid/graphics/Bitmap\$Config;Z\)Landroid/graphics/Bitmap;\n\n'
+        r'    move-result-object p0'
+    )
+    m_copy = copy_pat.search(copy_src)
+    assert m_copy, "requestSingleScan Bitmap.copy anchor not found"
+    cond_lbl = m_copy.group(1)
+    copy_insert = (
+        '    monitor-exit p0\n'
+        '    :try_end_2\n'
+        '    .catchall {:try_start_2 .. :try_end_2} :catchall_1\n\n'
+        '    if-nez v2, :cond_monsterrom_scan\n\n'
+        '    const-string p0, "ScanManager"\n\n'
+        '    const-string v2, "requestSingleScan result bitmap is null"\n\n'
+        '    invoke-static {p0, v2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I\n\n'
+        '    move-object v2, v1\n\n'
+        '    :cond_monsterrom_scan\n'
+        f'    if-eq v2, v1, :{cond_lbl}\n\n'
+        '    invoke-virtual {v1}, Landroid/graphics/Bitmap;->isRecycled()Z\n\n'
+        '    move-result p0\n\n'
+        f'    if-nez p0, :{cond_lbl}\n\n'
+        '    invoke-virtual {v1}, Landroid/graphics/Bitmap;->recycle()V\n\n'
+        f'    :{cond_lbl}\n'
+        '    sget-object v1, Landroid/graphics/Bitmap$Config;->ARGB_8888:Landroid/graphics/Bitmap$Config;\n\n'
+        '    invoke-virtual {v2, v1, v6}, Landroid/graphics/Bitmap;->copy(Landroid/graphics/Bitmap$Config;Z)Landroid/graphics/Bitmap;\n\n'
+        '    move-result-object p0'
+    )
+    copy_files[0].write_text(copy_src[:m_copy.start()] + copy_insert + copy_src[m_copy.end():])
     print(f"Patched {copy_files[0].name} requestSingleScan null bitmap in camera/customize.sh")
 DOCSCAN_EOF
 fi
