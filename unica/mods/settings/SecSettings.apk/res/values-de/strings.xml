@@ -36,5 +36,7 @@
     <string name="unica_secure_ss_title">Sicheren Screenshot erlauben</string>
     <string name="unica_ss_detection_title">Bildschirmaufnahme-Erkennung deaktivieren</string>
     <string name="unica_gphotos_title">Unbegrenzter Speicher auf Google Fotos</string>
+    <string name="unica_seamless_optout_title">120 Hz bei wenig Licht halten</string>
+    <string name="unica_seamless_optout_summary">Vorteile: Verhindert 60/120-Hz-Gamma-Flackern in dunklen Räumen. Nachteile: Minimal höherer Akkuverbrauch bei wenig Licht, da das Display auf 120 Hz bleibt statt auf 60 Hz zu fallen. Neustart erforderlich.</string>
 </resources>
 

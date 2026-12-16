@@ -36,5 +36,7 @@
     <string name="unica_secure_ss_title">Allow secure screenshot</string>
     <string name="unica_ss_detection_title">Disable screen capture detection</string>
     <string name="unica_gphotos_title">Unlimited storage on Google Photos</string>
+    <string name="unica_seamless_optout_title">Keep 120 Hz in dim light</string>
+    <string name="unica_seamless_optout_summary">Pros: Eliminates 60/120 Hz gamma flicker in dark rooms. Cons: Slightly higher battery usage in dim light because the display stays at 120 Hz instead of dropping to 60 Hz. Restart required.</string>
 </resources>
 
