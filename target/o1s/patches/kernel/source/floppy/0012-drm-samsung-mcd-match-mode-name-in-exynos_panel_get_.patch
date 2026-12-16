@@ -1,0 +1,23 @@
+From: MonsterROM <monsterrom@localhost>
+Subject: [PATCH] drm: samsung: mcd: match mode name in exynos_panel_get_mode
+
+---
+diff --git a/drivers/gpu/drm/samsung/dpu/panel/mcd-panel-samsung-drv.c b/drivers/gpu/drm/samsung/dpu/panel/mcd-panel-samsung-drv.c
+index 707b5ba41..48c83693c 100755
+--- a/drivers/gpu/drm/samsung/dpu/panel/mcd-panel-samsung-drv.c
++++ b/drivers/gpu/drm/samsung/dpu/panel/mcd-panel-samsung-drv.c
+@@ -370,6 +370,14 @@ exynos_panel_get_mode(struct exynos_panel *ctx,
+ 	int i;
+ 	const struct exynos_panel_mode *pmode;
+ 
++	for (i = 0; i < (int)ctx->desc->num_modes; i++) {
++		pmode = &ctx->desc->modes[i];
++
++		if (drm_mode_equal(&pmode->mode, mode) &&
++		    !strcmp(pmode->mode.name, mode->name))
++			return pmode;
++	}
++
+ 	for (i = 0; i < (int)ctx->desc->num_modes; i++) {
+ 		pmode = &ctx->desc->modes[i];
+ 
