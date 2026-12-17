@@ -30,6 +30,30 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
+# Force battery health & cycle count info available in Settings regardless of IC auth / floating feature
+python3 - "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" << 'BSOH_EOF'
+import re, sys
+from pathlib import Path
+
+sec_dir = Path(sys.argv[1])
+matches = list(sec_dir.glob("smali*/com/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils.smali"))
+assert len(matches) == 1, f"expected one BatteryInfoUtils.smali, found {matches}"
+src = matches[0].read_text()
+pat = re.compile(
+    r'(\.method public static getBatteryRegulatoryStatus\(Landroid/content/Context;\)Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils\$RegulatoryStatus;\n)(.*?)(\.end method)',
+    re.S,
+)
+rep = (
+    r'\1    .locals 0\n\n'
+    r'    sget-object p0, Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils$RegulatoryStatus;->AVAILABLE:Lcom/samsung/android/settings/deviceinfo/batteryinfo/BatteryInfoUtils$RegulatoryStatus;\n\n'
+    r'    return-object p0\n'
+    r'\3'
+)
+assert pat.search(src), "getBatteryRegulatoryStatus method not found in BatteryInfoUtils.smali"
+matches[0].write_text(pat.sub(rep, src, count=1))
+print(f"Patched {matches[0].name} getBatteryRegulatoryStatus in settings/customize.sh")
+BSOH_EOF
+
 # Expose the renderer toggle on devices that do not default to Vulkan.
 if [[ "$(GET_PROP "ro.hwui.use_vulkan")" != "true" ]]; then
     SET_PROP "system" "persist.sys.unica.vulkan" "false"
