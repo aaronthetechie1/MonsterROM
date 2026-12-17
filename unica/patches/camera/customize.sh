@@ -928,22 +928,26 @@ task_anchor = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Lja
 
     const-string v1, "getSolutionIndexList : taskList = "
 """
-task_insert = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Ljava/util/function/Consumer;)V
+drop_loops = "".join(
+    f"""    const/16 v1, {hex(idx)}
 
-    const/4 v1, 0x1
-
-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+    invoke-static {{v1}}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1
 
-    :goto_monsterrom_shadow
-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+    :goto_monsterrom_drop_{idx}
+    invoke-virtual {{v0, v1}}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
     move-result v2
 
-    if-nez v2, :goto_monsterrom_shadow
+    if-nez v2, :goto_monsterrom_drop_{idx}
 
-    const/4 v1, 0x0
+"""
+    for idx in (1, 2, 30, 32, 35, 36, 37)
+)
+task_insert = f"""    invoke-virtual {{p0, v1}}, Ljava/util/ArrayList;->forEach(Ljava/util/function/Consumer;)V
+
+{drop_loops}    const/4 v1, 0x0
 
     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -971,7 +975,7 @@ task_insert = """    invoke-virtual {p0, v1}, Ljava/util/ArrayList;->forEach(Lja
 task_files = [p for p in cam_dir.glob("smali*/*/d.smali") if "getSolutionIndexList : taskList = " in p.read_text()]
 assert len(task_files) == 1, f"expected one document-scan task list, found {task_files}"
 task_src = task_files[0].read_text()
-if ":goto_monsterrom_shadow" not in task_src:
+if ":goto_monsterrom_drop_35" not in task_src:
     assert task_src.count(task_anchor) == 1, "document-scan task-list anchor not unique"
     task_files[0].write_text(task_src.replace(task_anchor, task_insert, 1))
     print(f"Patched {task_files[0].name} document-scan task list in camera/customize.sh")
@@ -1019,6 +1023,27 @@ if "requestSingleScan result bitmap is null" not in copy_src:
     )
     copy_files[0].write_text(copy_src[:m_copy.start()] + copy_insert + copy_src[m_copy.end():])
     print(f"Patched {copy_files[0].name} requestSingleScan null bitmap in camera/customize.sh")
+
+g_files = [p for p in cam_dir.glob("smali*/gg/g.smali") if "Lcom/sec/android/app/camera/scanner/multi/interfaces/f;" in p.read_text()]
+assert len(g_files) == 1, f"expected one gg/g.smali, found {g_files}"
+g_src = g_files[0].read_text()
+g_anchor = (
+    "    invoke-virtual {p0, v0}, Lgg/g;->k(Ljava/lang/String;)Lgg/c;\n\n"
+    "    move-result-object v4\n\n"
+    "    if-eqz v4, :cond_3\n\n"
+    "    iget-object v4, v4, Lgg/c;->m:Ljava/util/EnumMap;"
+)
+g_insert = (
+    "    invoke-virtual {p0, v0}, Lgg/g;->k(Ljava/lang/String;)Lgg/c;\n\n"
+    "    move-result-object v4\n\n"
+    "    if-eqz v4, :cond_3\n\n"
+    "    if-eqz v3, :cond_3\n\n"
+    "    iget-object v4, v4, Lgg/c;->m:Ljava/util/EnumMap;"
+)
+if "    if-eqz v3, :cond_3" not in g_src:
+    assert g_src.count(g_anchor) == 1, "gg/g.smali null-guard anchor not unique"
+    g_files[0].write_text(g_src.replace(g_anchor, g_insert, 1))
+    print("Patched gg/g.smali null-guard in camera/customize.sh")
 DOCSCAN_EOF
 fi
 
