@@ -4,18 +4,18 @@ Subject: [PATCH] init: respect the explicit caller-scoped BPF spoof boot option
 
 ---
 diff --git a/init/main.c b/init/main.c
-index 2862ab69c..246004bc0 100644
+index 3002c834b..9b083b942 100644
 --- a/init/main.c
 +++ b/init/main.c
-@@ -1281,6 +1281,7 @@ asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
+@@ -1296,6 +1296,7 @@ asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
  #endif
  	/* parameters may set static keys */
  	jump_label_init();
 +	apply_uname_bpf_spoof_default();
  	parse_early_param();
+ 	aosp_nodrm = READ_ONCE(aosp_nodrm_default_arg[sizeof("aosp_nodrm=") - 1]) == '1';
  	after_dashes = parse_args("Booting kernel",
- 				  static_command_line, __start___param,
-@@ -1303,7 +1304,6 @@ asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
+@@ -1319,7 +1320,6 @@ asmlinkage __visible void __init __no_sanitize_address start_kernel(void)
  	apply_init_protection_default();
  	apply_init_debug_default();
  	apply_superfloppy_default();

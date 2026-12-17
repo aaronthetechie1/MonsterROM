@@ -20,7 +20,7 @@ if [[ "$VERSION" != *"15682573"*"r596125"*"clang version 22.0.2"* ]]; then
     exit 1
 fi
 
-REVISION=54a26963c14018d786fa543bbed939ce8426d7a7
+REVISION=dbe1313a79f03e7ca6fe0c1022fc70a2c7b6350a
 UPSTREAM="${FLOPPY_SOURCE:-https://github.com/FlopKernel-Series/flop_exynos2100_kernel-5.10.git}"
 if [[ -d "$UPSTREAM" ]]; then
     UPSTREAM="$(realpath -e "$UPSTREAM")"
@@ -37,7 +37,7 @@ git init -q "$BUILD/src"
 cd "$BUILD/src"
 git fetch --quiet --no-tags --depth=1 "$UPSTREAM" "$REVISION"
 git checkout -q --detach "$REVISION"
-git apply "$PATCH_DIR"/[0-9]*.patch
+for p in "$PATCH_DIR"/[0-9]*.patch; do git apply "$p"; done
 
 export SKIP_FIPS_CRYPTO_INTEGRITY=1
 export SKIP_EXYNOS_FMP_INTEGRITY=1

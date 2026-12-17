@@ -4,10 +4,10 @@ Subject: [PATCH] init: select full BPF uname mode for SDK-37 ROMs
 
 ---
 diff --git a/init/main.c b/init/main.c
-index 2862ab69c..98a629602 100644
+index 3002c834b..85117541c 100644
 --- a/init/main.c
 +++ b/init/main.c
-@@ -291,8 +291,8 @@ bool is_superfloppy_overclock_mode(void)
+@@ -306,8 +306,8 @@ bool is_superfloppy_overclock_mode(void)
  }
  EXPORT_SYMBOL(is_superfloppy_overclock_mode);
  
