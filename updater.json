@@ -1,7 +1,7 @@
 {
-  "versionCode": 59,
-  "versionName": "1.0.58",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/80b8086962341192206ebed742170c4304959cc7/MonsterUpdater.apk",
-  "sha256": "b942de96b1bc47dee5d8dd95857a27b883e58a84431c7e70ef7f1942ccf3ff6b",
-  "changelog": "- New 3D monster app icon and Material You monochrome icon\n- Support Android 16 live notification during UI test download"
+  "versionCode": 60,
+  "versionName": "1.0.59",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/1ffb1f226ca7071efa114b516d37a4e3e8619605/MonsterUpdater.apk",
+  "sha256": "3398820b7340721b124f8f5212da220b25c9a40beaa770f9fe39fcd4e655f1d9",
+  "changelog": "- Complete translations across 60 locales\n- Remove duplicate confirmation dialog when installing local OTA ZIPs"
 }
