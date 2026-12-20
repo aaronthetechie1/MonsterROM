@@ -1,7 +1,7 @@
 {
-  "versionCode": 63,
-  "versionName": "1.0.62",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/e2fc0084864e9a5e3d40563d0b548d0fccdebc09/MonsterUpdater.apk",
-  "sha256": "419fab8d79368360533fc3bd1e5bbb48881b98e591de9a8959c9b57dfb783e81",
-  "changelog": "- Read real recovery install timestamp via root and ignore pre-build app install dates"
+  "versionCode": 64,
+  "versionName": "1.0.63",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/ecb60fd3700922653ca1269a8f79ca312441d877/MonsterUpdater.apk",
+  "sha256": "b1e10c6d4e5b075c67c31130aa9a01664f75da72197b05bd2ba8f4e1863c7a71",
+  "changelog": "- Read compressed recovery install logs (last_log.gz) for accurate install date & time"
 }
