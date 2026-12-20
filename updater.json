@@ -1,7 +1,7 @@
 {
-  "versionCode": 60,
-  "versionName": "1.0.59",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/1ffb1f226ca7071efa114b516d37a4e3e8619605/MonsterUpdater.apk",
-  "sha256": "3398820b7340721b124f8f5212da220b25c9a40beaa770f9fe39fcd4e655f1d9",
-  "changelog": "- Complete translations across 60 locales\n- Remove duplicate confirmation dialog when installing local OTA ZIPs"
+  "versionCode": 61,
+  "versionName": "1.0.60",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/08abf0275a7d91124b5286ebc7a9ac5fdc5a0bbb/MonsterUpdater.apk",
+  "sha256": "2f221d8b51e525e6ad920347bdb65fced6a914cf57c316c03cf39cabbbbf34c6",
+  "changelog": "- Show FotaAgent no-changelog message for local ZIP updates instead of stale online changelog"
 }
