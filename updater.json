@@ -1,7 +1,7 @@
 {
-  "versionCode": 61,
-  "versionName": "1.0.60",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/08abf0275a7d91124b5286ebc7a9ac5fdc5a0bbb/MonsterUpdater.apk",
-  "sha256": "2f221d8b51e525e6ad920347bdb65fced6a914cf57c316c03cf39cabbbbf34c6",
-  "changelog": "- Show FotaAgent no-changelog message for local ZIP updates instead of stale online changelog"
+  "versionCode": 62,
+  "versionName": "1.0.61",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/068b964116368a88a3fe8546cc252d303cac199e/MonsterUpdater.apk",
+  "sha256": "c49af50d843c7a11fd6859575ebcea7219e7fd452cf1fdd0fea930f191c971d7",
+  "changelog": "- Show install date and time under the heading in Last Update"
 }
