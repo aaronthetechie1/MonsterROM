@@ -1,7 +1,7 @@
 {
-  "versionCode": 64,
-  "versionName": "1.0.63",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/ecb60fd3700922653ca1269a8f79ca312441d877/MonsterUpdater.apk",
-  "sha256": "b1e10c6d4e5b075c67c31130aa9a01664f75da72197b05bd2ba8f4e1863c7a71",
-  "changelog": "- Read compressed recovery install logs (last_log.gz) for accurate install date & time"
+  "versionCode": 65,
+  "versionName": "1.0.64",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/ea58b474e0c9ece4191da0c29d6df6d92a13ef91/MonsterUpdater.apk",
+  "sha256": "beccf49c4edc8b57af493e8cd9e7de7dcede181b1c0a8f20042d0689cd3532fc",
+  "changelog": "- Clean Android reboot into Recovery via svc power\n- Added SESL About screen with One UI squircle icon and 7-tap debug unlock\n- Added Info tip bubble for Update JSON URL\n- Aligned update channel menu with overflow menu and matched FotaAgent button blue\n- Completed translations across all locales"
 }
