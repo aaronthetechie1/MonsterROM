@@ -1,5 +1,15 @@
 {
-  "rom_name": "MonsterROM 9.6.0",
+  "rom_name": "MonsterROM 9.6.1",
   "rom_device": "o1s",
-  "updates": []
+  "updates": [
+    {
+      "zip_name": "MonsterROM_9.6.0-537d567d-dirty-9.6.1-3f0520926-dirty-sign.zip",
+      "rom_version": "9.6.1-3f0520926-dirty",
+      "rom_date": "December 23, 2026",
+      "file_size": "1.00 GB",
+      "download_url": "https://downloads.sourceforge.net/project/monsterrom/o1s/MonsterROM_9.6.0-537d567d-dirty-9.6.1-3f0520926-dirty-sign.zip",
+      "sha256": "d2d6a1d57f12a34ede8dfa9295b195fd33a076105175c375fde2204250db27ff",
+      "changelog_md": "- Rebase system base to Galaxy S26 One UI 9.5 (SM-S942B ZZLC, Android 17 QPR2)\n- Update FloppyKernel 5.10 with Mali r54p1, KernelSU-Next, SUSFS, and disable TE_HW_SKIP_1 in 60HS mode on o1s (fixes flickering)\n- Preserve boot.img os_version/os_patch_level (16.0.0 / 2025-11) for seamless encrypted OTA upgrades\n- Update MonsterROM Settings, KnoxPatch, MonsterUpdater, and SetupWizard\n- Fix Smart View / Flip Cover, Document Scanner crashes, vibrator amplitude, and stock S21 wallpaper"
+    }
+  ]
 }
