@@ -1,7 +1,7 @@
 {
-  "versionCode": 79,
-  "versionName": "1.0.78",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/d033e0d65805429e997e607fc37b864ed918f657/MonsterUpdater.apk",
-  "sha256": "b14591ed135d8a0754599e87e43e5083e942704322faa10745215d321b58b4ff",
-  "changelog": "- Migrated Settings screen to One UI ToolbarLayout with collapsing floating toolbar\n- Display the update file name and localised ROM date in update details\n- Added notification test action in Debug settings\n- Refined notification icon layout for One UI 9\n- Updated German wording for repository address setting"
+  "versionCode": 129,
+  "versionName": "1.1.14",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/7636cfbfb6919fdd335c1e4a4ab500ec51a8d17e/MonsterUpdater.apk",
+  "sha256": "298d21aad3cb739ffac2c7e8be6a5412a6811e9c0c0da1fbf9334cbd50d4cfe4",
+  "changelog": "- Refactored update and install confirmation screens into separate Activities for native One UI slide-over transitions\n- Enabled R8 minification and resource shrinking (6.8 MB APK)\n- Added 4-way parallel HTTP Range downloads with pause/resume support and safe partial-file retention\n- Matched FotaAgent typography, greyed-out preparing state, white status bar icons, and trailing-dots animations\n- Display exact binary MB file sizes, live KB/s or MB/s download speed, and update channel menu on all update screens"
 }
