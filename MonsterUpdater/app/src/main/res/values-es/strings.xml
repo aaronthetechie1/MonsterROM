@@ -110,4 +110,15 @@
     <string name="channel_switched_pre_release">Cambiado al canal Pre-Release</string>
     <string name="channel_switched_release">Cambiado al canal Release</string>
     <string name="channel_switched_internal">Cambiado al canal Internal Test</string>
+    <string name="status_download_paused">Descarga en pausa</string>
+    <string name="status_preparing">Preparando para actualizar…</string>
+    <string name="btn_pause">Pausa</string>
+    <string name="btn_resume_download">Reanudar descarga</string>
+    <string name="update_downloading_body_phone">Si quieres, puedes usar el teléfono mientras se instala la actualización. Recibirás una notificación cuando sea el momento de reiniciar para completar la actualización.</string>
+    <string name="changelog_changes_disclaimer">Estos cambios pueden variar según el modelo, el país o el operador de red. Para obtener el mejor rendimiento, mantén tu dispositivo actualizado y comprueba periódicamente si hay actualizaciones de software.</string>
+    <string name="changelog_learn_more_label">Más información en:</string>
+    <string name="pref_debug_notification_test">Prueba de notificación</string>
+    <string name="pref_debug_notification_test_summary">Enviar una notificación de actualización de prueba con la versión simulada</string>
+    <string name="debug_notification_sent_toast">Notificación de prueba enviada</string>
+    <string name="debug_notification_disabled_toast">Las notificaciones están desactivadas para MonsterUpdater</string>
 </resources>

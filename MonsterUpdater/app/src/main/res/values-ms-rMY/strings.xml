@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Bertukar ke saluran Pre-Release</string>
     <string name="channel_switched_release">Bertukar ke saluran Release</string>
     <string name="channel_switched_internal">Bertukar ke saluran Internal Test</string>
+    <string name="status_download_paused">Muat turun dijeda</string>
+    <string name="status_preparing">Bersedia untuk kemaskinian…</string>
+    <string name="btn_pause">Jeda</string>
+    <string name="btn_resume_download">Teruskan muat turun</string>
+    <string name="changelog_changes_disclaimer">Perubahan ini mungkin berbeza mengikut model, negara atau pengendali rangkaian. Untuk prestasi terbaik, pastikan peranti anda sentiasa dikemas kini dan semak kemas kini perisian dengan kerap.</string>
+    <string name="changelog_learn_more_label">Ketahui lebih lanjut di:</string>
+    <string name="pref_debug_notification_test">Ujian pemberitahuan</string>
+    <string name="pref_debug_notification_test_summary">Hantar pemberitahuan kemas kini ujian menggunakan versi simulasi</string>
+    <string name="debug_notification_sent_toast">Pemberitahuan ujian dihantar</string>
+    <string name="debug_notification_disabled_toast">Pemberitahuan dinyahdayakan untuk MonsterUpdater</string>
 </resources>

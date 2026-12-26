@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Växlade till kanalen Pre-Release</string>
     <string name="channel_switched_release">Växlade till kanalen Release</string>
     <string name="channel_switched_internal">Växlade till kanalen Internt test</string>
+    <string name="status_download_paused">Hämtningen har pausats</string>
+    <string name="status_preparing">Förbereder uppdatering …</string>
+    <string name="btn_pause">Paus</string>
+    <string name="btn_resume_download">Återuppta hämtningen</string>
+    <string name="changelog_changes_disclaimer">Dessa ändringar kan variera beroende på modell, land eller operatör. Håll enheten uppdaterad och sök regelbundet efter programuppdateringar för bästa prestanda.</string>
+    <string name="changelog_learn_more_label">Läs mer på:</string>
+    <string name="pref_debug_notification_test">Aviseringstest</string>
+    <string name="pref_debug_notification_test_summary">Skicka en testavisering om uppdatering med den simulerade versionen</string>
+    <string name="debug_notification_sent_toast">Testavisering skickad</string>
+    <string name="debug_notification_disabled_toast">Aviseringar är inaktiverade för MonsterUpdater</string>
 </resources>

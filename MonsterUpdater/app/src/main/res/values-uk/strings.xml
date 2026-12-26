@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Перемкнено на канал попереднього випуску</string>
     <string name="channel_switched_release">Перемкнено на канал випуску</string>
     <string name="channel_switched_internal">Перемкнено на канал внутрішнього тестування</string>
+    <string name="status_download_paused">Завантаження призупинено</string>
+    <string name="status_preparing">Підготування до оновлення…</string>
+    <string name="btn_pause">Пауза</string>
+    <string name="btn_resume_download">Поновити завантаження</string>
+    <string name="changelog_changes_disclaimer">Ці зміни можуть відрізнятися залежно від моделі, країни чи оператора зв\'язку. Для найкращої роботи пристрою регулярно оновлюйте його та перевіряйте наявність оновлень ПЗ.</string>
+    <string name="changelog_learn_more_label">Докладніше:</string>
+    <string name="pref_debug_notification_test">Тест сповіщення</string>
+    <string name="pref_debug_notification_test_summary">Надіслати тестове сповіщення про оновлення із симульованою версією</string>
+    <string name="debug_notification_sent_toast">Тестове сповіщення надіслано</string>
+    <string name="debug_notification_disabled_toast">Сповіщення для MonsterUpdater вимкнено</string>
 </resources>

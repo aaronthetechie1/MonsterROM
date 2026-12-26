@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">สลับไปยังช่องทางเวอร์ชันก่อนเผยแพร่แล้ว</string>
     <string name="channel_switched_release">สลับไปยังช่องทางเวอร์ชันเสถียรแล้ว</string>
     <string name="channel_switched_internal">สลับไปยังช่องทางทดสอบภายในแล้ว</string>
+    <string name="status_download_paused">พักการดาวน์โหลด</string>
+    <string name="status_preparing">กำลังเตรียมอัปเดต…</string>
+    <string name="btn_pause">พัก</string>
+    <string name="btn_resume_download">ดาวน์โหลดต่อ</string>
+    <string name="changelog_changes_disclaimer">การเปลี่ยนแปลงเหล่านี้อาจแตกต่างกันไปตามรุ่น ประเทศ หรือผู้ให้บริการเครือข่าย เพื่อประสิทธิภาพสูงสุด โปรดอัปเดตอุปกรณ์ให้เป็นปัจจุบันและตรวจสอบการอัปเดตซอฟต์แวร์เป็นประจำ</string>
+    <string name="changelog_learn_more_label">ดูข้อมูลเพิ่มเติมได้ที่:</string>
+    <string name="pref_debug_notification_test">ทดสอบการแจ้งเตือน</string>
+    <string name="pref_debug_notification_test_summary">ส่งการแจ้งเตือนการอัปเดตทดสอบโดยใช้เวอร์ชันจำลอง</string>
+    <string name="debug_notification_sent_toast">ส่งการแจ้งเตือนทดสอบแล้ว</string>
+    <string name="debug_notification_disabled_toast">ปิดใช้งานการแจ้งเตือนสำหรับ MonsterUpdater แล้ว</string>
 </resources>

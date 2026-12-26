@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Skiftet til Pre-Release-kanal</string>
     <string name="channel_switched_release">Skiftet til Release-kanal</string>
     <string name="channel_switched_internal">Skiftet til Internal Test-kanal</string>
+    <string name="status_download_paused">Download sat på pause</string>
+    <string name="status_preparing">Forbereder opdatering …</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume_download">Genoptag download</string>
+    <string name="changelog_changes_disclaimer">Disse ændringer kan variere afhængigt af model, land eller netværksudbyder. For at få den bedste ydeevne fra din enhed skal du holde den opdateret og regelmæssigt søge efter softwareopdateringer.</string>
+    <string name="changelog_learn_more_label">Få mere at vide på:</string>
+    <string name="pref_debug_notification_test">Notifikationstest</string>
+    <string name="pref_debug_notification_test_summary">Send en test-opdateringsnotifikation med den simulerede version</string>
+    <string name="debug_notification_sent_toast">Testnotifikation sendt</string>
+    <string name="debug_notification_disabled_toast">Notifikationer er deaktiveret for MonsterUpdater</string>
 </resources>

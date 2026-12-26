@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Overgeschakeld naar Pre-Release-kanaal</string>
     <string name="channel_switched_release">Overgeschakeld naar Release-kanaal</string>
     <string name="channel_switched_internal">Overgeschakeld naar Internal Test-kanaal</string>
+    <string name="status_download_paused">Downloaden onderbroken</string>
+    <string name="status_preparing">Update voorbereiden…</string>
+    <string name="btn_pause">Pauze</string>
+    <string name="btn_resume_download">Download hervatten</string>
+    <string name="changelog_changes_disclaimer">Deze wijzigingen kunnen variëren afhankelijk van het model, land of de netwerkprovider. Houd je apparaat up-to-date en controleer regelmatig op software-updates voor de beste prestaties.</string>
+    <string name="changelog_learn_more_label">Meer informatie op:</string>
+    <string name="pref_debug_notification_test">Meldingstest</string>
+    <string name="pref_debug_notification_test_summary">Stuur een test-updatemelding met de gesimuleerde versie</string>
+    <string name="debug_notification_sent_toast">Testmelding verzonden</string>
+    <string name="debug_notification_disabled_toast">Meldingen zijn uitgeschakeld voor MonsterUpdater</string>
 </resources>

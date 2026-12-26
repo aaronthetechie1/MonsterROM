@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Comutat la canalul Pre-Release</string>
     <string name="channel_switched_release">Comutat la canalul Release</string>
     <string name="channel_switched_internal">Comutat la canalul Internal Test</string>
+    <string name="status_download_paused">Descărcare întreruptă</string>
+    <string name="status_preparing">Se pregătește actualizarea…</string>
+    <string name="btn_pause">Pauză</string>
+    <string name="btn_resume_download">Reluare descărcare</string>
+    <string name="changelog_changes_disclaimer">Aceste modificări pot varia în funcție de model, țară sau operatorul de rețea. Pentru cea mai bună performanță, păstrați dispozitivul actualizat și verificați regulat actualizările software.</string>
+    <string name="changelog_learn_more_label">Aflați mai multe la:</string>
+    <string name="pref_debug_notification_test">Test notificare</string>
+    <string name="pref_debug_notification_test_summary">Trimite o notificare de actualizare de test cu versiunea simulată</string>
+    <string name="debug_notification_sent_toast">Notificarea de test a fost trimisă</string>
+    <string name="debug_notification_disabled_toast">Notificările sunt dezactivate pentru MonsterUpdater</string>
 </resources>

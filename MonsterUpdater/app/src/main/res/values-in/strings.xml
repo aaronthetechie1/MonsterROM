@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Beralih ke saluran Pra-rilis</string>
     <string name="channel_switched_release">Beralih ke saluran Rilis</string>
     <string name="channel_switched_internal">Beralih ke saluran Uji Internal</string>
+    <string name="status_download_paused">Unduhan dijeda</string>
+    <string name="status_preparing">Bersiap memperbarui…</string>
+    <string name="btn_pause">Hentikan</string>
+    <string name="btn_resume_download">Lanjutkan unduhan</string>
+    <string name="changelog_changes_disclaimer">Perubahan ini dapat bervariasi tergantung model, negara, atau operator jaringan. Untuk performa terbaik, selalu perbarui perangkat Anda dan periksa pembaruan perangkat lunak secara berkala.</string>
+    <string name="changelog_learn_more_label">Pelajari lebih lanjut di:</string>
+    <string name="pref_debug_notification_test">Tes notifikasi</string>
+    <string name="pref_debug_notification_test_summary">Kirim notifikasi pembaruan uji menggunakan versi simulasi</string>
+    <string name="debug_notification_sent_toast">Notifikasi uji terkirim</string>
+    <string name="debug_notification_disabled_toast">Notifikasi dinonaktifkan untuk MonsterUpdater</string>
 </resources>

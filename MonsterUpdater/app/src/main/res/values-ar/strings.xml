@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">تم التبديل إلى قناة Pre-Release</string>
     <string name="channel_switched_release">تم التبديل إلى قناة Release</string>
     <string name="channel_switched_internal">تم التبديل إلى قناة Internal Test</string>
+    <string name="status_download_paused">تم إيقاف التنزيل مؤقتاً</string>
+    <string name="status_preparing">جار التجهيز للتحديث…</string>
+    <string name="btn_pause">إيقاف مؤقت</string>
+    <string name="btn_resume_download">استئناف التنزيل</string>
+    <string name="changelog_changes_disclaimer">قد تختلف هذه التغييرات حسب الطراز أو البلد أو مشغل الشبكة. للحصول على أفضل أداء من جهازك، حافظ على تحديثه وتحقق بانتظام من تحديثات البرامج.</string>
+    <string name="changelog_learn_more_label">تعرّف على المزيد على:</string>
+    <string name="pref_debug_notification_test">اختبار الإشعارات</string>
+    <string name="pref_debug_notification_test_summary">إرسال إشعار تحديث تجريبي باستخدام الإصدار المحاكى</string>
+    <string name="debug_notification_sent_toast">تم إرسال إشعار تجريبي</string>
+    <string name="debug_notification_disabled_toast">الإشعارات معطلة لتطبيق MonsterUpdater</string>
 </resources>

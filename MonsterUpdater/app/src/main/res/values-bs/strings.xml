@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Prebačeno na Pre-Release kanal</string>
     <string name="channel_switched_release">Prebačeno na Release kanal</string>
     <string name="channel_switched_internal">Prebačeno na Internal Test kanal</string>
+    <string name="status_download_paused">Preuzimanje je pauzirano</string>
+    <string name="status_preparing">Priprema za ažuriranje…</string>
+    <string name="btn_pause">Pauza</string>
+    <string name="btn_resume_download">Nastavi preuzimanje</string>
+    <string name="changelog_changes_disclaimer">Ove promjene mogu varirati ovisno o modelu, državi ili mrežnom operateru. Za najbolje performanse uređaja redovno ga ažurirajte i provjeravajte dostupnost ažuriranja softvera.</string>
+    <string name="changelog_learn_more_label">Saznajte više na:</string>
+    <string name="pref_debug_notification_test">Test obavještenja</string>
+    <string name="pref_debug_notification_test_summary">Pošalji probno obavještenje o ažuriranju sa simuliranom verzijom</string>
+    <string name="debug_notification_sent_toast">Probno obavještenje je poslano</string>
+    <string name="debug_notification_disabled_toast">Obavještenja su onemogućena za MonsterUpdater</string>
 </resources>

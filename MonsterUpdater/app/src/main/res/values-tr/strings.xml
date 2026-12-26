@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Ön Sürüm kanalına geçildi</string>
     <string name="channel_switched_release">Kararlı Sürüm kanalına geçildi</string>
     <string name="channel_switched_internal">Dahili Test kanalına geçildi</string>
+    <string name="status_download_paused">İndirme duraklatıldı</string>
+    <string name="status_preparing">Güncellemeye hazırlanılıyor…</string>
+    <string name="btn_pause">Duraklat</string>
+    <string name="btn_resume_download">İndirmeyi sürdür</string>
+    <string name="changelog_changes_disclaimer">Bu değişiklikler modele, ülkeye veya operatöre göre değişiklik gösterebilir. En iyi performans için cihazınızı güncel tutun ve yazılım güncellemelerini düzenli olarak kontrol edin.</string>
+    <string name="changelog_learn_more_label">Daha fazla bilgi:</string>
+    <string name="pref_debug_notification_test">Bildirim testi</string>
+    <string name="pref_debug_notification_test_summary">Simüle edilmiş sürümle test güncelleme bildirimi gönder</string>
+    <string name="debug_notification_sent_toast">Test bildirimi gönderildi</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater için bildirimler devre dışı</string>
 </resources>

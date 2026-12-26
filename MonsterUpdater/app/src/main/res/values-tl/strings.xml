@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Lumipat sa channel ng Paunang Paglabas</string>
     <string name="channel_switched_release">Lumipat sa channel ng Paglabas</string>
     <string name="channel_switched_internal">Lumipat sa channel ng Panloob na Pagsubok</string>
+    <string name="status_download_paused">Naka-pause ang download</string>
+    <string name="status_preparing">Naghahandang mag-update…</string>
+    <string name="btn_pause">I-pause</string>
+    <string name="btn_resume_download">Ituloy ang download</string>
+    <string name="changelog_changes_disclaimer">Maaaring mag-iba ang mga pagbabagong ito depende sa modelo, bansa, o operator ng network. Para sa pinakamahusay na performance, panatilihing updated ang iyong device at regular na suriin ang mga update ng software.</string>
+    <string name="changelog_learn_more_label">Matuto nang higit pa sa:</string>
+    <string name="pref_debug_notification_test">Pagsubok ng notification</string>
+    <string name="pref_debug_notification_test_summary">Magpadala ng test update notification gamit ang kunwaring bersyon</string>
+    <string name="debug_notification_sent_toast">Naipadala ang test notification</string>
+    <string name="debug_notification_disabled_toast">Naka-disable ang mga notification para sa MonsterUpdater</string>
 </resources>

@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Пребачено на канал Pre-Release</string>
     <string name="channel_switched_release">Пребачено на канал Release</string>
     <string name="channel_switched_internal">Пребачено на канал Интерни тест</string>
+    <string name="status_download_paused">Преузимање је паузирано</string>
+    <string name="status_preparing">Припрема за ажурирање…</string>
+    <string name="btn_pause">Пауза</string>
+    <string name="btn_resume_download">Настави преузимање</string>
+    <string name="changelog_changes_disclaimer">Ове промене могу да се разликују у зависности од модела, земље или оператера. За најбоље перформансе редовно ажурирајте уређај и проверавајте ажурирања софтвера.</string>
+    <string name="changelog_learn_more_label">Сазнајте више на:</string>
+    <string name="pref_debug_notification_test">Тест обавештења</string>
+    <string name="pref_debug_notification_test_summary">Пошаљи пробно обавештење о ажурирању са симулираном верзијом</string>
+    <string name="debug_notification_sent_toast">Пробно обавештење је послато</string>
+    <string name="debug_notification_disabled_toast">Обавештења су онемогућена за MonsterUpdater</string>
 </resources>

@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">已切換至預先發行版頻道</string>
     <string name="channel_switched_release">已切換至正式版頻道</string>
     <string name="channel_switched_internal">已切換至內部測試版頻道</string>
+    <string name="status_download_paused">下載已暫停</string>
+    <string name="status_preparing">正在準備更新…</string>
+    <string name="btn_pause">暫停</string>
+    <string name="btn_resume_download">繼續下載</string>
+    <string name="changelog_changes_disclaimer">這些變更可能因型號、國家/地區或電信業者而異。為獲得最佳效能，請保持裝置處於最新狀態並定期檢查軟體更新。</string>
+    <string name="changelog_learn_more_label">瞭解更多：</string>
+    <string name="pref_debug_notification_test">通知測試</string>
+    <string name="pref_debug_notification_test_summary">使用模擬版本傳送測試更新通知</string>
+    <string name="debug_notification_sent_toast">已傳送測試通知</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater 的通知已停用</string>
 </resources>

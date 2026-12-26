@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">プレリリースチャンネルに切り替えました</string>
     <string name="channel_switched_release">リリースチャンネルに切り替えました</string>
     <string name="channel_switched_internal">内部テストチャンネルに切り替えました</string>
+    <string name="status_download_paused">ダウンロードを中断しました。</string>
+    <string name="status_preparing">更新を準備中…</string>
+    <string name="btn_pause">一時停止</string>
+    <string name="btn_resume_download">ダウンロードを再開</string>
+    <string name="changelog_changes_disclaimer">これらの変更内容は、モデル、国、または通信事業者によって異なる場合があります。最適なパフォーマンスを得るために、端末を最新の状態に保ち、ソフトウェア更新を定期的に確認してください。</string>
+    <string name="changelog_learn_more_label">詳細はこちら:</string>
+    <string name="pref_debug_notification_test">通知テスト</string>
+    <string name="pref_debug_notification_test_summary">シミュレーションされたバージョンでテスト更新通知を送信</string>
+    <string name="debug_notification_sent_toast">テスト通知を送信しました</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater の通知は無効になっています</string>
 </resources>

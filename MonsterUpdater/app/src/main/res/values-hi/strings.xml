@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">प्री-रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_release">रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_internal">आंतरिक परीक्षण चैनल पर स्विच किया गया</string>
+    <string name="status_download_paused">डाउनलोड को विराम दिया गया</string>
+    <string name="status_preparing">अपडेट करने के लिए तैयार हो रहा है…</string>
+    <string name="btn_pause">विराम</string>
+    <string name="btn_resume_download">डाउनलोड फिर शुरू करें</string>
+    <string name="changelog_changes_disclaimer">ये बदलाव मॉडल, देश या नेटवर्क ऑपरेटर के आधार पर भिन्न हो सकते हैं। सर्वोत्तम प्रदर्शन के लिए अपने डिवाइस को अप-टू-डेट रखें और नियमित रूप से सॉफ़्टवेयर अपडेट जांचते रहें।</string>
+    <string name="changelog_learn_more_label">अधिक जानकारी यहाँ:</string>
+    <string name="pref_debug_notification_test">सूचना परीक्षण</string>
+    <string name="pref_debug_notification_test_summary">सिम्युलेटेड संस्करण के साथ परीक्षण अपडेट सूचना भेजें</string>
+    <string name="debug_notification_sent_toast">परीक्षण सूचना भेजी गई</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater के लिए सूचनाएँ अक्षम हैं</string>
 </resources>

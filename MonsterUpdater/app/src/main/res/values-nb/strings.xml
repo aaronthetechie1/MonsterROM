@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Byttet til Pre-Release-kanalen</string>
     <string name="channel_switched_release">Byttet til Release-kanalen</string>
     <string name="channel_switched_internal">Byttet til Internal Test-kanalen</string>
+    <string name="status_download_paused">Nedlasting satt på pause</string>
+    <string name="status_preparing">Forbereder oppdatering …</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume_download">Gjenoppta nedlasting</string>
+    <string name="changelog_changes_disclaimer">Disse endringene kan variere avhengig av modell, land eller nettverksoperatør. Hold enheten oppdatert og se regelmessig etter programvareoppdateringer for best ytelse.</string>
+    <string name="changelog_learn_more_label">Les mer på:</string>
+    <string name="pref_debug_notification_test">Varslingstest</string>
+    <string name="pref_debug_notification_test_summary">Send et testvarsel om oppdatering med simulert versjon</string>
+    <string name="debug_notification_sent_toast">Testvarsel sendt</string>
+    <string name="debug_notification_disabled_toast">Varsler er deaktivert for MonsterUpdater</string>
 </resources>

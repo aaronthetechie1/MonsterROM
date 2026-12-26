@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">به کانال پیش‌انتشار تغییر یافت</string>
     <string name="channel_switched_release">به کانال انتشار اصلی تغییر یافت</string>
     <string name="channel_switched_internal">به کانال آزمایش داخلی تغییر یافت</string>
+    <string name="status_download_paused">دانلود موقتا متوقف شد</string>
+    <string name="status_preparing">در حال آماده شدن برای به‌روزرسانی…</string>
+    <string name="btn_pause">وقفه</string>
+    <string name="btn_resume_download">ازسرگیری دانلود</string>
+    <string name="changelog_changes_disclaimer">این تغییرات ممکن است بسته به مدل، کشور یا اپراتور شبکه متفاوت باشد. برای دریافت بهترین عملکرد، دستگاه خود را به‌روز نگه دارید و مرتباً به‌روزرسانی‌های نرم‌افزار را بررسی کنید.</string>
+    <string name="changelog_learn_more_label">اطلاعات بیشتر در:</string>
+    <string name="pref_debug_notification_test">آزمایش اعلان</string>
+    <string name="pref_debug_notification_test_summary">ارسال اعلان آزمایشی به‌روزرسانی با نسخه شبیه‌سازی‌شده</string>
+    <string name="debug_notification_sent_toast">اعلان آزمایشی ارسال شد</string>
+    <string name="debug_notification_disabled_toast">اعلان‌ها برای MonsterUpdater غیرفعال است</string>
 </resources>

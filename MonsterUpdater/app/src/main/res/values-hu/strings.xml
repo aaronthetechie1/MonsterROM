@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Átváltva az Előzetes kiadás csatornára</string>
     <string name="channel_switched_release">Átváltva a Kiadás csatornára</string>
     <string name="channel_switched_internal">Átváltva a Belső teszt csatornára</string>
+    <string name="status_download_paused">A letöltés szünetel</string>
+    <string name="status_preparing">Frissítés előkészítése…</string>
+    <string name="btn_pause">Szünet</string>
+    <string name="btn_resume_download">Letöltés folytatása</string>
+    <string name="changelog_changes_disclaimer">Ezek a módosítások modelltől, országtól vagy szolgáltatótól függően eltérhetnek. A legjobb teljesítmény érdekében tartsa naprakészen készülékét, és rendszeresen ellenőrizze a szoftverfrissítéseket.</string>
+    <string name="changelog_learn_more_label">További információ:</string>
+    <string name="pref_debug_notification_test">Értesítés teszt</string>
+    <string name="pref_debug_notification_test_summary">Teszt frissítési értesítés küldése a szimulált verzióval</string>
+    <string name="debug_notification_sent_toast">Tesztértesítés elküldve</string>
+    <string name="debug_notification_disabled_toast">A MonsterUpdater értesítései le vannak tiltva</string>
 </resources>

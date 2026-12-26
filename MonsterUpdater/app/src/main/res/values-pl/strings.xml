@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Przełączono na kanał Pre-Release</string>
     <string name="channel_switched_release">Przełączono na kanał Release</string>
     <string name="channel_switched_internal">Przełączono na kanał Internal Test</string>
+    <string name="status_download_paused">Pobieranie wstrzymane</string>
+    <string name="status_preparing">Przygotowanie do aktualizacji…</string>
+    <string name="btn_pause">Pauza</string>
+    <string name="btn_resume_download">Wznów pobieranie</string>
+    <string name="changelog_changes_disclaimer">Te zmiany mogą się różnić w zależności od modelu, kraju lub operatora. Aby uzyskać najlepszą wydajność, utrzymuj urządzenie w aktualnym stanie i regularnie sprawdzaj aktualizacje oprogramowania.</string>
+    <string name="changelog_learn_more_label">Dowiedz się więcej:</string>
+    <string name="pref_debug_notification_test">Test powiadomień</string>
+    <string name="pref_debug_notification_test_summary">Wyślij testowe powiadomienie o aktualizacji z symulowaną wersją</string>
+    <string name="debug_notification_sent_toast">Wysłano testowe powiadomienie</string>
+    <string name="debug_notification_disabled_toast">Powiadomienia dla MonsterUpdater są wyłączone</string>
 </resources>

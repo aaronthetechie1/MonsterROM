@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Vaihdettu esijulkaisukanavalle</string>
     <string name="channel_switched_release">Vaihdettu julkaisukanavalle</string>
     <string name="channel_switched_internal">Vaihdettu sisäisen testin kanavalle</string>
+    <string name="status_download_paused">Lataaminen on keskeytetty</string>
+    <string name="status_preparing">Valmistellaan päivitystä…</string>
+    <string name="btn_pause">Tauko</string>
+    <string name="btn_resume_download">Jatka lataamista</string>
+    <string name="changelog_changes_disclaimer">Nämä muutokset voivat vaihdella mallin, maan tai operaattorin mukaan. Parhaan suorituskyvyn takaamiseksi pidä laitteesi ajan tasalla ja tarkista ohjelmistopäivitykset säännöllisesti.</string>
+    <string name="changelog_learn_more_label">Lue lisää osoitteessa:</string>
+    <string name="pref_debug_notification_test">Ilmoitustesti</string>
+    <string name="pref_debug_notification_test_summary">Lähetä testipäivitysilmoitus simuloidulla versiolla</string>
+    <string name="debug_notification_sent_toast">Testi-ilmoitus lähetetty</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdaterin ilmoitukset on poistettu käytöstä</string>
 </resources>

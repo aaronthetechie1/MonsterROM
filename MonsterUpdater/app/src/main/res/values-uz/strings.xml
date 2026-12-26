@@ -110,4 +110,15 @@
     <string name="channel_switched_pre_release">Oldindan chiqarilgan kanaliga o\'tildi</string>
     <string name="channel_switched_release">Barqaror versiya kanaliga o\'tildi</string>
     <string name="channel_switched_internal">Ichki sinov kanaliga o\'tildi</string>
+    <string name="status_download_paused">Yuklab olish to‘xtatildi</string>
+    <string name="status_preparing">Yangilashga tayyorlanmoqda…</string>
+    <string name="btn_pause">Pauza</string>
+    <string name="btn_resume_download">Yuklashni davom ettirish</string>
+    <string name="update_downloading_body_phone">Yangilash o‘rnatilayotgan vaqtda telefoningizdan bemalol foydalaning. Yangilashni yakunlash uchun qayta yuklash vaqti kelganda bildirishnoma olasiz.</string>
+    <string name="changelog_changes_disclaimer">Bu o\'zgarishlar model, mamlakat yoki operatorga qarab farq qilishi mumkin. Eng yaxshi ishlash uchun qurilmangizni yangilab turing va dasturiy ta\'minot yangilanishlarini muntazam tekshiring.</string>
+    <string name="changelog_learn_more_label">Batafsil ma\'lumot:</string>
+    <string name="pref_debug_notification_test">Bildirishnoma testi</string>
+    <string name="pref_debug_notification_test_summary">Simulyatsiya qilingan versiya bilan sinov yangilanish bildirishnomasini yuborish</string>
+    <string name="debug_notification_sent_toast">Sinov bildirishnomasi yuborildi</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater uchun bildirishnomalar o\'chirilgan</string>
 </resources>

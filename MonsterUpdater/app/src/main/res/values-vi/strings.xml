@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Đã chuyển sang kênh Phát hành trước</string>
     <string name="channel_switched_release">Đã chuyển sang kênh Phát hành chính thức</string>
     <string name="channel_switched_internal">Đã chuyển sang kênh Thử nghiệm nội bộ</string>
+    <string name="status_download_paused">Tải về đã tạm dừng</string>
+    <string name="status_preparing">Đang chuẩn bị cập nhật…</string>
+    <string name="btn_pause">Tạm dừng</string>
+    <string name="btn_resume_download">Tiếp tục tải về</string>
+    <string name="changelog_changes_disclaimer">Những thay đổi này có thể khác nhau tùy thuộc vào kiểu máy, quốc gia hoặc nhà mạng. Để có hiệu suất tốt nhất, hãy luôn cập nhật thiết bị và thường xuyên kiểm tra các bản cập nhật phần mềm.</string>
+    <string name="changelog_learn_more_label">Tìm hiểu thêm tại:</string>
+    <string name="pref_debug_notification_test">Kiểm tra thông báo</string>
+    <string name="pref_debug_notification_test_summary">Gửi thông báo cập nhật thử nghiệm bằng phiên bản mô phỏng</string>
+    <string name="debug_notification_sent_toast">Đã gửi thông báo thử nghiệm</string>
+    <string name="debug_notification_disabled_toast">Thông báo đã bị tắt cho MonsterUpdater</string>
 </resources>

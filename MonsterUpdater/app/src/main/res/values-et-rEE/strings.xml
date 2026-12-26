@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Lülitati eelväljalaske kanalile</string>
     <string name="channel_switched_release">Lülitati stabiilsele kanalile</string>
     <string name="channel_switched_internal">Lülitati sisemise testi kanalile</string>
+    <string name="status_download_paused">Allalaadimine on peatatud</string>
+    <string name="status_preparing">Värskendamiseks valmistumine…</string>
+    <string name="btn_pause">Paus</string>
+    <string name="btn_resume_download">Jätka allalaadimist</string>
+    <string name="changelog_changes_disclaimer">Need muudatused võivad olenevalt mudelist, riigist või võrguoperaatorist erineda. Parima jõudluse tagamiseks hoidke seade ajakohasena ja kontrollige regulaarselt tarkvarauuendusi.</string>
+    <string name="changelog_learn_more_label">Lisateave aadressil:</string>
+    <string name="pref_debug_notification_test">Teavituse test</string>
+    <string name="pref_debug_notification_test_summary">Saada simuleeritud versiooniga test-värskendusteavitus</string>
+    <string name="debug_notification_sent_toast">Testteavitus saadetud</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdateri teavitused on keelatud</string>
 </resources>

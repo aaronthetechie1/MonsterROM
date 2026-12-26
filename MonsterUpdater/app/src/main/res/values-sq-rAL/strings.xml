@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">U kalua në kanalin Pre-Release</string>
     <string name="channel_switched_release">U kalua në kanalin Release</string>
     <string name="channel_switched_internal">U kalua në kanalin e Testit të brendshëm</string>
+    <string name="status_download_paused">Shkarkimi u vu në pauzë</string>
+    <string name="status_preparing">Duke u përgatitur për përditësim…</string>
+    <string name="btn_pause">Pauzë</string>
+    <string name="btn_resume_download">Vazhdo shkarkimin</string>
+    <string name="changelog_changes_disclaimer">Këto ndryshime mund të ndryshojnë në varësi të modelit, shtetit ose operatorit të rrjetit. Për performancën më të mirë, mbajeni pajisjen të përditësuar dhe kontrolloni rregullisht për përditësime.</string>
+    <string name="changelog_learn_more_label">Mësoni më shumë në:</string>
+    <string name="pref_debug_notification_test">Test i njoftimeve</string>
+    <string name="pref_debug_notification_test_summary">Dërgo një njoftim provë përditësimi me versionin e simuluar</string>
+    <string name="debug_notification_sent_toast">Njoftimi provë u dërgua</string>
+    <string name="debug_notification_disabled_toast">Njoftimet janë çaktivizuar për MonsterUpdater</string>
 </resources>

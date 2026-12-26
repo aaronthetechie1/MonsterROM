@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Prepnuté na kanál Pre-Release</string>
     <string name="channel_switched_release">Prepnuté na kanál Release</string>
     <string name="channel_switched_internal">Prepnuté na kanál Internal Test</string>
+    <string name="status_download_paused">Sťahovanie je pozastavené</string>
+    <string name="status_preparing">Pripravuje sa aktualizácia…</string>
+    <string name="btn_pause">Pozast.</string>
+    <string name="btn_resume_download">Pokračovať v sťahovaní</string>
+    <string name="changelog_changes_disclaimer">Tieto zmeny sa môžu líšiť v závislosti od modelu, krajiny alebo operátora. Pre najlepší výkon udržujte zariadenie aktuálne a pravidelne kontrolujte aktualizácie softvéru.</string>
+    <string name="changelog_learn_more_label">Viac informácií na:</string>
+    <string name="pref_debug_notification_test">Test upozornení</string>
+    <string name="pref_debug_notification_test_summary">Odoslať testovacie upozornenie o aktualizácii so simulovanou verziou</string>
+    <string name="debug_notification_sent_toast">Testovacie upozornenie bolo odoslané</string>
+    <string name="debug_notification_disabled_toast">Upozornenia sú pre MonsterUpdater zakázané</string>
 </resources>

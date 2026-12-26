@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Pārslēgts uz Pre-Release kanālu</string>
     <string name="channel_switched_release">Pārslēgts uz Release kanālu</string>
     <string name="channel_switched_internal">Pārslēgts uz Internal Test kanālu</string>
+    <string name="status_download_paused">Lejupielāde ir pauzēta</string>
+    <string name="status_preparing">Notiek gatavošanās atjaunināšanai…</string>
+    <string name="btn_pause">Pauze</string>
+    <string name="btn_resume_download">Atsākt lejupielādi</string>
+    <string name="changelog_changes_disclaimer">Šīs izmaiņas var atšķirties atkarībā no modeļa, valsts vai operatora. Lai nodrošinātu vislabāko veiktspēju, regulāri atjauniniet ierīci un pārbaudiet programmatūras atjauninājumus.</string>
+    <string name="changelog_learn_more_label">Uzziniet vairāk:</string>
+    <string name="pref_debug_notification_test">Paziņojumu tests</string>
+    <string name="pref_debug_notification_test_summary">Nosūtīt testa atjauninājuma paziņojumu ar simulēto versiju</string>
+    <string name="debug_notification_sent_toast">Testa paziņojums nosūtīts</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater paziņojumi ir atspējoti</string>
 </resources>

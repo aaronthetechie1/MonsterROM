@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Префрлено на каналот Pre-Release</string>
     <string name="channel_switched_release">Префрлено на каналот Release</string>
     <string name="channel_switched_internal">Префрлено на каналот Internal Test</string>
+    <string name="status_download_paused">Преземањето е паузирано</string>
+    <string name="status_preparing">Се подготвува за ажурирање…</string>
+    <string name="btn_pause">Пауза</string>
+    <string name="btn_resume_download">Продолжи преземање</string>
+    <string name="changelog_changes_disclaimer">Овие промени може да се разликуваат во зависност од моделот, земјата или операторот. За најдобри перформанси, редовно ажурирајте го уредот и проверувајте за софтверски ажурирања.</string>
+    <string name="changelog_learn_more_label">Дознајте повеќе на:</string>
+    <string name="pref_debug_notification_test">Тест за известување</string>
+    <string name="pref_debug_notification_test_summary">Испрати пробно известување за ажурирање со симулирана верзија</string>
+    <string name="debug_notification_sent_toast">Пробното известување е испратено</string>
+    <string name="debug_notification_disabled_toast">Известувањата се оневозможени за MonsterUpdater</string>
 </resources>

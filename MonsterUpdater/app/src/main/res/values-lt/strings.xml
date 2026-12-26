@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Perjungta į išankstinio leidimo kanalą</string>
     <string name="channel_switched_release">Perjungta į leidimo kanalą</string>
     <string name="channel_switched_internal">Perjungta į vidinio testavimo kanalą</string>
+    <string name="status_download_paused">Atsisiuntim. pristabdytas</string>
+    <string name="status_preparing">Ruošiama atnaujinti…</string>
+    <string name="btn_pause">Pauzė</string>
+    <string name="btn_resume_download">Tęsti atsisiuntimą</string>
+    <string name="changelog_changes_disclaimer">Šie pakeitimai gali skirtis priklausomai nuo modelio, šalies ar operatoriaus. Norėdami geriausio veikimo, reguliariai atnaujinkite įrenginį ir tikrinkite programinės įrangos naujinimus.</string>
+    <string name="changelog_learn_more_label">Sužinokite daugiau:</string>
+    <string name="pref_debug_notification_test">Pranešimų testas</string>
+    <string name="pref_debug_notification_test_summary">Siųsti bandomąjį atnaujinimo pranešimą su imituota versija</string>
+    <string name="debug_notification_sent_toast">Bandomasis pranešimas išsiųstas</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater pranešimai išjungti</string>
 </resources>

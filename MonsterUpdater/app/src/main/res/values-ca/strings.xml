@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">S\'ha canviat al canal Pre-Release</string>
     <string name="channel_switched_release">S\'ha canviat al canal Release</string>
     <string name="channel_switched_internal">S\'ha canviat al canal Internal Test</string>
+    <string name="status_download_paused">Descàrrega aturada</string>
+    <string name="status_preparing">S\'està preparant per actualitzar…</string>
+    <string name="btn_pause">Pausa</string>
+    <string name="btn_resume_download">Reprendre la descàrrega</string>
+    <string name="changelog_changes_disclaimer">Aquests canvis poden variar segons el model, el país o l\'operador de xarxa. Per obtenir el millor rendiment del dispositiu, mantén-lo actualitzat i comprova regularment si hi ha actualitzacions de programari.</string>
+    <string name="changelog_learn_more_label">Més informació a:</string>
+    <string name="pref_debug_notification_test">Prova de notificació</string>
+    <string name="pref_debug_notification_test_summary">Envia una notificació d\'actualització de prova amb la versió simulada</string>
+    <string name="debug_notification_sent_toast">S\'ha enviat la notificació de prova</string>
+    <string name="debug_notification_disabled_toast">Les notificacions estan desactivades per a MonsterUpdater</string>
 </resources>

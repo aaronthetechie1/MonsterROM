@@ -110,4 +110,15 @@
     <string name="channel_switched_pre_release">Pre-Release kanalına keçildi</string>
     <string name="channel_switched_release">Release kanalına keçildi</string>
     <string name="channel_switched_internal">Internal Test kanalına keçildi</string>
+    <string name="status_download_paused">Yükləməyə fasilə edildi</string>
+    <string name="status_preparing">Yeniləmə üçün hazırlanır…</string>
+    <string name="btn_pause">Fasilə</string>
+    <string name="btn_resume_download">Yükləməni davam etdir</string>
+    <string name="update_downloading_body_phone">Yeniləmə quraşdırılan zaman rahatlıqla telefonunuzdan istifadə edin. Yeniləməni tamamlamaq üçün yenidən başlatma vaxtı gələndə bildiriş alacaqsınız.</string>
+    <string name="changelog_changes_disclaimer">Bu dəyişikliklər modeldən, ölkədən və ya mobil operatordan asılı olaraq fərqlənə bilər. Cihazınızdan ən yaxşı performansı almaq üçün onu daim yenilənmiş saxlayın və proqram yeniləmələrini müntəzəm yoxlayın.</string>
+    <string name="changelog_learn_more_label">Ətraflı məlumat:</string>
+    <string name="pref_debug_notification_test">Bildiriş testi</string>
+    <string name="pref_debug_notification_test_summary">Simulyasiya edilmiş versiya ilə test yeniləmə bildirişi göndər</string>
+    <string name="debug_notification_sent_toast">Test bildirişi göndərildi</string>
+    <string name="debug_notification_disabled_toast">MonsterUpdater üçün bildirişlər deaktiv edilib</string>
 </resources>

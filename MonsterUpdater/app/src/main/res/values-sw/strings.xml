@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Imebadilishwa hadi kituo cha Pre-Release</string>
     <string name="channel_switched_release">Imebadilishwa hadi kituo cha Release</string>
     <string name="channel_switched_internal">Imebadilishwa hadi kituo cha Jaribio la ndani</string>
+    <string name="status_download_paused">Upakuaji umesitishwa</string>
+    <string name="status_preparing">Inajitayarisha kusasisha…</string>
+    <string name="btn_pause">Simamisha</string>
+    <string name="btn_resume_download">Endelea kupakua</string>
+    <string name="changelog_changes_disclaimer">Mabadiliko haya yanaweza kutofautiana kulingana na muundo, nchi au mtoa huduma. Kwa utendaji bora, sasisha kifaa chako na uangalie masasisho ya programu mara kwa mara.</string>
+    <string name="changelog_learn_more_label">Pata maelezo zaidi kwa:</string>
+    <string name="pref_debug_notification_test">Jaribio la arifa</string>
+    <string name="pref_debug_notification_test_summary">Tuma arifa ya jaribio ya sasisho kwa kutumia toleo la kuiga</string>
+    <string name="debug_notification_sent_toast">Arifa ya jaribio imetumwa</string>
+    <string name="debug_notification_disabled_toast">Arifa zimezimwa kwa MonsterUpdater</string>
 </resources>

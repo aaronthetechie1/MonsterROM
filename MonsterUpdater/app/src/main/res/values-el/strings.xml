@@ -111,4 +111,14 @@
     <string name="channel_switched_pre_release">Έγινε εναλλαγή στο κανάλι Pre-Release</string>
     <string name="channel_switched_release">Έγινε εναλλαγή στο κανάλι Release</string>
     <string name="channel_switched_internal">Έγινε εναλλαγή στο κανάλι Internal Test</string>
+    <string name="status_download_paused">H λήψη τέθηκε σε παύση</string>
+    <string name="status_preparing">Προετοιμασία για ενημέρωση…</string>
+    <string name="btn_pause">Παύση</string>
+    <string name="btn_resume_download">Συνέχιση λήψης</string>
+    <string name="changelog_changes_disclaimer">Αυτές οι αλλαγές ενδέχεται να διαφέρουν ανάλογα με το μοντέλο, τη χώρα ή τον πάροχο. Για βέλτιστη απόδοση, διατηρείτε τη συσκευή σας ενημερωμένη και ελέγχετε τακτικά για ενημερώσεις λογισμικού.</string>
+    <string name="changelog_learn_more_label">Μάθετε περισσότερα στο:</string>
+    <string name="pref_debug_notification_test">Δοκιμή ειδοποίησης</string>
+    <string name="pref_debug_notification_test_summary">Αποστολή δοκιμαστικής ειδοποίησης ενημέρωσης με την προσομοιωμένη έκδοση</string>
+    <string name="debug_notification_sent_toast">Η δοκιμαστική ειδοποίηση στάλθηκε</string>
+    <string name="debug_notification_disabled_toast">Οι ειδοποιήσεις είναι απενεργοποιημένες για το MonsterUpdater</string>
 </resources>
