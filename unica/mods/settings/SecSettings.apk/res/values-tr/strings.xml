@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">OneROM gizlilik seçenekleri</string>
     <string name="monsterrom_credit_testers_title">Topluluk test kullanıcıları</string>
     <string name="monsterrom_credit_testers_summary">Sürümleri test eden ve geri bildirim ile hata bildiren herkese teşekkürler ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">twidget’tan SESL öğeleri ilhamı</string>
 </resources>
-

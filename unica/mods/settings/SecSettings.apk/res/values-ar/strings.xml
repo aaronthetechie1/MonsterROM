@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">خيارات الخصوصية من OneROM</string>
     <string name="monsterrom_credit_testers_title">مختبرو المجتمع</string>
     <string name="monsterrom_credit_testers_summary">شكراً لكل من في المجتمع يختبر الإصدارات ويشارك الملاحظات ويبلغ عن الأخطاء ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">إلهام عناصر SESL من twidget</string>
 </resources>
-

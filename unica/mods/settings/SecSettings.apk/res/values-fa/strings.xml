@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">گزینه‌های حریم خصوصی از OneROM</string>
     <string name="monsterrom_credit_testers_title">آزمایش‌کنندگان جامعه</string>
     <string name="monsterrom_credit_testers_summary">از همه کسانی که نسخه‌ها را آزمایش می‌کنند و بازخورد و خطاها را گزارش می‌دهند سپاسگزاریم ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">الهام از عناصر SESL در twidget</string>
 </resources>
-

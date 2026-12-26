@@ -51,6 +51,8 @@
     <string name="monsterrom_credit_knoxpatch_summary">KnoxPatch</string>
     <string name="monsterrom_credit_onerom_title">DaManMikey</string>
     <string name="monsterrom_credit_onerom_summary">Privacy options from OneROM</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">SESL elements inspiration from twidget</string>
     <string name="monsterrom_credit_testers_title">Community testers</string>
     <string name="monsterrom_credit_testers_summary">Thank you to everyone in the community who tests builds and reports feedback and bugs ❤️</string>
     <string name="onerom_show_imei_title">Show IMEI</string>

@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">Options de confidentialité d’OneROM</string>
     <string name="monsterrom_credit_testers_title">Testeurs de la communauté</string>
     <string name="monsterrom_credit_testers_summary">Merci à tous les membres de la communauté qui testent les versions et signalent des bugs ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">Inspiration pour les éléments SESL de twidget</string>
 </resources>
-

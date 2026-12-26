@@ -25,6 +25,9 @@
         <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_credit_onerom" android:title="@string/monsterrom_credit_onerom_title" android:key="monsterrom_credit_onerom" android:summary="@string/monsterrom_credit_onerom_summary">
             <intent android:action="android.intent.action.VIEW" android:data="https://github.com/DaDevMikey" />
         </io.mesalabs.unica.settings.preference.IconPreference>
+        <io.mesalabs.unica.settings.preference.IconPreference android:icon="@drawable/ic_credit_twidget" android:title="@string/monsterrom_credit_twidget_title" android:key="monsterrom_credit_twidget" android:summary="@string/monsterrom_credit_twidget_summary">
+            <intent android:action="android.intent.action.VIEW" android:data="https://github.com/thatjoshguy67" />
+        </io.mesalabs.unica.settings.preference.IconPreference>
         <Preference android:selectable="false" android:title="@string/monsterrom_credit_testers_title" android:key="monsterrom_credit_testers" android:summary="@string/monsterrom_credit_testers_summary" />
     </PreferenceCategory>
 </PreferenceScreen>

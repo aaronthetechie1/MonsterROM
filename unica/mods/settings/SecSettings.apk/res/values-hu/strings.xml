@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">Adatvédelmi opciók a OneROM-ból</string>
     <string name="monsterrom_credit_testers_title">Közösségi tesztelők</string>
     <string name="monsterrom_credit_testers_summary">Köszönjük mindenkinek, aki teszteli a buildeket és jelzi a hibákat ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">SESL-elemek inspirációja a twidgetből</string>
 </resources>
-

@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">OneROM məxfilik seçimləri</string>
     <string name="monsterrom_credit_testers_title">İcma sınaqçıları</string>
     <string name="monsterrom_credit_testers_summary">Buraxılışları sınaqdan keçirən, rəy və xəta bildirən hər kəsə təşəkkür edirik ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">twidget-dən SESL elementləri ilhamı</string>
 </resources>
-

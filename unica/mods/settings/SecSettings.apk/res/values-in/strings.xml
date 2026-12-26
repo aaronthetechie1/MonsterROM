@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">Opsi privasi dari OneROM</string>
     <string name="monsterrom_credit_testers_title">Penguji komunitas</string>
     <string name="monsterrom_credit_testers_summary">Terima kasih kepada semua penguji yang mencoba build serta melaporkan masukan dan bug ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">Inspirasi elemen SESL dari twidget</string>
 </resources>
-

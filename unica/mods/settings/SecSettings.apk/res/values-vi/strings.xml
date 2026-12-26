@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">Tùy chọn quyền riêng tư từ OneROM</string>
     <string name="monsterrom_credit_testers_title">Người thử nghiệm cộng đồng</string>
     <string name="monsterrom_credit_testers_summary">Cảm ơn mọi người đã thử nghiệm bản dựng và báo cáo phản hồi cùng lỗi ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">Cảm hứng thành phần SESL từ twidget</string>
 </resources>
-

@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">來自 OneROM 的隱私選項</string>
     <string name="monsterrom_credit_testers_title">社群測試者</string>
     <string name="monsterrom_credit_testers_summary">感謝所有協助測試版本並回報意見與錯誤的社群成員 ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">來自 twidget 的 SESL 元素靈感</string>
 </resources>
-

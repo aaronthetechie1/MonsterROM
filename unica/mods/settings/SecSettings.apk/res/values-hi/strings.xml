@@ -60,5 +60,6 @@
     <string name="monsterrom_credit_onerom_summary">OneROM के प्राइवेसी विकल्प</string>
     <string name="monsterrom_credit_testers_title">कम्युनिटी टेस्टर</string>
     <string name="monsterrom_credit_testers_summary">बिल्ड टेस्ट करने और फ़ीडबैक व बग रिपोर्ट करने वाले सभी लोगों का धन्यवाद ❤️</string>
+    <string name="monsterrom_credit_twidget_title">thatjoshguy</string>
+    <string name="monsterrom_credit_twidget_summary">twidget से SESL तत्वों की प्रेरणा</string>
 </resources>
-
