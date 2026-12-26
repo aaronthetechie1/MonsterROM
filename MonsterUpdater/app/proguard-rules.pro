@@ -21,3 +21,13 @@
 
 # Optional One UI class absent in SESL 9
 -dontwarn com.google.android.material.appbar.SeslImmersiveScrollBehavior
+
+# Keep RecyclerView index tip controller for SESL 9.5 surface highlights
+-keepclassmembers class androidx.recyclerview.widget.RecyclerView {
+    *** mIndexTipController;
+}
+
+# Keep custom AppCompatViewInflater referenced from themes.xml
+-keep class com.monsterrom.updater.ui.MonsterViewInflater {
+    public <init>();
+}
