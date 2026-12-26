@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Comutat la canalul Pre-Release</string>
     <string name="channel_switched_release">Comutat la canalul Release</string>
     <string name="channel_switched_internal">Comutat la canalul Internal Test</string>
+    <string name="label_file_name">Fișier: %1$s</string>
 </resources>

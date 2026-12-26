@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">प्री-रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_release">रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_internal">आंतरिक परीक्षण चैनल पर स्विच किया गया</string>
+    <string name="label_file_name">फ़ाइल: %1$s</string>
 </resources>

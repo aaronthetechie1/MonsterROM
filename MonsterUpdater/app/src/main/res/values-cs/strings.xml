@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Přepnuto na kanál Pre-Release</string>
     <string name="channel_switched_release">Přepnuto na kanál Release</string>
     <string name="channel_switched_internal">Přepnuto na kanál Internal Test</string>
+    <string name="label_file_name">Soubor: %1$s</string>
 </resources>

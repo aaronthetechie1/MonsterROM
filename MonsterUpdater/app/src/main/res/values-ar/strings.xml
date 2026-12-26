@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">تم التبديل إلى قناة Pre-Release</string>
     <string name="channel_switched_release">تم التبديل إلى قناة Release</string>
     <string name="channel_switched_internal">تم التبديل إلى قناة Internal Test</string>
+    <string name="label_file_name">الملف: %1$s</string>
 </resources>

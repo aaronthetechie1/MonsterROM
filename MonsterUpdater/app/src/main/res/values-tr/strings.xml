@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Ön Sürüm kanalına geçildi</string>
     <string name="channel_switched_release">Kararlı Sürüm kanalına geçildi</string>
     <string name="channel_switched_internal">Dahili Test kanalına geçildi</string>
+    <string name="label_file_name">Dosya: %1$s</string>
 </resources>

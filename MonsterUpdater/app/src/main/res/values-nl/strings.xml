@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Overgeschakeld naar Pre-Release-kanaal</string>
     <string name="channel_switched_release">Overgeschakeld naar Release-kanaal</string>
     <string name="channel_switched_internal">Overgeschakeld naar Internal Test-kanaal</string>
+    <string name="label_file_name">Bestand: %1$s</string>
 </resources>

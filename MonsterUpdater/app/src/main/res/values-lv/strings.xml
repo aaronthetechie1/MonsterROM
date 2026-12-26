@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Pārslēgts uz Pre-Release kanālu</string>
     <string name="channel_switched_release">Pārslēgts uz Release kanālu</string>
     <string name="channel_switched_internal">Pārslēgts uz Internal Test kanālu</string>
+    <string name="label_file_name">Fails: %1$s</string>
 </resources>

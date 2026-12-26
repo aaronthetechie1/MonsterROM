@@ -272,7 +272,8 @@ class OtaDownloadService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         return runCatching {
             val builder = Notification.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_update_status)
+                .setSmallIcon(dev.oneuiproject.oneui.R.drawable.ic_oui_creatures)
+                .setColor(getColor(R.color.monster_accent))
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(text)
                 .setContentIntent(pi)
@@ -286,7 +287,8 @@ class OtaDownloadService : Service() {
             builder.build()
         }.getOrElse {
             NotificationCompat.Builder(this, CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_update_status)
+                .setSmallIcon(dev.oneuiproject.oneui.R.drawable.ic_oui_creatures)
+                .setColor(getColor(R.color.monster_accent))
                 .setContentTitle(getString(R.string.app_name))
                 .setContentText(text)
                 .setContentIntent(pi)

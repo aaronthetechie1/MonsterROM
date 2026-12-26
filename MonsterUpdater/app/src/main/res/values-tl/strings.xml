@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Lumipat sa channel ng Paunang Paglabas</string>
     <string name="channel_switched_release">Lumipat sa channel ng Paglabas</string>
     <string name="channel_switched_internal">Lumipat sa channel ng Panloob na Pagsubok</string>
+    <string name="label_file_name">File: %1$s</string>
 </resources>

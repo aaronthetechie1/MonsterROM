@@ -65,6 +65,10 @@
     <string name="section_update_info">Update information</string>
     <string name="pref_debug_download_ui_test">Download UI test</string>
     <string name="pref_debug_download_ui_test_summary">Preview update available &amp; download progress UI</string>
+    <string name="pref_debug_notification_test">Notification test</string>
+    <string name="pref_debug_notification_test_summary">Send a test update notification using the simulated version</string>
+    <string name="debug_notification_sent_toast">Test notification sent</string>
+    <string name="debug_notification_disabled_toast">Notifications are disabled for MonsterUpdater</string>
     <string name="pref_debug_recovery_reboot_test">Recovery reboot test</string>
     <string name="pref_debug_recovery_reboot_test_summary">Test clean Android reboot into Recovery without flashing</string>
     <string name="debug_recovery_reboot_confirm_msg">The device will now perform a clean reboot into Recovery without installing an update.</string>
@@ -110,5 +114,6 @@
     <string name="channel_switched_pre_release">Switched to Pre-Release channel</string>
     <string name="channel_switched_release">Switched to Release channel</string>
     <string name="channel_switched_internal">Switched to Internal Test channel</string>
+    <string name="label_file_name">File: %1$s</string>
 </resources>
 

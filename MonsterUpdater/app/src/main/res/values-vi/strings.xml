@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Đã chuyển sang kênh Phát hành trước</string>
     <string name="channel_switched_release">Đã chuyển sang kênh Phát hành chính thức</string>
     <string name="channel_switched_internal">Đã chuyển sang kênh Thử nghiệm nội bộ</string>
+    <string name="label_file_name">Tệp: %1$s</string>
 </resources>

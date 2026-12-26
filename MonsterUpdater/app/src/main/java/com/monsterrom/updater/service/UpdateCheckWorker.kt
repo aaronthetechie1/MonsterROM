@@ -70,35 +70,40 @@ class UpdateCheckWorker(
     }
 
     private fun notifyUpdate(version: String) {
-        val nm = applicationContext.getSystemService(NotificationManager::class.java) ?: return
-        val channelId = "monster_ota_notify"
-        if (nm.getNotificationChannel(channelId) == null) {
-            nm.createNotificationChannel(
-                NotificationChannel(
-                    channelId,
-                    applicationContext.getString(R.string.notif_channel_name),
-                    NotificationManager.IMPORTANCE_DEFAULT
-                )
-            )
-        }
-        val pi = PendingIntent.getActivity(
-            applicationContext,
-            1,
-            Intent(applicationContext, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-        val notif = NotificationCompat.Builder(applicationContext, channelId)
-            .setSmallIcon(R.drawable.ic_update_status)
-            .setContentTitle(applicationContext.getString(R.string.notif_update_title, version))
-            .setContentText(applicationContext.getString(R.string.notif_update_text))
-            .setContentIntent(pi)
-            .setAutoCancel(true)
-            .build()
-        nm.notify(1002, notif)
+        notifyUpdate(applicationContext, version)
     }
 
     companion object {
         private const val WORK_NAME = "monster_ota_periodic_check"
+
+        fun notifyUpdate(context: Context, version: String) {
+            val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            val channelId = "monster_ota_notify"
+            if (nm.getNotificationChannel(channelId) == null) {
+                nm.createNotificationChannel(
+                    NotificationChannel(
+                        channelId,
+                        context.getString(R.string.notif_channel_name),
+                        NotificationManager.IMPORTANCE_DEFAULT
+                    )
+                )
+            }
+            val pi = PendingIntent.getActivity(
+                context,
+                1,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+            val notif = NotificationCompat.Builder(context, channelId)
+                .setSmallIcon(dev.oneuiproject.oneui.R.drawable.ic_oui_creatures)
+                .setColor(context.getColor(R.color.monster_accent))
+                .setContentTitle(context.getString(R.string.notif_update_title, version))
+                .setContentText(context.getString(R.string.notif_update_text))
+                .setContentIntent(pi)
+                .setAutoCancel(true)
+                .build()
+            nm.notify(1002, notif)
+        }
 
         fun schedule(context: Context, intervalDays: Long) {
             val wm = WorkManager.getInstance(context)

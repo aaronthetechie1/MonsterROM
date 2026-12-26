@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Beralih ke saluran Pra-rilis</string>
     <string name="channel_switched_release">Beralih ke saluran Rilis</string>
     <string name="channel_switched_internal">Beralih ke saluran Uji Internal</string>
+    <string name="label_file_name">File: %1$s</string>
 </resources>

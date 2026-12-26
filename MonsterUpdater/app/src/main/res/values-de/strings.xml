@@ -65,6 +65,10 @@
     <string name="section_update_info">Aktualisierungsinformationen</string>
     <string name="pref_debug_download_ui_test">Download-UI-Test</string>
     <string name="pref_debug_download_ui_test_summary">Oberfläche für verfügbare Updates und Downloads testen</string>
+    <string name="pref_debug_notification_test">Benachrichtigungstest</string>
+    <string name="pref_debug_notification_test_summary">Sendet eine Test-Update-Benachrichtigung mit der simulierten Version</string>
+    <string name="debug_notification_sent_toast">Test-Benachrichtigung gesendet</string>
+    <string name="debug_notification_disabled_toast">Benachrichtigungen sind für MonsterUpdater deaktiviert</string>
     <string name="pref_debug_recovery_reboot_test">Recovery-Neustart-Test</string>
     <string name="pref_debug_recovery_reboot_test_summary">Sauberen Android-Neustart ins Recovery ohne Flashen testen</string>
     <string name="debug_recovery_reboot_confirm_msg">Das Gerät wird jetzt sauber ins Recovery neu gestartet, ohne ein Update zu installieren.</string>
@@ -110,5 +114,6 @@
     <string name="channel_switched_pre_release">Zum Kanal „Vorabversion“ gewechselt</string>
     <string name="channel_switched_release">Zum Kanal „Stabil“ gewechselt</string>
     <string name="channel_switched_internal">Zum Kanal „Interner Test“ gewechselt</string>
+    <string name="label_file_name">Datei: %1$s</string>
 </resources>
 

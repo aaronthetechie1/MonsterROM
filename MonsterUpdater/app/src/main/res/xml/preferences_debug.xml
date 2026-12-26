@@ -22,6 +22,10 @@
             android:summary="@string/pref_debug_download_ui_test_summary"
             android:title="@string/pref_debug_download_ui_test" />
         <Preference
+            android:key="debug_notification_test"
+            android:summary="@string/pref_debug_notification_test_summary"
+            android:title="@string/pref_debug_notification_test" />
+        <Preference
             android:key="debug_recovery_reboot_test"
             android:summary="@string/pref_debug_recovery_reboot_test_summary"
             android:title="@string/pref_debug_recovery_reboot_test" />

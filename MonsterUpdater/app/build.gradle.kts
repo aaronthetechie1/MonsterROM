@@ -14,8 +14,8 @@ android {
         applicationId = "com.monsterrom.updater"
         minSdk { version = release(26) }
         targetSdk { version = release(37) }
-        versionCode = 65
-        versionName = "1.0.64"
+        versionCode = 79
+        versionName = "1.0.78"
     }
 
     buildFeatures {

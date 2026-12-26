@@ -870,8 +870,9 @@ class MainActivity : AppCompatActivity() {
         binding.changelogBody.text = info.changelogMd.ifBlank { "-" }
         binding.updateMeta.text = buildString {
             append("${getString(R.string.label_installed_version)}: ${info.romVersion}")
-            if (info.fileSize.isNotBlank()) append("\nSize: ${info.fileSize}")
-            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${info.romDate}")
+            if (info.zipName.isNotBlank()) append("\n${getString(R.string.label_file_name, info.zipName)}")
+            if (info.fileSize.isNotBlank()) append("\n${getString(R.string.label_size, info.fileSize)}")
+            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(info.romDate)}")
         }
 
         binding.btnLater.setText(R.string.btn_later)
@@ -950,11 +951,12 @@ class MainActivity : AppCompatActivity() {
                         binding.changelogBody.text = info.changelogMd.ifBlank { "-" }
                         binding.updateMeta.text = buildString {
                             append("${getString(R.string.label_installed_version)}: ${info.romVersion}")
+                            if (info.zipName.isNotBlank()) append("\n${getString(R.string.label_file_name, info.zipName)}")
                             val sz = info.fileSize.ifBlank {
                                 if (state.totalBytes > 0L) android.text.format.Formatter.formatShortFileSize(this@MainActivity, state.totalBytes) else ""
                             }
                             if (sz.isNotBlank()) append("\n${getString(R.string.label_size, sz)}")
-                            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${info.romDate}")
+                            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(info.romDate)}")
                         }
                     }
                     binding.updateTitle.setText(R.string.status_downloading)
@@ -1040,11 +1042,14 @@ class MainActivity : AppCompatActivity() {
         val fileBytes = File(filePath).takeIf { it.exists() }?.length() ?: 0L
         val fileSizeText = info?.fileSize?.ifBlank { null }
             ?: if (fileBytes > 0L) android.text.format.Formatter.formatShortFileSize(this, fileBytes) else ""
+        val fileName = info?.zipName?.ifBlank { null }
+            ?: File(filePath).name.takeIf { it.isNotBlank() }.orEmpty()
         binding.updateMeta.text = buildString {
             append("${getString(R.string.label_installed_version)}: $version")
+            if (fileName.isNotBlank()) append("\n${getString(R.string.label_file_name, fileName)}")
             if (fileSizeText.isNotBlank()) append("\n${getString(R.string.label_size, fileSizeText)}")
             val buildDate = info?.romDate.orEmpty()
-            if (buildDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: $buildDate")
+            if (buildDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(buildDate)}")
         }
 
         binding.cautionSection.visibility = View.VISIBLE

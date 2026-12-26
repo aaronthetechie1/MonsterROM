@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Átváltva az Előzetes kiadás csatornára</string>
     <string name="channel_switched_release">Átváltva a Kiadás csatornára</string>
     <string name="channel_switched_internal">Átváltva a Belső teszt csatornára</string>
+    <string name="label_file_name">Fájl: %1$s</string>
 </resources>

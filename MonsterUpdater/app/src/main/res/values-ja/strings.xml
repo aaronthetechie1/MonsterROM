@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">プレリリースチャンネルに切り替えました</string>
     <string name="channel_switched_release">リリースチャンネルに切り替えました</string>
     <string name="channel_switched_internal">内部テストチャンネルに切り替えました</string>
+    <string name="label_file_name">ファイル: %1$s</string>
 </resources>

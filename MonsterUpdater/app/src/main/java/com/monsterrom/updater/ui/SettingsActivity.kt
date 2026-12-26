@@ -52,31 +52,22 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.settingsCoordinator) { _, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            (binding.floatingToolbar.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
-                it.topMargin = bars.top
-                it.leftMargin = bars.left
-                it.rightMargin = bars.right
-                binding.floatingToolbar.layoutParams = it
-            }
-            binding.appBar.setPadding(bars.left, bars.top, bars.right, 0)
-            binding.settingsContainer.setPadding(bars.left, 0, bars.right, bars.bottom)
-            insets
+        binding.toolbarLayout.apply {
+            setTitle(getString(R.string.settings_title))
+            setNavigationButtonOnClickListener { onBackPressedDispatcher.onBackPressed() }
         }
-
-        setSupportActionBar(binding.toolbar)
-        binding.toolbar.background = null
+        setSupportActionBar(binding.toolbarLayout.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        binding.appBar.setUseFloatingToolbar(true)
-        binding.appBar.addOnOffsetChangedListener { appBarLayout, verticalOffset ->
-            val topInset = binding.appBar.paddingTop
-            val collapsedTop = topInset
-            val targetTop = (appBarLayout.height + verticalOffset - binding.floatingToolbar.height).coerceAtLeast(collapsedTop)
-            binding.floatingToolbar.translationY = (targetTop - collapsedTop).toFloat()
+        val floatingToolbar = installFloatingToolbar(binding.toolbarLayout)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.toolbarLayout) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            val appBar = findFirstView(binding.toolbarLayout, com.google.android.material.appbar.AppBarLayout::class.java)
+            appBar?.setPadding(0, bars.top, 0, 0)
+            view.setPadding(bars.left, 0, bars.right, 0)
+            insets
         }
-        binding.floatingToolbar.showFloatingItemBackground(false, false)
 
         supportFragmentManager.registerFragmentLifecycleCallbacks(
             object : FragmentManager.FragmentLifecycleCallbacks() {
@@ -88,9 +79,26 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 ) {
                     if (f is PreferenceFragmentCompat) {
                         f.listView?.let { rv ->
+                            val pageColor = android.util.TypedValue()
+                            theme.resolveAttribute(androidx.appcompat.R.attr.roundedCornerColor, pageColor, true)
+                            rv.seslSetFadingEdgeColor(pageColor.data)
+                            rv.seslSetFillBottomColor(pageColor.data)
                             rv.clipToPadding = false
                             rv.isNestedScrollingEnabled = true
-                            binding.floatingToolbar.setRecyclerView(rv)
+                            val cardBg = rv.background
+                            val baseBottom = rv.paddingBottom
+                            val sidePad = (10 * resources.displayMetrics.density).toInt()
+                            ViewCompat.setOnApplyWindowInsetsListener(v) { _, insets ->
+                                val bottom = insets.getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()).bottom
+                                val pad = baseBottom + bottom
+                                if (cardBg != null) {
+                                    rv.background = android.graphics.drawable.InsetDrawable(cardBg, sidePad, 0, sidePad, pad)
+                                }
+                                rv.setPadding(sidePad, rv.paddingTop, sidePad, pad)
+                                insets
+                            }
+                            floatingToolbar?.setRecyclerView(rv)
+                            ViewCompat.requestApplyInsets(v)
                         }
                     }
                 }
@@ -101,8 +109,7 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         supportFragmentManager.addOnBackStackChangedListener {
             val isDebug = supportFragmentManager.findFragmentById(R.id.settings_container) is DebugPreferenceFragment
             val title = getString(if (isDebug) R.string.pref_cat_debug else R.string.settings_title)
-            binding.collapsingToolbar.title = title
-            binding.toolbar.title = title
+            binding.toolbarLayout.setTitle(title)
             supportActionBar?.title = title
         }
 
@@ -111,6 +118,75 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 .replace(R.id.settings_container, UpdaterPreferenceFragment())
                 .commit()
         }
+    }
+
+    private fun installFloatingToolbar(root: ViewGroup): com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout? {
+        val appBar = findFirstView(root, com.google.android.material.appbar.AppBarLayout::class.java) ?: return null
+        val coordinator = appBar.parent as? androidx.coordinatorlayout.widget.CoordinatorLayout ?: return null
+        val collapsing = (0 until appBar.childCount)
+            .map { appBar.getChildAt(it) }
+            .filterIsInstance<com.google.android.material.appbar.CollapsingToolbarLayout>()
+            .firstOrNull() ?: return null
+        val toolbar = (0 until collapsing.childCount)
+            .map { collapsing.getChildAt(it) }
+            .filterIsInstance<androidx.appcompat.widget.Toolbar>()
+            .firstOrNull() ?: return null
+
+        val toolbarHeight = toolbar.layoutParams.height
+        val collapsedToolbarHeight = maxOf(appBar.seslGetCollapsedHeight(), toolbarHeight.toFloat())
+        val bottomAligned = (toolbar.layoutParams as? android.widget.FrameLayout.LayoutParams)
+            ?.gravity?.and(android.view.Gravity.VERTICAL_GRAVITY_MASK) == android.view.Gravity.BOTTOM
+        val floating = com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout(this).apply {
+            enableScrollTransition(false, true)
+            id = View.generateViewId()
+            elevation = maxOf(appBar.elevation, 4 * resources.displayMetrics.density)
+            enableToolbarItemBackgroundTransition(true)
+        }
+        coordinator.addView(
+            floating,
+            androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ).apply {
+                anchorId = appBar.id
+                anchorGravity = (if (bottomAligned) android.view.Gravity.BOTTOM else android.view.Gravity.TOP) or android.view.Gravity.CENTER_HORIZONTAL
+                gravity = (if (bottomAligned) android.view.Gravity.TOP else android.view.Gravity.BOTTOM) or android.view.Gravity.CENTER_HORIZONTAL
+            },
+        )
+        collapsing.removeView(toolbar)
+        if (toolbarHeight > 0) toolbar.minimumHeight = maxOf(toolbar.minimumHeight, toolbarHeight)
+        floating.addView(
+            toolbar,
+            android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+            ),
+        )
+        if (toolbarHeight > 0) collapsing.minimumHeight = toolbarHeight
+        appBar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val lp = floating.layoutParams as androidx.coordinatorlayout.widget.CoordinatorLayout.LayoutParams
+            if (lp.topMargin != appBar.paddingTop) {
+                lp.topMargin = appBar.paddingTop
+                floating.layoutParams = lp
+            }
+            val collapsedHeight = collapsedToolbarHeight + appBar.paddingTop
+            if (appBar.seslGetCollapsedHeight() != collapsedHeight) {
+                appBar.seslSetCollapsedHeight(collapsedHeight)
+                appBar.requestLayout()
+            }
+        }
+        return floating
+    }
+
+    private fun <T : View> findFirstView(root: ViewGroup, cls: Class<T>): T? {
+        for (i in 0 until root.childCount) {
+            val child = root.getChildAt(i)
+            if (cls.isInstance(child)) return cls.cast(child)
+            if (child is ViewGroup) {
+                findFirstView(child, cls)?.let { return it }
+            }
+        }
+        return null
     }
 
     override fun onPreferenceStartFragment(
@@ -318,6 +394,21 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 }
                 startActivity(intent)
                 requireActivity().finish()
+                true
+            }
+            findPreference<Preference>("debug_notification_test")?.setOnPreferenceClickListener {
+                val ctx = requireContext()
+                val nm = ctx.getSystemService(android.app.NotificationManager::class.java)
+                if (nm == null || !nm.areNotificationsEnabled()) {
+                    Toast.makeText(ctx, R.string.debug_notification_disabled_toast, Toast.LENGTH_LONG).show()
+                } else {
+                    val version = preferenceManager.sharedPreferences
+                        ?.getString(PrefManager.KEY_SIM_LATEST, null)
+                        .orEmpty()
+                        .ifBlank { "9.6.2-test" }
+                    com.monsterrom.updater.service.UpdateCheckWorker.notifyUpdate(ctx, version)
+                    Toast.makeText(ctx, R.string.debug_notification_sent_toast, Toast.LENGTH_SHORT).show()
+                }
                 true
             }
             findPreference<Preference>("debug_recovery_reboot_test")?.setOnPreferenceClickListener {

@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Переключено на канал Pre-Release</string>
     <string name="channel_switched_release">Переключено на канал Release</string>
     <string name="channel_switched_internal">Переключено на канал Internal Test</string>
+    <string name="label_file_name">Файл: %1$s</string>
 </resources>

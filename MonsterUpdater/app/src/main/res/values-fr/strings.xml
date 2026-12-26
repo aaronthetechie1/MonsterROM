@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Basculé vers le canal Pré-version</string>
     <string name="channel_switched_release">Basculé vers le canal Stable</string>
     <string name="channel_switched_internal">Basculé vers le canal Test interne</string>
+    <string name="label_file_name">Fichier : %1$s</string>
 </resources>

@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Perjungta į išankstinio leidimo kanalą</string>
     <string name="channel_switched_release">Perjungta į leidimo kanalą</string>
     <string name="channel_switched_internal">Perjungta į vidinio testavimo kanalą</string>
+    <string name="label_file_name">Failas: %1$s</string>
 </resources>

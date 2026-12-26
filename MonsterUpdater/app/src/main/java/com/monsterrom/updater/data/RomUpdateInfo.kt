@@ -119,6 +119,17 @@ data class RomUpdateInfo(
             }.getOrDefault(0L)
         }
 
+        fun formatRomDateLocalized(dateStr: String): String {
+            val trimmed = dateStr.trim()
+            if (trimmed.isBlank()) return ""
+            val millis = parseRomDateMillis(trimmed)
+            if (millis <= 0L) return trimmed
+            val out = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, Locale.getDefault()).apply {
+                timeZone = TimeZone.getTimeZone("UTC")
+            }
+            return out.format(java.util.Date(millis))
+        }
+
         fun pickNewerUpdate(release: RomUpdateInfo?, preRelease: RomUpdateInfo?): RomUpdateInfo? {
             if (release == null) return preRelease
             if (preRelease == null) return release

@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Preklopljeno na kanal Pre-Release</string>
     <string name="channel_switched_release">Preklopljeno na kanal Release</string>
     <string name="channel_switched_internal">Preklopljeno na kanal Internal Test</string>
+    <string name="label_file_name">Datoteka: %1$s</string>
 </resources>

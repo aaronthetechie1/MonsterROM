@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">已切换至预览版频道</string>
     <string name="channel_switched_release">已切换至正式版频道</string>
     <string name="channel_switched_internal">已切换至内部测试版频道</string>
+    <string name="label_file_name">文件：%1$s</string>
 </resources>

@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">به کانال پیش‌انتشار تغییر یافت</string>
     <string name="channel_switched_release">به کانال انتشار اصلی تغییر یافت</string>
     <string name="channel_switched_internal">به کانال آزمایش داخلی تغییر یافت</string>
+    <string name="label_file_name">فایل: %1$s</string>
 </resources>

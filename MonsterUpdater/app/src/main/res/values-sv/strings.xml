@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">Växlade till kanalen Pre-Release</string>
     <string name="channel_switched_release">Växlade till kanalen Release</string>
     <string name="channel_switched_internal">Växlade till kanalen Internt test</string>
+    <string name="label_file_name">Fil: %1$s</string>
 </resources>

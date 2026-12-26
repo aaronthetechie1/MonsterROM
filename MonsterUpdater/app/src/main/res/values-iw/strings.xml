@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">הוחלף לערוץ טרום-הפצה</string>
     <string name="channel_switched_release">הוחלף לערוץ גרסת הפצה</string>
     <string name="channel_switched_internal">הוחלף לערוץ בדיקה פנימית</string>
+    <string name="label_file_name">קובץ: %1$s</string>
 </resources>

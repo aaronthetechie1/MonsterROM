@@ -110,4 +110,5 @@
     <string name="channel_switched_pre_release">사전 출시 채널로 전환되었습니다</string>
     <string name="channel_switched_release">정식 버전 채널로 전환되었습니다</string>
     <string name="channel_switched_internal">내부 테스트 채널로 전환되었습니다</string>
+    <string name="label_file_name">파일: %1$s</string>
 </resources>
