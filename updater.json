@@ -1,7 +1,7 @@
 {
-  "versionCode": 65,
-  "versionName": "1.0.64",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/ea58b474e0c9ece4191da0c29d6df6d92a13ef91/MonsterUpdater.apk",
-  "sha256": "beccf49c4edc8b57af493e8cd9e7de7dcede181b1c0a8f20042d0689cd3532fc",
-  "changelog": "- Clean Android reboot into Recovery via svc power\n- Added SESL About screen with One UI squircle icon and 7-tap debug unlock\n- Added Info tip bubble for Update JSON URL\n- Aligned update channel menu with overflow menu and matched FotaAgent button blue\n- Completed translations across all locales"
+  "versionCode": 79,
+  "versionName": "1.0.78",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/d033e0d65805429e997e607fc37b864ed918f657/MonsterUpdater.apk",
+  "sha256": "b14591ed135d8a0754599e87e43e5083e942704322faa10745215d321b58b4ff",
+  "changelog": "- Migrated Settings screen to One UI ToolbarLayout with collapsing floating toolbar\n- Display the update file name and localised ROM date in update details\n- Added notification test action in Debug settings\n- Refined notification icon layout for One UI 9\n- Updated German wording for repository address setting"
 }
