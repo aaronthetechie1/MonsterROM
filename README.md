@@ -99,3 +99,4 @@ This project is licensed under the terms of the [GNU General Public License v3.0
 - **[Flopster101](https://github.com/Flopster101)** for FloppyKernel on Exynos 2100
 - **[devcore94](https://github.com/devcore94)** and **[aaronthetechie1](https://github.com/aaronthetechie1)** for One UI 9.5 porting and Exynos 2100 bring-up
 - **[DaManMikey](https://github.com/DaDevMikey)** for OneROM privacy options
+- **[thatjoshguy (thatjoshguy67)](https://github.com/thatjoshguy67)** for inspiration for SESL elements in MonsterUpdater from [twidget](https://github.com/thatjoshguy67/twidget)
