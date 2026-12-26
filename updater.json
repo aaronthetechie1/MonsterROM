@@ -1,7 +1,7 @@
 {
-  "versionCode": 129,
-  "versionName": "1.1.14",
-  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/7636cfbfb6919fdd335c1e4a4ab500ec51a8d17e/MonsterUpdater.apk",
-  "sha256": "298d21aad3cb739ffac2c7e8be6a5412a6811e9c0c0da1fbf9334cbd50d4cfe4",
-  "changelog": "- Refactored update and install confirmation screens into separate Activities for native One UI slide-over transitions\n- Enabled R8 minification and resource shrinking (6.8 MB APK)\n- Added 4-way parallel HTTP Range downloads with pause/resume support and safe partial-file retention\n- Matched FotaAgent typography, greyed-out preparing state, white status bar icons, and trailing-dots animations\n- Display exact binary MB file sizes, live KB/s or MB/s download speed, and update channel menu on all update screens"
+  "versionCode": 132,
+  "versionName": "1.1.17",
+  "downloadUrl": "https://raw.githubusercontent.com/aaronthetechie1/MonsterROM/72f1f5df55ad2b36e317e316e9f14dbca37b762e/MonsterUpdater.apk",
+  "sha256": "25b140f8703f03dcf8ec9ededd4bd66637730dc22564f7efd744a76996c9919c",
+  "changelog": "- Refactored update and install confirmation screens into separate Activities for native One UI slide-over transitions\n- Enabled R8 minification and resource shrinking (6.8 MB APK)\n- Added 4-way parallel HTTP Range downloads with pause/resume support and safe partial-file retention\n- Matched FotaAgent typography, greyed-out preparing state, white status bar icons, and trailing-dots animations\n- Display exact binary MB file sizes, live KB/s or MB/s download speed, and update channel menu on all update screens\n- Added SESL 9.5 1dp inner surface highlights (SeslSurfaceHighlight) inspired by twidget\n- Added automatic window observer (MonsterViewInflater) so popup menus, overflow menus, and dialogs receive the highlight rim\n- Fixed null-safety crash in SeslSurfaceHighlight.attach"
 }
