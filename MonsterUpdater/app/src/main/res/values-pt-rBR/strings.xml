@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Versão do MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Atualize seu telefone</string>
     <string name="update_confirm_mobile_warning">O uso de dados móveis para download poderá resultar em cobranças adicionais. É recomendável o uso de Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Atualização pronta para instalação</string>
-    <string name="install_confirm_body_phone">Seu telefone reiniciará após a instalação da atualização.</string>
+    <string name="update_downloading_body_phone">Fique à vontade para usar seu telefone enquanto a atualização está sendo instalada. Você receberá uma notificação quando for a hora de reiniciar para concluir a atualização.</string>
+    <string name="install_confirm_title_fota">Quase pronto! Reinicie seu telefone para concluir a atualização.</string>
+    <string name="install_confirm_body_phone">Após a reinicialização, você não receberá notificações de alguns aplicativos até que o seu telefone seja desbloqueado.</string>
     <string name="section_caution">Cuidado</string>
     <string name="caution_not_use_phone_emergency">Você não poderá usar seu telefone durante a atualização, até mesmo para chamadas de emergência.</string>
     <string name="caution_settings_may_change">Algumas configurações podem ser alteradas após a atualização.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Alterado para o canal Pre-Release</string>
     <string name="channel_switched_release">Alterado para o canal Release</string>
     <string name="channel_switched_internal">Alterado para o canal Internal Test</string>
-    <string name="label_file_name">Arquivo: %1$s</string>
 </resources>

@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Versi MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Perbarui ponsel Anda</string>
     <string name="update_confirm_mobile_warning">Menggunakan data seluler untuk mengunduh dapat dikenai biaya tambahan. Sebaiknya gunakan Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Pembaruan siap diinstal</string>
-    <string name="install_confirm_body_phone">Ponsel akan dimulai ulang setelah pembaruan diinstal.</string>
+    <string name="update_downloading_body_phone">Anda dapat menggunakan ponsel saat pembaruan sedang diinstal. Anda akan menerima notifikasi saat tiba waktunya memulai ulang untuk menyelesaikan pembaruan.</string>
+    <string name="install_confirm_title_fota">Hampir selesai! Mulai ulang ponsel Anda untuk menyelesaikan pembaruan.</string>
+    <string name="install_confirm_body_phone">Setelah dimulai ulang, Anda tidak akan menerima notifikasi dari beberapa aplikasi hingga membuka kunci ponsel Anda.</string>
     <string name="section_caution">Peringatan</string>
     <string name="caution_not_use_phone_emergency">Anda tidak dapat menggunakan ponsel selama pembaruan, meskipun untuk menerima panggilan darurat.</string>
     <string name="caution_settings_may_change">Beberapa pengaturan dapat berubah setelah pembaruan.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Beralih ke saluran Pra-rilis</string>
     <string name="channel_switched_release">Beralih ke saluran Rilis</string>
     <string name="channel_switched_internal">Beralih ke saluran Uji Internal</string>
-    <string name="label_file_name">File: %1$s</string>
 </resources>

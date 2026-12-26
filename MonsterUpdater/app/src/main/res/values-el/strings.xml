@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Έκδοση MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Ενημερώστε το τηλέφωνό σας</string>
     <string name="update_confirm_mobile_warning">Η χρήση δεδομένων κινητής τηλεφωνίας για τη λήψη ενδέχεται να επιφέρει επιπλέον χρεώσεις. Συνιστάται η χρήση Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Η ενημέρωση είναι έτοιμη για εγκατάσταση</string>
-    <string name="install_confirm_body_phone">Θα γίνει επανεκκίνηση του τηλεφώνου σας μετά την εγκατάσταση της ενημέρωσης.</string>
+    <string name="update_downloading_body_phone">Θα μπορείτε να χρησιμοποιείτε το τηλέφωνό σας κατά την εγκατάσταση της ενημέρωσης. Θα λάβετε ειδοποίηση όταν χρειαστεί να κάνετε επανεκκίνηση για να ολοκληρώσετε την ενημέρωση.</string>
+    <string name="install_confirm_title_fota">Σχεδόν έτοιμο! Επανεκκινήστε το τηλέφωνό σας για την ολοκλήρωση της ενημέρωσης.</string>
+    <string name="install_confirm_body_phone">Μετά την επανεκκίνηση, δεν θα λαμβάνετε ειδοποιήσεις από ορισμένες εφαρμογές μέχρι να ξεκλειδώσετε το τηλέφωνό σας.</string>
     <string name="section_caution">Προσοχή</string>
     <string name="caution_not_use_phone_emergency">Δεν θα μπορείτε να χρησιμοποιείτε το τηλέφωνό σας κατά τη διάρκεια της ενημέρωσης, ακόμη και για κλήσεις έκτακτης ανάγκης.</string>
     <string name="caution_settings_may_change">Ορισμένες ρυθμίσεις μπορεί να αλλάξουν μετά την ενημέρωση.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Έγινε εναλλαγή στο κανάλι Pre-Release</string>
     <string name="channel_switched_release">Έγινε εναλλαγή στο κανάλι Release</string>
     <string name="channel_switched_internal">Έγινε εναλλαγή στο κανάλι Internal Test</string>
-    <string name="label_file_name">Αρχείο: %1$s</string>
 </resources>

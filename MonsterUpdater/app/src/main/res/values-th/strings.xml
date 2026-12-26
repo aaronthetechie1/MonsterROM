@@ -82,8 +82,9 @@
     <string name="sw_info_updater">เวอร์ชัน MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">อัปเดตโทรศัพท์ของคุณ</string>
     <string name="update_confirm_mobile_warning">การใช้ข้อมูลมือถือเพื่อดาวน์โหลดอาจมีค่าใช้จ่ายเพิ่มเติม ขอแนะนำให้ใช้ Wi-Fi</string>
-    <string name="install_confirm_title_fota">อัปเดตพร้อมสำหรับการติดตั้ง</string>
-    <string name="install_confirm_body_phone">โทรศัพท์ของคุณจะเริ่มใหม่หลังจากติดตั้งอัปเดตแล้ว</string>
+    <string name="update_downloading_body_phone">คุณสามารถใช้โทรศัพท์ของคุณได้ในขณะที่กำลังติดตั้งการอัปเดต คุณจะได้รับการแจ้งเตือนเมื่อถึงเวลารีสตาร์ทเพื่อให้การอัปเดตเสร็จสมบูรณ์</string>
+    <string name="install_confirm_title_fota">ใกล้จะเสร็จแล้ว! รีสตาร์ทโทรศัพท์เพื่อให้การอัปเดตเสร็จสมบูรณ์</string>
+    <string name="install_confirm_body_phone">หลังจากรีสตาร์ท คุณจะไม่ได้รับการแจ้งเตือนจากแอปบางแอปจนกว่าคุณจะปลดล็อกโทรศัพท์</string>
     <string name="section_caution">ข้อ​ควร​ระวัง</string>
     <string name="caution_not_use_phone_emergency">คุณจะไม่สามารถใช้งานโทรศัพท์ระหว่างอัปเดต แม้แต่การโทรฉุกเฉิน</string>
     <string name="caution_settings_may_change">การตั้งค่าบางอย่างอาจเปลี่ยนแปลงหลังการอัปเดต</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">สลับไปยังช่องทางเวอร์ชันก่อนเผยแพร่แล้ว</string>
     <string name="channel_switched_release">สลับไปยังช่องทางเวอร์ชันเสถียรแล้ว</string>
     <string name="channel_switched_internal">สลับไปยังช่องทางทดสอบภายในแล้ว</string>
-    <string name="label_file_name">ไฟล์: %1$s</string>
 </resources>

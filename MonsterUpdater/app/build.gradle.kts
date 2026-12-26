@@ -14,8 +14,8 @@ android {
         applicationId = "com.monsterrom.updater"
         minSdk { version = release(26) }
         targetSdk { version = release(37) }
-        versionCode = 79
-        versionName = "1.0.78"
+        versionCode = 129
+        versionName = "1.1.14"
     }
 
     buildFeatures {
@@ -30,7 +30,12 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             signingConfig = signingConfigs.getByName("debug")
         }
     }

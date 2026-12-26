@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater versija: %1$s (%2$d)</string>
     <string name="update_confirm_title">Atnaujinkite telefoną</string>
     <string name="update_confirm_mobile_warning">Naudojant mobiliuosius duomenis atsisiunčiant gali būti taikomi papildomi mokesčiai. Rekomenduojama naudoti „Wi-Fi“.</string>
-    <string name="install_confirm_title_fota">Naujinimas paruoštas diegti</string>
-    <string name="install_confirm_body_phone">Įdiegus naujinį, jūsų telefonas bus paleistas iš naujo.</string>
+    <string name="update_downloading_body_phone">Diegiant naujinį telefonu galite laisvai naudotis. Kai naujinimui užbaigti reikės paleisti iš naujo, gausite pranešimą.</string>
+    <string name="install_confirm_title_fota">Beveik atlikta! Naujinimui užbaigti paleiskite telefoną iš naujo.</string>
+    <string name="install_confirm_body_phone">Paleidus iš naujo negausite pranešimų iš kai kurių programų, kol telefono neatrakinsite.</string>
     <string name="section_caution">Įspėjimas</string>
     <string name="caution_not_use_phone_emergency">Naujinant negalėsite naudotis savo telefonu, net pagalbos skambučiams.</string>
     <string name="caution_settings_may_change">Atnaujinus gali pasikeisti kai kurie nustatymai.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Perjungta į išankstinio leidimo kanalą</string>
     <string name="channel_switched_release">Perjungta į leidimo kanalą</string>
     <string name="channel_switched_internal">Perjungta į vidinio testavimo kanalą</string>
-    <string name="label_file_name">Failas: %1$s</string>
 </resources>

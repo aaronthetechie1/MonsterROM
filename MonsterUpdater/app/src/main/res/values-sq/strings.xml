@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">U kalua në kanalin Pre-Release</string>
     <string name="channel_switched_release">U kalua në kanalin Release</string>
     <string name="channel_switched_internal">U kalua në kanalin e Testit të brendshëm</string>
-    <string name="label_file_name">Skedari: %1$s</string>
 </resources>

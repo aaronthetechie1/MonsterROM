@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Versi MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Kemas kini telefon anda</string>
     <string name="update_confirm_mobile_warning">Penggunaan data mudah alih untuk memuat turun mungkin menyebabkan caj tambahan. Penggunaan Wi-Fi adalah disyorkan.</string>
-    <string name="install_confirm_title_fota">Kemas kini sedia untuk dipasang</string>
-    <string name="install_confirm_body_phone">Telefon anda akan dimulakan semula selepas kemas kini dipasang.</string>
+    <string name="update_downloading_body_phone">Anda boleh menggunakan telefon semasa kemaskinian sedang dipasang. Anda akan menerima pemberitahuan apabila tiba masa untuk memulakan semula bagi menyelesaikan kemaskinian.</string>
+    <string name="install_confirm_title_fota">Hampir selesai! Mulakan semula telefon anda untuk menyelesaikan kemaskinian.</string>
+    <string name="install_confirm_body_phone">Selepas dimulakan semula, anda tidak akan menerima pemberitahuan daripada sesetengah aplikasi sehingga anda membuka kunci telefon anda.</string>
     <string name="section_caution">Awas</string>
     <string name="caution_not_use_phone_emergency">Anda tidak akan dapat menggunakan telefon anda semasa kemas kini walaupun untuk panggilan kecemasan.</string>
     <string name="caution_settings_may_change">Sesetengah aturan mungkin berubah selepas kemas kini.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Bertukar ke saluran Pre-Release</string>
     <string name="channel_switched_release">Bertukar ke saluran Release</string>
     <string name="channel_switched_internal">Bertukar ke saluran Internal Test</string>
-    <string name="label_file_name">Fail: %1$s</string>
 </resources>

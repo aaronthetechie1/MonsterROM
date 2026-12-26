@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Версия MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Обновление телефона</string>
     <string name="update_confirm_mobile_warning">За загрузку с использованием мобильных данных может взиматься дополнительная плата. Рекомендуется использовать Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Обновление готово к установке</string>
-    <string name="install_confirm_body_phone">После установки обновления телефон перезагрузится.</string>
+    <string name="update_downloading_body_phone">Телефон можно использовать во время установки обновления. Когда устройство нужно будет перезапустить для завершения обновления, вы получите уведомление.</string>
+    <string name="install_confirm_title_fota">Почти готово! Перезапустите телефон для завершения обновления.</string>
+    <string name="install_confirm_body_phone">После перезапуска вы не сможете получать уведомления от приложений, пока не разблокируете телефон.</string>
     <string name="section_caution">Внимание!</string>
     <string name="caution_not_use_phone_emergency">Во время обновления вы не сможете использовать телефон даже для экстренных вызовов.</string>
     <string name="caution_settings_may_change">После обновления некоторые настройки могут быть изменены.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Переключено на канал Pre-Release</string>
     <string name="channel_switched_release">Переключено на канал Release</string>
     <string name="channel_switched_internal">Переключено на канал Internal Test</string>
-    <string name="label_file_name">Файл: %1$s</string>
 </resources>

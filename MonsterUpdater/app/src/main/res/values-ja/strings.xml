@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater バージョン: %1$s (%2$d)</string>
     <string name="update_confirm_title">端末を更新</string>
     <string name="update_confirm_mobile_warning">モバイルデータを使用してダウンロードすると、追加料金が発生する可能性があります。Wi-Fiを使用することをおすすめします。</string>
-    <string name="install_confirm_title_fota">更新のインストール準備が完了</string>
-    <string name="install_confirm_body_phone">更新をインストールすると、端末は再起動します。</string>
+    <string name="update_downloading_body_phone">更新をインストール中でも、端末は使用できます。再起動して更新を完了する際に、通知を受信します。</string>
+    <string name="install_confirm_title_fota">まもなく完了します。端末を再起動して更新を完了してください。</string>
+    <string name="install_confirm_body_phone">再起動すると、端末のロックを解除するまで一部のアプリから通知を受信しなくなります。</string>
     <string name="section_caution">注意</string>
     <string name="caution_not_use_phone_emergency">更新中は、緊急通報も含め、端末を使用することはできません。</string>
     <string name="caution_settings_may_change">更新した後、一部の設定は変更される場合があります。</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">プレリリースチャンネルに切り替えました</string>
     <string name="channel_switched_release">リリースチャンネルに切り替えました</string>
     <string name="channel_switched_internal">内部テストチャンネルに切り替えました</string>
-    <string name="label_file_name">ファイル: %1$s</string>
 </resources>

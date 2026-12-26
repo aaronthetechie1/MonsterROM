@@ -82,8 +82,9 @@
     <string name="sw_info_updater">إصدار MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">تحديث هاتفك</string>
     <string name="update_confirm_mobile_warning">قد يؤدي استخدام بيانات الهاتف المحمول للتنزيل إلى فرض رسوم إضافية. استخدام Wi-Fi مستحسن.</string>
-    <string name="install_confirm_title_fota">التحديث جاهز للتثبيت</string>
-    <string name="install_confirm_body_phone">ستتم إعادة تشغيل هاتفك بعد تثبيت التحديث.</string>
+    <string name="update_downloading_body_phone">يمكنك استخدام هاتفك أثناء تثبيت التحديث. وسوف تتلقى إشعارًا عندما يحين وقت إعادة التشغيل لإنهاء التحديث.</string>
+    <string name="install_confirm_title_fota">‏‫أوشك الانتهاء! أعد تشغيل هاتفك لإنهاء عملية التحديث.</string>
+    <string name="install_confirm_body_phone">بعد إعادة التشغيل، لن تتلقى إشعارات من بعض التطبيقات حتى تقوم بإلغاء قفل هاتفك.</string>
     <string name="section_caution">تحذير</string>
     <string name="caution_not_use_phone_emergency">لن تتمكن من استخدام هاتفك أثناء التحديث، حتى لإجراء مكالمات الطوارئ.</string>
     <string name="caution_settings_may_change">قد يتم تغيير بعض الضبط بعد التحديث.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">تم التبديل إلى قناة Pre-Release</string>
     <string name="channel_switched_release">تم التبديل إلى قناة Release</string>
     <string name="channel_switched_internal">تم التبديل إلى قناة Internal Test</string>
-    <string name="label_file_name">الملف: %1$s</string>
 </resources>

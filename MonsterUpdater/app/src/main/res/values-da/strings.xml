@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater-version: %1$s (%2$d)</string>
     <string name="update_confirm_title">Opdater din telefon</string>
     <string name="update_confirm_mobile_warning">Brug af mobile data til download kan medføre yderligere gebyrer. Det anbefales at bruge Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Opdateringen er klar til installation</string>
-    <string name="install_confirm_body_phone">Din telefon genstarter, når opdateringen er installeret.</string>
+    <string name="update_downloading_body_phone">Du er velkommen til at bruge din telefon, mens opdateringen installeres. Du får en meddelelse, når det er tid til at genstarte for at færdiggøre opdateringen.</string>
+    <string name="install_confirm_title_fota">Næsten i mål! Genstart din telefon for at færdiggøre opdateringen.</string>
+    <string name="install_confirm_body_phone">Efter genstarten modtager du ikke meddelelser fra visse apps, før du låser din telefon op.</string>
     <string name="section_caution">Forbehold</string>
     <string name="caution_not_use_phone_emergency">Du vil ikke kunne bruge din telefon under opdateringen, heller ikke til nødopkald.</string>
     <string name="caution_settings_may_change">Nogle indstillinger kan ændres efter opdateringen.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Skiftet til Pre-Release-kanal</string>
     <string name="channel_switched_release">Skiftet til Release-kanal</string>
     <string name="channel_switched_internal">Skiftet til Internal Test-kanal</string>
-    <string name="label_file_name">Fil: %1$s</string>
 </resources>

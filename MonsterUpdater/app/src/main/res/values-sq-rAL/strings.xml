@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Versioni i MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Përditësoje telefonin</string>
     <string name="update_confirm_mobile_warning">Përdorimi i të dhënave celulare për të shkarkuar mund të sjellë shpenzime shtesë. Rekomandohet përdorimi i Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Përditësimi është gati për instalim</string>
-    <string name="install_confirm_body_phone">Telefoni yt do të riniset pasi të instalohet përditësimi.</string>
+    <string name="update_downloading_body_phone">Mund ta përdorësh lirisht telefonin gjatë kohës që po instalohet përditësimi. Do të marrësh një njoftim, kur të jetë momenti për të rinisur, që të përfundohet përditësimi.</string>
+    <string name="install_confirm_title_fota">Gati mbaruam! Rinise telefonin, për ta përfunduar përditësimin.</string>
+    <string name="install_confirm_body_phone">Pas rinisjes, nuk do të marrësh njoftime nga disa app-e derisa ta zhbllokosh telefonin.</string>
     <string name="section_caution">Kujdes</string>
     <string name="caution_not_use_phone_emergency">Nuk do të mund ta përdorësh telefonin gjatë përditësimit, as për thirrje të urgjencës.</string>
     <string name="caution_settings_may_change">Disa cilësime mund të ndryshojnë pas përditësimit.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">U kalua në kanalin Pre-Release</string>
     <string name="channel_switched_release">U kalua në kanalin Release</string>
     <string name="channel_switched_internal">U kalua në kanalin e Testit të brendshëm</string>
-    <string name="label_file_name">Skedari: %1$s</string>
 </resources>

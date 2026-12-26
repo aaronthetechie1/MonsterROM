@@ -58,14 +58,34 @@ class LastUpdateActivity : AppCompatActivity() {
 
         binding.floatingToolbar.setNestedScrollView(binding.lastUpdateScroll)
         val gradRect = Rect()
-        binding.lastUpdateScroll.viewTreeObserver.addOnScrollChangedListener {
-            binding.lastUpdateScroll.getHitRect(gradRect)
-            val heroVisible = binding.heroImageTop.getLocalVisibleRect(gradRect)
-            binding.gradationView.setBackgroundResource(
-                if (heroVisible) R.drawable.edge_dark_gradation else R.drawable.edge_gradation_for_text
-            )
-            binding.floatingToolbar.invalidateBlurTargetView()
-        }
+        val gradDrawable = android.graphics.drawable.GradientDrawable(
+            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(android.graphics.Color.argb(0x4d, 0x01, 0x01, 0x02), android.graphics.Color.argb(0x00, 0x01, 0x01, 0x02))
+        )
+        binding.gradationView.background = gradDrawable
+        var lastGradAlpha = 0x4d
+        val gradTransitionPx = 64f * resources.displayMetrics.density
+        binding.lastUpdateScroll.setOnScrollChangeListener(
+            androidx.core.widget.NestedScrollView.OnScrollChangeListener { v, _, _, _, _ ->
+                v.getHitRect(gradRect)
+                val heroVisible = binding.heroImageTop.getLocalVisibleRect(gradRect)
+                val targetAlpha = if (!heroVisible) {
+                    0x80
+                } else {
+                    val remaining = (gradRect.bottom - gradRect.top).toFloat()
+                    val t = (1f - (remaining / gradTransitionPx)).coerceIn(0f, 1f)
+                    (0x4d + (0x80 - 0x4d) * t).toInt()
+                }
+                if (targetAlpha != lastGradAlpha) {
+                    lastGradAlpha = targetAlpha
+                    gradDrawable.colors = intArrayOf(
+                        android.graphics.Color.argb(targetAlpha, 0x01, 0x01, 0x02),
+                        android.graphics.Color.argb(0x00, 0x01, 0x01, 0x02)
+                    )
+                }
+                binding.floatingToolbar.invalidateBlurTargetView()
+            }
+        )
 
         val prefs = PrefManager(this)
         val installedVersion = SystemUtils.getInstalledVersion()

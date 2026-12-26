@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Versió de MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Actualitzar el telèfon</string>
     <string name="update_confirm_mobile_warning">L\'ús de dades mòbils per descarregar pot comportar càrrecs addicionals. Es recomana l\'ús de Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Actualització preparada per a la instal·lació</string>
-    <string name="install_confirm_body_phone">El telèfon es reiniciarà després d\'instal·lar l\'actualització.</string>
+    <string name="update_downloading_body_phone">Pots utilitzar el telèfon mentre s\'estigui instal·lant l\'actualització. Rebràs una notificació quan sigui el moment de reiniciar per completar l\'actualització.</string>
+    <string name="install_confirm_title_fota">"Falta poc! Reinicia el telèfon per finalitzar l\'actualització."</string>
+    <string name="install_confirm_body_phone">Després del reinici, no rebràs notificacions d\'algunes aplicacions fins que no desbloquegis el telèfon.</string>
     <string name="section_caution">Precaució</string>
     <string name="caution_not_use_phone_emergency">No podràs utilitzar el telèfon durant l\'actualització, ni per fer trucades d\'emergència.</string>
     <string name="caution_settings_may_change">Alguns ajustaments poden canviar després de l\'actualització.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">S\'ha canviat al canal Pre-Release</string>
     <string name="channel_switched_release">S\'ha canviat al canal Release</string>
     <string name="channel_switched_internal">S\'ha canviat al canal Internal Test</string>
-    <string name="label_file_name">Fitxer: %1$s</string>
 </resources>

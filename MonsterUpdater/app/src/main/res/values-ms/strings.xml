@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">Bertukar ke saluran Pre-Release</string>
     <string name="channel_switched_release">Bertukar ke saluran Release</string>
     <string name="channel_switched_internal">Bertukar ke saluran Internal Test</string>
-    <string name="label_file_name">Fail: %1$s</string>
 </resources>

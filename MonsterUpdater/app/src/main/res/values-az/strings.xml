@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">Pre-Release kanalına keçildi</string>
     <string name="channel_switched_release">Release kanalına keçildi</string>
     <string name="channel_switched_internal">Internal Test kanalına keçildi</string>
-    <string name="label_file_name">Fayl: %1$s</string>
 </resources>

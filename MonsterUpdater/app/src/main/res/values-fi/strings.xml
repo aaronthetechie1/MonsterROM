@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater-versio: %1$s (%2$d)</string>
     <string name="update_confirm_title">Päivitä puhelimesi</string>
     <string name="update_confirm_mobile_warning">Mobiilidatan käyttäminen lataamiseen voi johtaa lisämaksuihin. On suositeltavaa käyttää Wi-Fi-yhteyttä.</string>
-    <string name="install_confirm_title_fota">Päivitys valmiina asennettavaksi</string>
-    <string name="install_confirm_body_phone">Puhelin käynnistetään uudelleen, kun päivitys on asennettu.</string>
+    <string name="update_downloading_body_phone">Voit käyttää puhelintasi päivityksen asennuksen aikana. Saat ilmoituksen, kun on aika käynnistää puhelimesi uudelleen päivityksen suorittamiseksi loppuun.</string>
+    <string name="install_confirm_title_fota">Melkein valmista! Käynnistä puhelimesi uudelleen päivityksen suorittamiseksi loppuun.</string>
+    <string name="install_confirm_body_phone">Uudelleenkäynnistyksen jälkeen et saa ilmoituksia joistakin sovelluksista, ennen kuin poistat puhelimesi lukituksen.</string>
     <string name="section_caution">Huomio</string>
     <string name="caution_not_use_phone_emergency">Päivityksen aikana puhelinta ei voi käyttää edes hätäpuheluiden soittamiseen.</string>
     <string name="caution_settings_may_change">Jotkin asetukset voivat muuttua päivityksen jälkeen.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Vaihdettu esijulkaisukanavalle</string>
     <string name="channel_switched_release">Vaihdettu julkaisukanavalle</string>
     <string name="channel_switched_internal">Vaihdettu sisäisen testin kanavalle</string>
-    <string name="label_file_name">Tiedosto: %1$s</string>
 </resources>

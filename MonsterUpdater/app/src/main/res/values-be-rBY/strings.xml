@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Версія MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Абнавіць праграмнае забеспячэнне тэлефона</string>
     <string name="update_confirm_mobile_warning">За выкарыстанне мабільных даных для спампоўкі можа спаганяцца дадатковая плата. Рэкамендуецца выкарыстоўваць Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Абнаўленне гатова да ўсталёўкі</string>
-    <string name="install_confirm_body_phone">Тэлефон перазапусціцца пасля ўсталявання абнаўлення.</string>
+    <string name="update_downloading_body_phone">Вы можаце выкарыстоўваць тэлефон падчас усталявання абнаўлення. Вы атрымаеце апавяшчэнне, калі надыдзе час перазапуску для завяршэння абнаўлення.</string>
+    <string name="install_confirm_title_fota">Амаль гатова! Перазапусціце тэлефон, каб завяршыць абнаўленне.</string>
+    <string name="install_confirm_body_phone">Пасля перазапуску вы не будзеце атрымліваць апавяшчэнні ад некаторых праграм, пакуль не разблакіруеце тэлефон.</string>
     <string name="section_caution">Засцярога</string>
     <string name="caution_not_use_phone_emergency">Вы не зможаце карыстацца тэлефонам падчас абнаўлення нават для экстранных выклікаў.</string>
     <string name="caution_settings_may_change">Некаторыя налады могуць змяніцца пасля абнаўлення.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Пераключана на канал Pre-Release</string>
     <string name="channel_switched_release">Пераключана на канал Release</string>
     <string name="channel_switched_internal">Пераключана на канал Internal Test</string>
-    <string name="label_file_name">Файл: %1$s</string>
 </resources>

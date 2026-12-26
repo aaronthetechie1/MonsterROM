@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater verzió: %1$s (%2$d)</string>
     <string name="update_confirm_title">A telefon frissítése</string>
     <string name="update_confirm_mobile_warning">Ha a letöltéshez a mobilinternetet használja, további költségek merülhetnek fel. A letöltést érdemes Wi-Fi-n keresztül végezni.</string>
-    <string name="install_confirm_title_fota">A frissítés készen áll a telepítésre</string>
-    <string name="install_confirm_body_phone">A telefon a frissítés telepítése után újra fog indulni.</string>
+    <string name="update_downloading_body_phone">A frissítés telepítése közben nyugodtan használhatja a telefonját. Értesítést fog kapni, amikor a frissítés befejezéséhez újra kell indítani a telefont.</string>
+    <string name="install_confirm_title_fota">Majdnem kész! A frissítés befejezéséhez indítsa újra a telefont.</string>
+    <string name="install_confirm_body_phone">Az újraindítást követően bizonyos alkalmazásoktól nem fog értesítést kapni, amíg fel nem oldja telefonja zárolását.</string>
     <string name="section_caution">Vigyázat</string>
     <string name="caution_not_use_phone_emergency">A frissítés közben a telefon nem használható, még segélyhívásokra sem.</string>
     <string name="caution_settings_may_change">A frissítés után néhány beállítás módosulhat.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Átváltva az Előzetes kiadás csatornára</string>
     <string name="channel_switched_release">Átváltva a Kiadás csatornára</string>
     <string name="channel_switched_internal">Átváltva a Belső teszt csatornára</string>
-    <string name="label_file_name">Fájl: %1$s</string>
 </resources>

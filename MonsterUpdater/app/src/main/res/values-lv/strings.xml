@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater versija: %1$s (%2$d)</string>
     <string name="update_confirm_title">Atjauniniet savu tālruni</string>
     <string name="update_confirm_mobile_warning">Mobilo datu izmantošana lejupielādei var radīt papildu izmaksas. Ieteicams izmantot Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Atjauninājums ir gatavs instalēšanai</string>
-    <string name="install_confirm_body_phone">Pēc atjauninājuma instalēšanas tālrunis tiks restartēts.</string>
+    <string name="update_downloading_body_phone">Varat brīvi lietot tālruni, kamēr tiek instalēts atjauninājums. Jūs saņemsit paziņojumu, kad pienāks laiks restartēt ierīci, lai pabeigtu atjaunināšanu.</string>
+    <string name="install_confirm_title_fota">Gandrīz gatavs! Restartējiet tālruni, lai pabeigtu atjaunināšanu.</string>
+    <string name="install_confirm_body_phone">Pēc restartēšanas jūs nesaņemsit paziņojumus no dažām programmām, kamēr neatbloķēsit tālruni.</string>
     <string name="section_caution">Uzmanību!</string>
     <string name="caution_not_use_phone_emergency">Atjaunināšanas laikā jūs nevarēsit lietot tālruni pat ārkārtas zvanu veikšanai.</string>
     <string name="caution_settings_may_change">Daži iestatījumi pēc atjaunināšanas var mainīties.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Pārslēgts uz Pre-Release kanālu</string>
     <string name="channel_switched_release">Pārslēgts uz Release kanālu</string>
     <string name="channel_switched_internal">Pārslēgts uz Internal Test kanālu</string>
-    <string name="label_file_name">Fails: %1$s</string>
 </resources>

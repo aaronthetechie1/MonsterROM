@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater संस्करण: %1$s (%2$d)</string>
     <string name="update_confirm_title">अपना फोन अपडेट करें</string>
     <string name="update_confirm_mobile_warning">डाउनलोड करने के लिए मोबाइल डाटा का उपयोग करने पर अतिरिक्त शुल्क लग सकते हैं। Wi-Fi का उपयोग करना अनुशंसित है।</string>
-    <string name="install_confirm_title_fota">अपडेट इंस्टॉल करने के लिए तैयार है</string>
-    <string name="install_confirm_body_phone">अपडेट इंस्टॉल होने के बाद आपका फोन रीस्टार्ट होगा।</string>
+    <string name="update_downloading_body_phone">अपडेट इंस्टॉल होने के दौरान आप चाहें तो अपने फोन का उपयोग कर सकते हैं। अपडेट पूरा करने के लिए रीस्टार्ट करने का समय होने पर आपको एक नोटिफिकेशन प्राप्त होगा।</string>
+    <string name="install_confirm_title_fota">लगभग हो गया! अपडेट को पूरा करने के लिए अपना फोन रीस्टार्ट करें।</string>
+    <string name="install_confirm_body_phone">रीस्टार्ट होने के बाद, जब तक आप अपना फोन अनलॉक नहीं करते, आपको कुछ एप्स से नोटिफिकेशंस प्राप्त नहीं होंगे।</string>
     <string name="section_caution">चेतावनी</string>
     <string name="caution_not_use_phone_emergency">अपडेट करने के दौरान आप आपातकालीन कॉल्स के लिए भी अपने फोन का उपयोग करने में समर्थ नहीं होंगे।</string>
     <string name="caution_settings_may_change">अपडेट के बाद कुछ सेटिंग्स बदल सकती हैं।</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">प्री-रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_release">रिलीज़ चैनल पर स्विच किया गया</string>
     <string name="channel_switched_internal">आंतरिक परीक्षण चैनल पर स्विच किया गया</string>
-    <string name="label_file_name">फ़ाइल: %1$s</string>
 </resources>

@@ -62,8 +62,6 @@ class MainActivity : AppCompatActivity() {
     private var hasRoot = false
     private var rootPromptDismissed = false
     private var rootPromptDialog: AlertDialog? = null
-    private var uiTestJob: Job? = null
-    private var activeUpdateInfo: RomUpdateInfo? = null
 
     private val notifPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -82,6 +80,8 @@ class MainActivity : AppCompatActivity() {
         setIntent(intent)
         if (intent.getBooleanExtra(EXTRA_DEBUG_DOWNLOAD_UI_TEST, false)) {
             startDownloadUiTest()
+        } else if (intent.getBooleanExtra(EXTRA_CHECK_AFTER_CHANNEL_SWITCH, false)) {
+            checkForUpdates()
         }
     }
 
@@ -122,29 +122,12 @@ class MainActivity : AppCompatActivity() {
             binding.btnPrimary.minWidth = minBtnPx
             binding.btnPrimary.maxWidth = maxBtnPx
 
-            val twoRowLp = binding.buttonsTwoRow.layoutParams
-            if (isLand) {
-                twoRowLp.width = android.view.ViewGroup.LayoutParams.WRAP_CONTENT
-                binding.btnLater.minWidth = minBtnPx
-                binding.btnLater.maxWidth = maxBtnPx
-                binding.btnDownloadNow.minWidth = minBtnPx
-                binding.btnDownloadNow.maxWidth = maxBtnPx
-            } else {
-                twoRowLp.width = android.view.ViewGroup.LayoutParams.MATCH_PARENT
-                binding.btnLater.minWidth = 0
-                binding.btnLater.maxWidth = Int.MAX_VALUE
-                binding.btnDownloadNow.minWidth = 0
-                binding.btnDownloadNow.maxWidth = Int.MAX_VALUE
-            }
-            binding.buttonsTwoRow.layoutParams = twoRowLp
             val screenHeightNoInsets = (dm.heightPixels - bars.top - bars.bottom).coerceAtLeast(0)
             val fivePercent = (screenHeightNoInsets * 0.05).toInt()
-            binding.bottomButtonArea.setPadding(
-                bars.left + (24 * dm.density).toInt(),
-                (8 * dm.density).toInt(),
-                bars.right + (24 * dm.density).toInt(),
-                bars.bottom + fivePercent,
-            )
+            (binding.singleButtonFrame.layoutParams as? android.view.ViewGroup.MarginLayoutParams)?.let { mlp ->
+                mlp.bottomMargin = bars.bottom + fivePercent
+                binding.singleButtonFrame.layoutParams = mlp
+            }
             insets
         }
 
@@ -164,63 +147,19 @@ class MainActivity : AppCompatActivity() {
 
         UpdateCheckWorker.schedule(this, prefs.checkIntervalDays)
 
-        lifecycleScope.launch {
-            OtaDownloadService.state.collect { state ->
-                renderDownloadState(state)
-            }
-        }
-
-        binding.floatingToolbar.setNestedScrollView(binding.updateScroll)
-        val gradRect = android.graphics.Rect()
-        binding.updateScroll.viewTreeObserver.addOnScrollChangedListener {
-            if (binding.updateContainer.visibility == View.VISIBLE) {
-                binding.updateScroll.getHitRect(gradRect)
-                val heroVisible = binding.heroImageTop.getLocalVisibleRect(gradRect)
-                binding.gradationView.setBackgroundResource(
-                    if (heroVisible) R.drawable.edge_dark_gradation else R.drawable.edge_gradation_for_text
-                )
-                binding.floatingToolbar.invalidateBlurTargetView()
-            }
-        }
-
         refreshDeviceInfo()
+        setupStartScreen()
         if (intent?.getBooleanExtra(EXTRA_DEBUG_DOWNLOAD_UI_TEST, false) == true) {
             startDownloadUiTest()
-        } else {
-            setupStartScreen()
+        } else if (OtaDownloadService.state.value is DownloadState.Downloading || OtaDownloadService.state.value is DownloadState.Paused) {
+            startActivity(UpdateActivity.intentDownloading(this))
         }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         applyFullscreenIfNeeded()
-        applyUpdateHeroOrientation()
-        if (binding.updateContainer.visibility == View.VISIBLE) {
-            setToolbarCircleBackground(true)
-        }
         ViewCompat.requestApplyInsets(binding.rootContainer)
-    }
-
-    private fun applyUpdateHeroOrientation() {
-        val cfg = resources.configuration
-        val isLand = cfg.orientation == Configuration.ORIENTATION_LANDSCAPE
-        val heroTopRes = if (isLand || cfg.screenWidthDp > cfg.screenHeightDp * 0.5) {
-            R.drawable.software_update_image_wide_minor
-        } else {
-            R.drawable.software_update_image_square_minor
-        }
-        binding.heroImageTop.setImageResource(heroTopRes)
-        val isNight = (cfg.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        if (isNight) {
-            binding.heroImageTop.setColorFilter(0x26000000)
-        } else {
-            binding.heroImageTop.clearColorFilter()
-        }
-        binding.heroCardLeft.visibility = if (isLand) View.VISIBLE else View.GONE
-        binding.heroImageTopContainer.visibility = if (isLand) View.GONE else View.VISIBLE
-        val lp = binding.updateScroll.layoutParams as android.widget.LinearLayout.LayoutParams
-        lp.weight = if (isLand) 0.7f else 1.0f
-        binding.updateScroll.layoutParams = lp
     }
 
     private fun applyFullscreenIfNeeded() {
@@ -242,9 +181,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
-        if (binding.updateContainer.visibility == View.VISIBLE) {
-            setToolbarCircleBackground(true)
-        }
         return true
     }
 
@@ -280,86 +216,8 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("RestrictedApi")
     private fun showUpdateChannelMenu() {
-        val actionMenuView = (0 until binding.toolbar.childCount)
-            .map { binding.toolbar.getChildAt(it) }
-            .filterIsInstance<androidx.appcompat.widget.ActionMenuView>()
-            .firstOrNull()
-        val anchor = actionMenuView?.takeIf { it.childCount > 0 }?.getChildAt(actionMenuView.childCount - 1)
-            ?: binding.toolbar
-
-        val menuBuilder = androidx.appcompat.view.menu.MenuBuilder(this)
-        menuInflater.inflate(R.menu.menu_update_channel, menuBuilder)
-        val selectedId = when {
-            prefs.isInternalTestChannel() -> R.id.action_channel_internal
-            prefs.isPreReleaseChannel() -> R.id.action_channel_pre_release
-            else -> R.id.action_channel_release
-        }
-        menuBuilder.findItem(selectedId)?.isChecked = true
-        menuBuilder.setCallback(object : androidx.appcompat.view.menu.MenuBuilder.Callback {
-            override fun onMenuItemSelected(
-                menu: androidx.appcompat.view.menu.MenuBuilder,
-                item: MenuItem,
-            ): Boolean {
-                return when (item.itemId) {
-                    R.id.action_channel_release -> {
-                        if (prefs.updateChannel != PrefManager.CHANNEL_RELEASE) {
-                            prefs.updateChannel = PrefManager.CHANNEL_RELEASE
-                            prefs.clearInternalTestAuth()
-                            item.isChecked = true
-                            Toast.makeText(this@MainActivity, R.string.channel_switched_release, Toast.LENGTH_SHORT).show()
-                            checkForUpdates()
-                        }
-                        true
-                    }
-                    R.id.action_channel_pre_release -> {
-                        if (!prefs.isPreReleaseChannel()) {
-                            prefs.updateChannel = PrefManager.CHANNEL_PRE_RELEASE
-                            prefs.clearInternalTestAuth()
-                            item.isChecked = true
-                            Toast.makeText(this@MainActivity, R.string.channel_switched_pre_release, Toast.LENGTH_SHORT).show()
-                            checkForUpdates()
-                        }
-                        true
-                    }
-                    R.id.action_channel_internal -> {
-                        if (!prefs.isInternalTestChannel() || prefs.internalTestKeyBase64.isNullOrBlank()) {
-                            showInternalTestPasswordDialog()
-                        } else {
-                            item.isChecked = true
-                        }
-                        true
-                    }
-                    else -> false
-                }
-            }
-
-            override fun onMenuModeChange(menu: androidx.appcompat.view.menu.MenuBuilder) = Unit
-        })
-
-        androidx.appcompat.view.menu.MenuPopupHelper(
-            this,
-            menuBuilder,
-            anchor,
-            true,
-            androidx.appcompat.R.attr.actionOverflowMenuStyle,
-        ).apply {
-            gravity = android.view.Gravity.END
-            val anchorLoc = IntArray(2)
-            val toolbarLoc = IntArray(2)
-            anchor.getLocationOnScreen(anchorLoc)
-            binding.floatingToolbar.getLocationOnScreen(toolbarLoc)
-            val isRtl = binding.floatingToolbar.layoutDirection == View.LAYOUT_DIRECTION_RTL
-            val offsetX = if (isRtl) {
-                toolbarLoc[0] - anchorLoc[0]
-            } else {
-                (toolbarLoc[0] + binding.floatingToolbar.width) - (anchorLoc[0] + anchor.width)
-            }
-            val offsetY = if (resources.configuration.screenHeightDp <= 580) {
-                resources.getDimensionPixelOffset(androidx.appcompat.R.dimen.sesl_action_bar_overflow_popup_offset_y_small_height)
-            } else {
-                0
-            }
-            show(offsetX, offsetY)
+        UpdateChannelMenuHelper.show(this, binding.toolbar, binding.floatingToolbar, prefs) {
+            checkForUpdates()
         }
     }
 
@@ -506,27 +364,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setToolbarCircleBackground(enabled: Boolean) {
-        val showTopBanner = enabled && resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
-        binding.gradationView.visibility = if (showTopBanner) View.VISIBLE else View.GONE
-        val isNight = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
-            if (showTopBanner) false else !isNight
         applyFloatingItemBgState(enabled)
-        binding.floatingToolbar.post {
-            val shouldShow = binding.updateContainer.visibility == View.VISIBLE
-            applyFloatingItemBgState(shouldShow)
-        }
+        binding.floatingToolbar.post { applyFloatingItemBgState(false) }
     }
 
     private fun setupStartScreen() {
-        binding.heroContainer.animate().cancel()
-        binding.updateContainer.animate().cancel()
-        binding.buttonsTwoRow.animate().cancel()
-        binding.heroContainer.alpha = 1f
-        binding.heroContainer.translationX = 0f
-        binding.updateContainer.alpha = 1f
-        binding.updateContainer.translationX = 0f
-        binding.buttonsTwoRow.alpha = 1f
         setToolbarCircleBackground(false)
         val rawVersion = SystemUtils.getInstalledVersion()
         val cleanVersion = rawVersion.substringBefore("-").trimEnd('+')
@@ -544,18 +386,25 @@ class MainActivity : AppCompatActivity() {
                 prefs.downloadedFromBuild = null
                 OtaDownloadService.resetState()
             } else {
-                renderReadyToInstall(savedPath, prefs.downloadedVersion ?: "MonsterROM")
+                binding.heroContainer.visibility = View.VISIBLE
+                binding.singleButtonFrame.visibility = View.VISIBLE
+                binding.btnPrimary.setText(R.string.btn_install)
+                binding.btnPrimary.setOnClickListener {
+                    startActivity(
+                        InstallConfirmActivity.intent(
+                            this,
+                            savedPath,
+                            prefs.downloadedVersion ?: "MonsterROM"
+                        )
+                    )
+                }
+                startSamsungEntryAnimations()
                 return
             }
         }
 
-        uiTestJob?.cancel()
         binding.heroContainer.visibility = View.VISIBLE
-        binding.updateContainer.visibility = View.GONE
-        binding.progressContainer.visibility = View.GONE
-        binding.buttonsTwoRow.visibility = View.GONE
         binding.singleButtonFrame.visibility = View.VISIBLE
-        binding.btnSecondary.visibility = View.GONE
         binding.btnPrimary.setText(R.string.btn_check)
         binding.btnPrimary.setOnClickListener { checkForUpdates() }
 
@@ -749,25 +598,21 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     setCheckingState(false)
                     if (appUpdate != null && appUpdate.versionCode > BuildConfig.VERSION_CODE && appUpdate.downloadUrl.isNotBlank()) {
-                        binding.heroContainer.visibility = View.VISIBLE
-                        binding.updateContainer.visibility = View.GONE
-                        binding.progressContainer.visibility = View.GONE
-                        binding.buttonsTwoRow.visibility = View.GONE
-                        binding.singleButtonFrame.visibility = View.VISIBLE
-                        binding.btnSecondary.visibility = View.GONE
                         binding.btnPrimary.setText(R.string.btn_check)
                         binding.btnPrimary.setOnClickListener { checkForUpdates() }
                         val ver = appUpdate.versionName.ifBlank { appUpdate.versionCode.toString() }
                         animateBodyMessage(getString(R.string.app_update_title, ver))
                         showAppUpdateDialog(appUpdate) {
                             if (matchedUpdate != null) {
-                                renderUpdateAvailable(matchedUpdate)
+                                prefs.savePendingUpdateInfo(matchedUpdate)
+                                startActivity(UpdateActivity.intentDownloadConfirm(this@MainActivity))
                             } else {
                                 renderUpToDate()
                             }
                         }
                     } else if (matchedUpdate != null) {
-                        renderUpdateAvailable(matchedUpdate)
+                        prefs.savePendingUpdateInfo(matchedUpdate)
+                        startActivity(UpdateActivity.intentDownloadConfirm(this@MainActivity))
                     } else {
                         renderUpToDate()
                     }
@@ -777,12 +622,6 @@ class MainActivity : AppCompatActivity() {
                 if (remainingMs > 0L) delay(remainingMs)
                 withContext(Dispatchers.Main) {
                     setCheckingState(false)
-                    binding.heroContainer.visibility = View.VISIBLE
-                    binding.updateContainer.visibility = View.GONE
-                    binding.progressContainer.visibility = View.GONE
-                    binding.buttonsTwoRow.visibility = View.GONE
-                    binding.singleButtonFrame.visibility = View.VISIBLE
-                    binding.btnSecondary.visibility = View.GONE
                     binding.btnPrimary.setText(R.string.btn_check)
                     binding.btnPrimary.setOnClickListener { checkForUpdates() }
                     animateBodyMessage("${getString(R.string.status_error)}: ${e.message ?: prefs.resolveJsonUrl(device)}")
@@ -794,351 +633,15 @@ class MainActivity : AppCompatActivity() {
     private fun renderUpToDate() {
         setToolbarCircleBackground(false)
         binding.heroContainer.visibility = View.VISIBLE
-        binding.updateContainer.visibility = View.GONE
-        binding.progressContainer.visibility = View.GONE
-        binding.buttonsTwoRow.visibility = View.GONE
         binding.singleButtonFrame.visibility = View.VISIBLE
-        binding.btnSecondary.visibility = View.GONE
         binding.btnPrimary.setText(R.string.btn_check)
         binding.btnPrimary.setOnClickListener { checkForUpdates() }
         animateBodyMessage(getString(R.string.status_up_to_date))
     }
 
-    private fun renderUpdateAvailable(info: RomUpdateInfo, isUiTest: Boolean = false) {
-        val shouldAnimateTransition = !isUiTest && binding.heroContainer.visibility == View.VISIBLE
-        setToolbarCircleBackground(true)
-        activeUpdateInfo = info
-        if (!isUiTest) {
-            prefs.savePendingUpdateInfo(info)
-        }
-        applyUpdateHeroOrientation()
-        binding.heroContainer.animate().cancel()
-        binding.updateContainer.animate().cancel()
-        binding.buttonsTwoRow.animate().cancel()
-        binding.cautionSection.visibility = View.GONE
-        binding.progressContainer.visibility = View.GONE
-        binding.btnSecondary.visibility = View.GONE
-        binding.singleButtonFrame.visibility = View.GONE
-
-        if (shouldAnimateTransition) {
-            val slideDist = (binding.rootContainer.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels) * 0.14f
-            val oneUiInterp = android.view.animation.PathInterpolator(0.22f, 0.25f, 0f, 1f)
-            binding.heroContainer.animate()
-                .alpha(0f)
-                .translationX(-slideDist * 0.5f)
-                .setDuration(200L)
-                .setInterpolator(oneUiInterp)
-                .withEndAction {
-                    binding.heroContainer.visibility = View.GONE
-                    binding.heroContainer.alpha = 1f
-                    binding.heroContainer.translationX = 0f
-                }
-                .start()
-
-            binding.updateContainer.alpha = 0f
-            binding.updateContainer.translationX = slideDist
-            binding.updateContainer.visibility = View.VISIBLE
-            binding.updateContainer.animate()
-                .alpha(1f)
-                .translationX(0f)
-                .setDuration(380L)
-                .setInterpolator(oneUiInterp)
-                .start()
-
-            binding.buttonsTwoRow.alpha = 0f
-            binding.buttonsTwoRow.visibility = View.VISIBLE
-            binding.buttonsTwoRow.animate()
-                .alpha(1f)
-                .setDuration(280L)
-                .setStartDelay(80L)
-                .setInterpolator(oneUiInterp)
-                .start()
-        } else {
-            binding.heroContainer.visibility = View.GONE
-            binding.heroContainer.alpha = 1f
-            binding.heroContainer.translationX = 0f
-            binding.updateContainer.alpha = 1f
-            binding.updateContainer.translationX = 0f
-            binding.updateContainer.visibility = View.VISIBLE
-            binding.buttonsTwoRow.alpha = 1f
-            binding.buttonsTwoRow.visibility = View.VISIBLE
-        }
-
-        binding.tvMainOneui.text = info.romName.ifBlank { "MonsterROM" }
-        binding.updateTitle.setText(R.string.update_confirm_title)
-        binding.tvMainBody.setText(R.string.update_confirm_mobile_warning)
-        binding.changelogBody.text = info.changelogMd.ifBlank { "-" }
-        binding.updateMeta.text = buildString {
-            append("${getString(R.string.label_installed_version)}: ${info.romVersion}")
-            if (info.zipName.isNotBlank()) append("\n${getString(R.string.label_file_name, info.zipName)}")
-            if (info.fileSize.isNotBlank()) append("\n${getString(R.string.label_size, info.fileSize)}")
-            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(info.romDate)}")
-        }
-
-        binding.btnLater.setText(R.string.btn_later)
-        binding.btnLater.setOnClickListener {
-            uiTestJob?.cancel()
-            setupStartScreen()
-        }
-        binding.btnDownloadNow.setText(R.string.btn_download)
-        binding.btnDownloadNow.setOnClickListener {
-            if (isUiTest) {
-                OtaDownloadService.startSimulated(this, info.romVersion)
-                return@setOnClickListener
-            }
-            if (info.downloadUrl.isBlank()) {
-                Toast.makeText(this, "Missing download_url in update JSON", Toast.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-            if (prefs.wifiOnly && !SystemUtils.isWifiConnected(this)) {
-                Toast.makeText(this, R.string.wifi_blocked_msg, Toast.LENGTH_LONG).show()
-                return@setOnClickListener
-            }
-            OtaDownloadService.start(this, info.downloadUrl, info.romVersion, info.sha256)
-        }
-    }
-
     private fun startDownloadUiTest() {
-        val sample = RomUpdateInfo(
-            romName = "MonsterROM 9.5.3",
-            romDevice = SystemUtils.getDeviceCodename(),
-            romVersion = "9.5.3",
-            romLatest = 20261207L,
-            bannerImg = "",
-            changelogMd = "• One UI 9.5 / Android 17 QPR2 Security Patch\n• Improved MonsterUpdater 1-to-1 Download UI\n• Kernel & performance optimizations\n• Bug fixes and stability improvements",
-            downloadUrl = "https://example.invalid/MonsterROM_9.5.3.zip",
-            fileSize = "6.4 GB",
-            sha256 = "",
-            romDate = "December 7, 2026",
-        )
-        renderUpdateAvailable(sample, isUiTest = true)
-    }
-
-    private fun runSimulatedDownloadProgress(info: RomUpdateInfo) {
-        uiTestJob?.cancel()
-        uiTestJob = lifecycleScope.launch {
-            val totalBytes = 6_400L * 1024L * 1024L
-            for (pct in 0..100 step 2) {
-                val downloaded = (totalBytes * pct) / 100L
-                renderDownloadState(
-                    DownloadState.Downloading(pct, downloaded, totalBytes),
-                    onCancel = {
-                        uiTestJob?.cancel()
-                        renderUpdateAvailable(info, isUiTest = true)
-                    },
-                )
-                delay(90L)
-            }
-            renderReadyToInstall("/storage/emulated/0/Download/MonsterUpdater/MonsterROM_${info.romVersion}.zip", info.romVersion)
-        }
-    }
-
-    private fun renderDownloadState(state: DownloadState, onCancel: (() -> Unit)? = null) {
-        when (state) {
-            is DownloadState.Idle -> Unit
-            is DownloadState.Downloading -> {
-                setToolbarCircleBackground(true)
-                if (binding.progressContainer.visibility != View.VISIBLE || binding.updateContainer.visibility != View.VISIBLE) {
-                    applyUpdateHeroOrientation()
-                    binding.heroContainer.visibility = View.GONE
-                    binding.updateContainer.visibility = View.VISIBLE
-                    binding.cautionSection.visibility = View.GONE
-                    binding.progressContainer.visibility = View.VISIBLE
-                    val info = activeUpdateInfo ?: prefs.getPendingUpdateInfo()?.also { activeUpdateInfo = it }
-                    if (info != null) {
-                        binding.tvMainOneui.text = info.romName.ifBlank { "MonsterROM" }
-                        binding.tvMainBody.setText(R.string.update_confirm_mobile_warning)
-                        binding.changelogBody.text = info.changelogMd.ifBlank { "-" }
-                        binding.updateMeta.text = buildString {
-                            append("${getString(R.string.label_installed_version)}: ${info.romVersion}")
-                            if (info.zipName.isNotBlank()) append("\n${getString(R.string.label_file_name, info.zipName)}")
-                            val sz = info.fileSize.ifBlank {
-                                if (state.totalBytes > 0L) android.text.format.Formatter.formatShortFileSize(this@MainActivity, state.totalBytes) else ""
-                            }
-                            if (sz.isNotBlank()) append("\n${getString(R.string.label_size, sz)}")
-                            if (info.romDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(info.romDate)}")
-                        }
-                    }
-                    binding.updateTitle.setText(R.string.status_downloading)
-                    binding.btnSecondary.visibility = View.GONE
-                    binding.buttonsTwoRow.visibility = View.GONE
-                    binding.singleButtonFrame.visibility = View.VISIBLE
-                    binding.btnPrimary.alpha = 1f
-                    binding.btnPrimary.setText(R.string.btn_cancel)
-                    binding.btnPrimary.setOnClickListener {
-                        if (onCancel != null) onCancel() else OtaDownloadService.cancel(this)
-                    }
-                }
-                val wantIndeterminate = state.totalBytes <= 0
-                if (binding.downloadProgress.isIndeterminate != wantIndeterminate) {
-                    binding.downloadProgress.isIndeterminate = wantIndeterminate
-                }
-                if (!wantIndeterminate) {
-                    val permille = ((state.downloadedBytes * 1000L) / state.totalBytes).toInt().coerceIn(0, 1000)
-                    if (binding.downloadProgress.progress != permille) {
-                        binding.downloadProgress.progress = permille
-                    }
-                }
-                val dlMb = state.downloadedBytes / (1024f * 1024f)
-                val totalMb = state.totalBytes / (1024f * 1024f)
-                binding.progressLabel.text = if (state.totalBytes > 0) {
-                    String.format("%.1f MB / %.1f MB", dlMb, totalMb)
-                } else {
-                    String.format("%.1f MB", dlMb)
-                }
-                binding.progressPercent.text = "${state.progress}%"
-            }
-            is DownloadState.Verifying -> {
-                binding.updateTitle.setText(R.string.status_verifying)
-                binding.progressContainer.visibility = View.VISIBLE
-                binding.downloadProgress.isIndeterminate = true
-                setCheckingState(true)
-            }
-            is DownloadState.Completed -> {
-                setCheckingState(false)
-                renderReadyToInstall(state.filePath, state.version)
-            }
-            is DownloadState.Error -> {
-                setCheckingState(false)
-                binding.heroContainer.visibility = View.VISIBLE
-                binding.updateContainer.visibility = View.GONE
-                binding.progressContainer.visibility = View.GONE
-                binding.buttonsTwoRow.visibility = View.GONE
-                binding.singleButtonFrame.visibility = View.VISIBLE
-                binding.btnPrimary.alpha = 1f
-                binding.btnPrimary.setText(R.string.btn_check)
-                binding.btnPrimary.setOnClickListener { checkForUpdates() }
-                animateBodyMessage(state.message)
-            }
-        }
-    }
-
-    private fun renderReadyToInstall(filePath: String, version: String) {
-        setToolbarCircleBackground(true)
-        uiTestJob?.cancel()
-        applyUpdateHeroOrientation()
-        binding.heroContainer.animate().cancel()
-        binding.updateContainer.animate().cancel()
-        binding.buttonsTwoRow.animate().cancel()
-        binding.heroContainer.visibility = View.GONE
-        binding.updateContainer.alpha = 1f
-        binding.updateContainer.translationX = 0f
-        binding.updateContainer.visibility = View.VISIBLE
-        binding.progressContainer.visibility = View.GONE
-        binding.btnSecondary.visibility = View.GONE
-        binding.singleButtonFrame.visibility = View.GONE
-        binding.buttonsTwoRow.alpha = 1f
-        binding.buttonsTwoRow.visibility = View.VISIBLE
-
-        val isLocalZip = File(filePath).name == "local_update.zip"
-        val info = if (isLocalZip) null else (activeUpdateInfo ?: prefs.getPendingUpdateInfo()?.also { activeUpdateInfo = it })
-        val displayTitle = info?.romName?.ifBlank { null }
-            ?: if (version.startsWith("MonsterROM", ignoreCase = true)) version else "MonsterROM $version"
-        binding.tvMainOneui.text = displayTitle
-        binding.updateTitle.setText(R.string.install_confirm_title_fota)
-        binding.tvMainBody.setText(R.string.install_confirm_body_phone)
-        binding.changelogBody.text = info?.changelogMd?.ifBlank { getString(R.string.last_update_no_info) }
-            ?: getString(R.string.last_update_no_info)
-        val fileBytes = File(filePath).takeIf { it.exists() }?.length() ?: 0L
-        val fileSizeText = info?.fileSize?.ifBlank { null }
-            ?: if (fileBytes > 0L) android.text.format.Formatter.formatShortFileSize(this, fileBytes) else ""
-        val fileName = info?.zipName?.ifBlank { null }
-            ?: File(filePath).name.takeIf { it.isNotBlank() }.orEmpty()
-        binding.updateMeta.text = buildString {
-            append("${getString(R.string.label_installed_version)}: $version")
-            if (fileName.isNotBlank()) append("\n${getString(R.string.label_file_name, fileName)}")
-            if (fileSizeText.isNotBlank()) append("\n${getString(R.string.label_size, fileSizeText)}")
-            val buildDate = info?.romDate.orEmpty()
-            if (buildDate.isNotBlank()) append("\n${getString(R.string.label_build_date)}: ${RomUpdateInfo.formatRomDateLocalized(buildDate)}")
-        }
-
-        binding.cautionSection.visibility = View.VISIBLE
-        val cautionLines = listOf(
-            getString(R.string.caution_not_use_phone_emergency),
-            getString(R.string.caution_settings_may_change),
-            getString(R.string.caution_back_up_data)
-        ).filter { it.isNotBlank() }
-        val joined = cautionLines.joinToString("\n")
-        val spannable = android.text.SpannableString(joined)
-        var start = 0
-        for (line in cautionLines) {
-            val end = start + line.length
-            spannable.setSpan(
-                object : android.text.style.LeadingMarginSpan {
-                    private var margin = 0
-                    private fun ensureMargin(p: android.graphics.Paint) {
-                        if (margin <= 0) margin = kotlin.math.ceil(p.measureText("\u2022 ").toDouble()).toInt()
-                    }
-                    override fun getLeadingMargin(first: Boolean): Int {
-                        ensureMargin(binding.cautionBody.paint)
-                        return margin
-                    }
-                    override fun drawLeadingMargin(
-                        c: android.graphics.Canvas,
-                        p: android.graphics.Paint,
-                        x: Int,
-                        dir: Int,
-                        top: Int,
-                        baseline: Int,
-                        bottom: Int,
-                        text: CharSequence,
-                        s: Int,
-                        e: Int,
-                        first: Boolean,
-                        layout: android.text.Layout
-                    ) {
-                        if ((text as android.text.Spanned).getSpanStart(this) == s) {
-                            ensureMargin(p)
-                            val oldStyle = p.style
-                            p.style = android.graphics.Paint.Style.FILL
-                            c.drawText("\u2022", x.toFloat(), baseline.toFloat(), p)
-                            p.style = oldStyle
-                        }
-                    }
-                },
-                start,
-                end,
-                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
-            start = end + 1
-        }
-        binding.cautionBody.text = spannable
-
-        binding.btnLater.setText(R.string.btn_delete)
-        binding.btnLater.setOnClickListener {
-            File(filePath).delete()
-            prefs.downloadedZipPath = null
-            prefs.downloadedVersion = null
-            prefs.downloadedFromBuild = null
-            OtaDownloadService.resetState()
-            setupStartScreen()
-        }
-
-        binding.btnDownloadNow.setText(R.string.btn_install)
-        binding.btnDownloadNow.setOnClickListener { confirmAndInstall(filePath) }
-    }
-
-    private fun confirmAndInstall(zipPath: String) {
-        if (!hasRoot) {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.install_confirm_title)
-                .setMessage(R.string.install_no_root)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
-            return
-        }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.install_confirm_title)
-            .setMessage(getString(R.string.install_confirm_msg, zipPath))
-            .setNegativeButton(R.string.btn_cancel, null)
-            .setPositiveButton(R.string.btn_install) { _, _ ->
-                prefs.lastInstallTriggerTimeMs = System.currentTimeMillis()
-                prefs.lastInstallTriggerFromVersion = SystemUtils.getInstalledVersion()
-                lifecycleScope.launch(Dispatchers.IO) {
-                    RootUtils.installOtaViaRecovery(zipPath)
-                }
-            }
-            .show()
+        OtaDownloadService.resetState()
+        startActivity(UpdateActivity.intentUiTest(this))
     }
 
     private fun getDisplayName(uri: Uri): String? {
@@ -1239,7 +742,7 @@ class MainActivity : AppCompatActivity() {
                 prefs.downloadedFromBuild = "${SystemUtils.getInstalledVersion()}|${Build.FINGERPRINT}"
                 withContext(Dispatchers.Main) {
                     setCheckingState(false)
-                    renderReadyToInstall(target.absolutePath, detectedVersion)
+                    startActivity(InstallConfirmActivity.intent(this@MainActivity, target.absolutePath, detectedVersion))
                 }
             } catch (e: Exception) {
                 target?.delete()
@@ -1402,5 +905,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_DEBUG_DOWNLOAD_UI_TEST = "extra_debug_download_ui_test"
+        const val EXTRA_CHECK_AFTER_CHANNEL_SWITCH = "extra_check_after_channel_switch"
     }
 }

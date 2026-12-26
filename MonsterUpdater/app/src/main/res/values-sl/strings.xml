@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Različica MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Posodobitev telefona</string>
     <string name="update_confirm_mobile_warning">Uporaba mobilnega omrežja za prenos lahko povzroči dodatne stroške. Priporočamo uporabo omrežja Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Posodobitev je pripravljena za namestitev</string>
-    <string name="install_confirm_body_phone">Telefon se bo po namestitvi posodobitve znova zagnal.</string>
+    <string name="update_downloading_body_phone">Med nameščanjem posodobitve lahko še naprej uporabljate telefon. Ko bo čas za vnovični zagon za dokončanje posodobitve, boste prejeli obvestilo.</string>
+    <string name="install_confirm_title_fota">Skoraj ste končali! Znova zaženite telefon, da dokončate posodabljanje.</string>
+    <string name="install_confirm_body_phone">Po vnovičnem zagonu od nekaterih aplikacij ne boste prejemali obvestil, dokler ne odklenete telefona.</string>
     <string name="section_caution">Pozor</string>
     <string name="caution_not_use_phone_emergency">Med posodabljanjem ne boste mogli uporabljati telefona, niti za klice v sili.</string>
     <string name="caution_settings_may_change">Po posodobitvi bodo nekatere nastavitve morda spremenjene.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Preklopljeno na kanal Pre-Release</string>
     <string name="channel_switched_release">Preklopljeno na kanal Release</string>
     <string name="channel_switched_internal">Preklopljeno na kanal Internal Test</string>
-    <string name="label_file_name">Datoteka: %1$s</string>
 </resources>

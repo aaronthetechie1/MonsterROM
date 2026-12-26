@@ -45,6 +45,20 @@
         </activity-alias>
 
         <activity
+            android:name=".ui.UpdateActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.InstallConfirmActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
             android:name=".ui.LastUpdateActivity"
             android:exported="false"
             android:label="@string/menu_last_update"

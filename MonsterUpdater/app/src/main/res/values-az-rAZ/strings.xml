@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater versiyası: %1$s (%2$d)</string>
     <string name="update_confirm_title">Telefonunuzu yeniləyin</string>
     <string name="update_confirm_mobile_warning">Mobil data ilə yükləmək əlavə xərclərə səbəb ola bilər. Wi-Fi istifadə tövsiyə edilir.</string>
-    <string name="install_confirm_title_fota">Yeniləmə quraşdırmaya hazırdır</string>
-    <string name="install_confirm_body_phone">Telefonunuz yeniləmə quraşdırıldıqdan sonra sönüb yanacaq.</string>
+    <string name="update_downloading_body_phone">Yeniləmə quraşdırılan zaman rahatlıqla telefonunuzdan istifadə edin. Yeniləməni tamamlamaq üçün yenidən başlatma vaxtı gələndə bildiriş alacaqsınız.</string>
+    <string name="install_confirm_title_fota">Demək olar ki, hazırdır! Yeniləməni tamamlamaq üçün telefonunuzu yenidən başladın.</string>
+    <string name="install_confirm_body_phone">Yenidən başladıldıqdan sonra telefonunuzun kilidini açana qədər bəzi proqramların bildirişlərini almayacaqsınız.</string>
     <string name="section_caution">Diqqət</string>
     <string name="caution_not_use_phone_emergency">Yeniləmə zamanı siz fövqəladə zənglər üçün belə bu telefondan istifadə edə bilməyəcəksiniz.</string>
     <string name="caution_settings_may_change">Yeniləmədən sonra bəzi parametrlər dəyişə bilər.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Pre-Release kanalına keçildi</string>
     <string name="channel_switched_release">Release kanalına keçildi</string>
     <string name="channel_switched_internal">Internal Test kanalına keçildi</string>
-    <string name="label_file_name">Fayl: %1$s</string>
 </resources>

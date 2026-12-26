@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdateri versioon: %1$s (%2$d)</string>
     <string name="update_confirm_title">Telefoni värskendamine</string>
     <string name="update_confirm_mobile_warning">Allalaadimiseks mobiilse andmeside kasutamisel võivad rakenduda lisatasud. Soovitatav on kasutada Wi-Fit.</string>
-    <string name="install_confirm_title_fota">Värskendus on installimiseks valmis</string>
-    <string name="install_confirm_body_phone">Teie telefon taaskäivitub pärast värskenduse installimist.</string>
+    <string name="update_downloading_body_phone">Värskenduse installimise ajal võite julgelt oma telefoni edasi kasutada. Saate teavituse, kui on aeg värskenduse lõpuleviimiseks seade taaskäivitada.</string>
+    <string name="install_confirm_title_fota">Peaaegu tehtud! Värskendamise lõpule viimiseks taaskäivitage telefon.</string>
+    <string name="install_confirm_body_phone">Pärast taaskäivitamist ei saa te mõnelt rakenduselt teavitusi enne, kui avate oma telefoni luku.</string>
     <string name="section_caution">Tähelepanu</string>
     <string name="caution_not_use_phone_emergency">Te ei saa värskendamise ajal kasutada oma telefoni, isegi mitte hädaabikõnede jaoks.</string>
     <string name="caution_settings_may_change">Mõned seaded võivad pärast värskendamist muutuda.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Lülitati eelväljalaske kanalile</string>
     <string name="channel_switched_release">Lülitati stabiilsele kanalile</string>
     <string name="channel_switched_internal">Lülitati sisemise testi kanalile</string>
-    <string name="label_file_name">Fail: %1$s</string>
 </resources>

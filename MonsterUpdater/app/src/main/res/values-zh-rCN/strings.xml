@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater 版本：%1$s (%2$d)</string>
     <string name="update_confirm_title">更新手机</string>
     <string name="update_confirm_mobile_warning">使用移动数据下载可能会产生额外费用，建议使用 Wi-Fi。</string>
-    <string name="install_confirm_title_fota">已准备好安装更新</string>
-    <string name="install_confirm_body_phone">您的手机将在安装更新后重启。</string>
+    <string name="update_downloading_body_phone">在安装更新时，请随意使用您的手机。当需要重启来完成更新时，您将收到通知。</string>
+    <string name="install_confirm_title_fota">就快完成了！请重启手机来完成更新。</string>
+    <string name="install_confirm_body_phone">重启后，在解锁手机之前，您不会收到来自某些应用程序的通知。</string>
     <string name="section_caution">注意</string>
     <string name="caution_not_use_phone_emergency">更新期间您将无法使用手机，包括紧急通话。</string>
     <string name="caution_settings_may_change">部分设置在更新后可能会更改。</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">已切换至预览版频道</string>
     <string name="channel_switched_release">已切换至正式版频道</string>
     <string name="channel_switched_internal">已切换至内部测试版频道</string>
-    <string name="label_file_name">文件：%1$s</string>
 </resources>

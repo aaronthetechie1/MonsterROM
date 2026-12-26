@@ -388,11 +388,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.preferences_debug, rootKey)
             findPreference<Preference>("debug_download_ui_test")?.setOnPreferenceClickListener {
-                val intent = Intent(requireContext(), MainActivity::class.java).apply {
-                    putExtra(MainActivity.EXTRA_DEBUG_DOWNLOAD_UI_TEST, true)
-                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                }
-                startActivity(intent)
+                com.monsterrom.updater.service.OtaDownloadService.resetState()
+                startActivity(UpdateActivity.intentUiTest(requireContext()))
                 requireActivity().finish()
                 true
             }

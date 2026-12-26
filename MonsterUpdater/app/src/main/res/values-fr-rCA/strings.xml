@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Version de MonsterUpdater : %1$s (%2$d)</string>
     <string name="update_confirm_title">Mise à jour de votre téléphone</string>
     <string name="update_confirm_mobile_warning">L\'utilisation des données mobiles pour le téléchargement peut entrainer des frais supplémentaires. L\'utilisation du Wifi est recommandée.</string>
-    <string name="install_confirm_title_fota">Mise à jour prête pour l\'installation</string>
-    <string name="install_confirm_body_phone">Votre téléphone va redémarrer après l\'installation de la mise à jour.</string>
+    <string name="update_downloading_body_phone">Vous pouvez utiliser votre téléphone pendant l\'installation de la mise à jour. Lorsqu\'il sera temps de redémarrer pour terminer la mise à jour, vous recevrez une notification.</string>
+    <string name="install_confirm_title_fota">Vous y êtes presque ! Redémarrez votre téléphone pour terminer la mise à jour.</string>
+    <string name="install_confirm_body_phone">Après le redémarrage, vous ne recevrez pas de notifications de certaines applications tant que vous n\'aurez pas déverrouillé votre téléphone.</string>
     <string name="section_caution">Avertissement</string>
     <string name="caution_not_use_phone_emergency">Vous ne pourrez pas utiliser votre téléphone pendant la mise à jour, même pour les appels d\'urgence.</string>
     <string name="caution_settings_may_change">Certains paramètres risquent de changer après la mise à jour.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Basculé vers le canal Pré-version</string>
     <string name="channel_switched_release">Basculé vers le canal Stable</string>
     <string name="channel_switched_internal">Basculé vers le canal Test interne</string>
-    <string name="label_file_name">Fichier : %1$s</string>
 </resources>

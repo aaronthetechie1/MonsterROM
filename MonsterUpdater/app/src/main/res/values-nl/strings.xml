@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater-versie: %1$s (%2$d)</string>
     <string name="update_confirm_title">Uw telefoon bijwerken</string>
     <string name="update_confirm_mobile_warning">Voor downloaden via mobiele gegevens kunnen extra kosten gelden. Het wordt aanbevolen om Wi-Fi te gebruiken.</string>
-    <string name="install_confirm_title_fota">Update gereed voor installeren</string>
-    <string name="install_confirm_body_phone">Uw telefoon wordt opnieuw gestart nadat de update is geïnstalleerd.</string>
+    <string name="update_downloading_body_phone">Je kunt je telefoon gewoon gebruiken terwijl de update wordt geïnstalleerd. Je ontvangt een melding wanneer je de telefoon opnieuw moet starten om de update te voltooien.</string>
+    <string name="install_confirm_title_fota">Bijna klaar! Start je telefoon opnieuw om de update te voltooien.</string>
+    <string name="install_confirm_body_phone">Nadat je opnieuw hebt gestart, ontvang je van sommige apps geen meldingen totdat je je telefoon ontgrendelt.</string>
     <string name="section_caution">Waarschuwing</string>
     <string name="caution_not_use_phone_emergency">U kunt uw telefoon niet gebruiken tijdens de update, zelfs niet voor noodoproepen.</string>
     <string name="caution_settings_may_change">Bepaalde instellingen veranderen mogelijk na de update.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Overgeschakeld naar Pre-Release-kanaal</string>
     <string name="channel_switched_release">Overgeschakeld naar Release-kanaal</string>
     <string name="channel_switched_internal">Overgeschakeld naar Internal Test-kanaal</string>
-    <string name="label_file_name">Bestand: %1$s</string>
 </resources>

@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Verzija aplikacije MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Aktualizacija telefona</string>
     <string name="update_confirm_mobile_warning">Upotreba mobilnih podataka za preuzimanje može uzrokovati dodatne troškove. Preporučuje se upotreba Wi-Fi mreže.</string>
-    <string name="install_confirm_title_fota">Aktualizacija spremna za instalaciju</string>
-    <string name="install_confirm_body_phone">Vaš će se telefon ponovno pokrenuti nakon što se instalira aktualizacija.</string>
+    <string name="update_downloading_body_phone">Slobodno upotrebljavajte telefon dok se aktualizacija instalira. Primit ćete obavijest o tome kada treba ponovno pokrenuti radi dovršetka aktualizacije.</string>
+    <string name="install_confirm_title_fota">Još samo malo! Ponovno pokrenite telefon radi dovršetka aktualizacije.</string>
+    <string name="install_confirm_body_phone">Nakon ponovnog pokretanja nećete primati obavijesti nekih aplikacija dok ne otključate telefon.</string>
     <string name="section_caution">Oprez</string>
     <string name="caution_not_use_phone_emergency">Nećete moći upotrebljavati telefon tijekom aktualizacije, čak ni za hitne pozive.</string>
     <string name="caution_settings_may_change">Neke bi se postavke mogle promijeniti nakon aktualizacije.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Prebačeno na kanal Predizdanje</string>
     <string name="channel_switched_release">Prebačeno na kanal Izdanje</string>
     <string name="channel_switched_internal">Prebačeno na kanal Interno testiranje</string>
-    <string name="label_file_name">Datoteka: %1$s</string>
 </resources>

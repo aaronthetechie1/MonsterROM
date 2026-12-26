@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">Lülitati eelväljalaske kanalile</string>
     <string name="channel_switched_release">Lülitati stabiilsele kanalile</string>
     <string name="channel_switched_internal">Lülitati sisemise testi kanalile</string>
-    <string name="label_file_name">Fail: %1$s</string>
 </resources>

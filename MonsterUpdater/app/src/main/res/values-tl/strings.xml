@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Bersyon ng MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">I-update ang telepono mo</string>
     <string name="update_confirm_mobile_warning">Maaaring magresulta sa dagdag na singil ang paggamit ng mobile data. Inirerekomenda ang paggamit ng Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Handa nang i-install ang update</string>
-    <string name="install_confirm_body_phone">Magre-restart ang telepono mo pagkatapos na mag-install ng update.</string>
+    <string name="update_downloading_body_phone">Malayang gamitin ang telepono mo habang ini-install ang update. Makatatanggap ka ng notification kapag oras nang mag-restart para tapusin ang pag-update.</string>
+    <string name="install_confirm_title_fota">Halos tapos na! I-restart ang telepono mo para tapusin ang pag-update.</string>
+    <string name="install_confirm_body_phone">Pagkatapos ang pag-restart, hindi ka makakatanggap ng mga notification mula sa ilang mga app hanggang sa i-unlock mo ang telepono mo.</string>
     <string name="section_caution">Mag-ingat</string>
     <string name="caution_not_use_phone_emergency">Hindi mo magagamit ang telepono mo habang ina-update, kahit na para sa mga tawag na pang-emergency.</string>
     <string name="caution_settings_may_change">Maaaring magbago ang ilang setting pagkatapos ng update.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Lumipat sa channel ng Paunang Paglabas</string>
     <string name="channel_switched_release">Lumipat sa channel ng Paglabas</string>
     <string name="channel_switched_internal">Lumipat sa channel ng Panloob na Pagsubok</string>
-    <string name="label_file_name">File: %1$s</string>
 </resources>

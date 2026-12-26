@@ -82,8 +82,9 @@
     <string name="sw_info_updater">MonsterUpdater sürümü: %1$s (%2$d)</string>
     <string name="update_confirm_title">Telefonunuzu güncelleyin</string>
     <string name="update_confirm_mobile_warning">İndirme için mobil veri kullanılması ek ücretlere neden olabilir. Wi-Fi kullanımı önerilir.</string>
-    <string name="install_confirm_title_fota">Güncelleme yüklenmeye hazır</string>
-    <string name="install_confirm_body_phone">Telefonunuz, güncelleme yüklendikten sonra yeniden başlayacak.</string>
+    <string name="update_downloading_body_phone">Güncelleme yüklenirken telefonunuzu kullanabilirsiniz. Güncellemeyi tamamlamak için yeniden başlatmanız gerektiğinde bildirim alırsınız.</string>
+    <string name="install_confirm_title_fota">Neredeyse bitti! Güncellemeyi tamamlamak için telefonunuzu yeniden başlatın.</string>
+    <string name="install_confirm_body_phone">Yeniden başlattıktan sonra telefonunuzun kilidini açana kadar bazı uygulamalardan bildirim almazsınız.</string>
     <string name="section_caution">Dikkat</string>
     <string name="caution_not_use_phone_emergency">Güncelleme sırasında telefonunuzu, acil durum aramaları için bile kullanamazsınız.</string>
     <string name="caution_settings_may_change">Güncellemeden sonra bazı ayarlar değişebilir.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Ön Sürüm kanalına geçildi</string>
     <string name="channel_switched_release">Kararlı Sürüm kanalına geçildi</string>
     <string name="channel_switched_internal">Dahili Test kanalına geçildi</string>
-    <string name="label_file_name">Dosya: %1$s</string>
 </resources>

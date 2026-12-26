@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Toleo la MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Sasisha simu yako</string>
     <string name="update_confirm_mobile_warning">Kutumia data ya mtandao wa simu kupakua kunaweza kusababisha gharama za ziada. Inapendekezwa kutumia Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Sasisho liko tayari kusakinishwa</string>
-    <string name="install_confirm_body_phone">Simu yako itazima kisha iwake baada ya sasisho kusakinishwa.</string>
+    <string name="update_downloading_body_phone">Kuwa huru kutumia simu yako wakati sasisho linasakinishwa. Utapokea arifa ikifika wakati wa kuwasha upya ili kukamilisha sasisho.</string>
+    <string name="install_confirm_title_fota">Inakaribia kumaliza! Zima kisha uwashe simu yako ili ukamilishe sasisho.</string>
+    <string name="install_confirm_body_phone">Baada ya kuzima na kuwaka upya, hutapokea arifa kutoka kwa baadhi ya programu hadi uifungue simu yako.</string>
     <string name="section_caution">Tahadhari</string>
     <string name="caution_not_use_phone_emergency">Hutaweza kutumia simu yako wakati wa usasishaji, hata wakati wa simu za dharura.</string>
     <string name="caution_settings_may_change">Baadhi ya mipangilio inaweza kubadilika baada ya sasisho.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Imebadilishwa hadi kituo cha Pre-Release</string>
     <string name="channel_switched_release">Imebadilishwa hadi kituo cha Release</string>
     <string name="channel_switched_internal">Imebadilishwa hadi kituo cha Jaribio la ndani</string>
-    <string name="label_file_name">Faili: %1$s</string>
 </resources>

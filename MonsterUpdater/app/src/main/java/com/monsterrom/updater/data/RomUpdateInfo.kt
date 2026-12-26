@@ -20,6 +20,7 @@ data class RomUpdateInfo(
     val zipName: String = "",
     val sourceVersion: String = "",
     val targetVersion: String = "",
+    val androidVersion: String = "",
 ) {
     companion object {
         private fun extractZipName(obj: JSONObject, downloadUrl: String): String {
@@ -50,6 +51,7 @@ data class RomUpdateInfo(
                 zipName = zipName,
                 sourceVersion = explicitSource,
                 targetVersion = explicitTarget,
+                androidVersion = obj.optString("android_version", root.optString("android_version", "")).trim(),
             )
         }
 
@@ -128,6 +130,32 @@ data class RomUpdateInfo(
                 timeZone = TimeZone.getTimeZone("UTC")
             }
             return out.format(java.util.Date(millis))
+        }
+
+        fun formatSizeInMb(bytes: Long): String {
+            if (bytes <= 0L) return ""
+            val mb = bytes / (1024.0 * 1024.0)
+            return String.format(Locale.getDefault(), "%.2f MB", mb)
+        }
+
+        fun normalizeSizeToMb(sizeStr: String): String {
+            val trimmed = sizeStr.trim()
+            if (trimmed.isBlank()) return ""
+            val m = Regex("""^([0-9]+(?:[.,][0-9]+)?)\s*(GB|GiB|MB|MiB|KB|KiB|B)$""", RegexOption.IGNORE_CASE)
+                .matchEntire(trimmed) ?: return trimmed
+            val num = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return trimmed
+            val unit = m.groupValues[2].uppercase(Locale.US)
+            val mb = when (unit) {
+                "GB" -> num * 1000.0
+                "GIB" -> num * 1024.0
+                "MB" -> num
+                "MIB" -> num * (1024.0 * 1024.0 / 1_000_000.0)
+                "KB" -> num / 1000.0
+                "KIB" -> num * 1024.0 / 1_000_000.0
+                "B" -> num / 1_000_000.0
+                else -> return trimmed
+            }
+            return String.format(Locale.getDefault(), "%.2f MB", mb)
         }
 
         fun pickNewerUpdate(release: RomUpdateInfo?, preRelease: RomUpdateInfo?): RomUpdateInfo? {

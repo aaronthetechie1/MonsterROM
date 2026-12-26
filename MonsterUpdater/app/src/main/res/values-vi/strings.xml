@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Phiên bản MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Cập nhật điện thoại</string>
     <string name="update_confirm_mobile_warning">Việc sử dụng dữ liệu di động để tải về có thể phát sinh thêm phí. Bạn nên sử dụng Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Cập nhật đã sẵn sàng để cài đặt</string>
-    <string name="install_confirm_body_phone">Điện thoại của bạn sẽ khởi động lại sau khi cài đặt bản cập nhật.</string>
+    <string name="update_downloading_body_phone">Hãy thoải mái sử dụng điện thoại của bạn khi bản cập nhật đang được cài đặt. Bạn sẽ nhận được thông báo khi đến lúc phải khởi động lại để hoàn tất quá trình cập nhật.</string>
+    <string name="install_confirm_title_fota">Sắp xong rồi! Khởi động lại điện thoại của bạn để hoàn tất cập nhật.</string>
+    <string name="install_confirm_body_phone">Sau khi khởi động lại, bạn sẽ không nhận được thông báo từ một số ứng dụng cho đến khi bạn mở khóa điện thoại của mình.</string>
     <string name="section_caution">Thận trọng</string>
     <string name="caution_not_use_phone_emergency">Bạn sẽ không thể sử dụng điện thoại trong khi cập nhật, kể cả gọi điện khẩn cấp.</string>
     <string name="caution_settings_may_change">Một số cài đặt có thể thay đổi sau khi cập nhật.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Đã chuyển sang kênh Phát hành trước</string>
     <string name="channel_switched_release">Đã chuyển sang kênh Phát hành chính thức</string>
     <string name="channel_switched_internal">Đã chuyển sang kênh Thử nghiệm nội bộ</string>
-    <string name="label_file_name">Tệp: %1$s</string>
 </resources>

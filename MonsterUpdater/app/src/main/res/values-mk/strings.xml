@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">Префрлено на каналот Pre-Release</string>
     <string name="channel_switched_release">Префрлено на каналот Release</string>
     <string name="channel_switched_internal">Префрлено на каналот Internal Test</string>
-    <string name="label_file_name">Датотека: %1$s</string>
 </resources>

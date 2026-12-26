@@ -82,8 +82,9 @@
     <string name="sw_info_updater">Verze MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">Aktualizujte telefon</string>
     <string name="update_confirm_mobile_warning">Za stahování pomocí mobilních dat mohou být účtovány další poplatky. Doporučujeme použít Wi-Fi.</string>
-    <string name="install_confirm_title_fota">Aktualizace připravena k instalaci</string>
-    <string name="install_confirm_body_phone">Po nainstalování aktualizace bude telefon restartován.</string>
+    <string name="update_downloading_body_phone">Používejte bez problémů telefon během instalace aktualizace. Až nastane čas na restartování kvůli dokončení aktualizace, obdržíte oznámení.</string>
+    <string name="install_confirm_title_fota">Téměř hotovo! Restartujte telefon, abyste dokončili aktualizaci.</string>
+    <string name="install_confirm_body_phone">Po restartování nebudete z některých aplikací dostávat oznámení, dokud neodemknete telefon.</string>
     <string name="section_caution">Upozornění</string>
     <string name="caution_not_use_phone_emergency">Během aktualizace nebudete moci telefon používat – ani pro tísňová volání.</string>
     <string name="caution_settings_may_change">Po aktualizaci mohou být některá nastavení změněna.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">Přepnuto na kanál Pre-Release</string>
     <string name="channel_switched_release">Přepnuto na kanál Release</string>
     <string name="channel_switched_internal">Přepnuto na kanál Internal Test</string>
-    <string name="label_file_name">Soubor: %1$s</string>
 </resources>

@@ -110,5 +110,4 @@
     <string name="channel_switched_pre_release">Oldindan chiqarilgan kanaliga o\'tildi</string>
     <string name="channel_switched_release">Barqaror versiya kanaliga o\'tildi</string>
     <string name="channel_switched_internal">Ichki sinov kanaliga o\'tildi</string>
-    <string name="label_file_name">Fayl: %1$s</string>
 </resources>

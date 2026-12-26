@@ -82,8 +82,9 @@
     <string name="sw_info_updater">نسخه MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">به‌روزرسانی تلفن شما</string>
     <string name="update_confirm_mobile_warning">استفاده از اینترنت همراه برای دانلود ممکن است هزینه اضافی در بر داشته باشد. توصیه می‌شود از Wi-Fi استفاده کنید.</string>
-    <string name="install_confirm_title_fota">به‌روزرسانی آماده نصب است</string>
-    <string name="install_confirm_body_phone">تلفن شما پس از نصب به‌روزرسانی مجدداً راه‌اندازی خواهد شد.</string>
+    <string name="update_downloading_body_phone">در حین نصب به‌روزرسانی از گوشی خود استفاده کنید. وقتی زمان راه‌اندازی مجدد برای تکمیل به‌روزرسانی فرا برسد، اعلانی دریافت خواهید کرد.</string>
+    <string name="install_confirm_title_fota">تقریباً تمام شد! برای تکمیل به‌روزرسانی، گوشی خود را مجدداً راه‌اندازی کنید.</string>
+    <string name="install_confirm_body_phone">پس از راه‌اندازی مجدد، تا وقتی قفل گوشی خود را باز نکنید، از برخی برنامه‌ها اعلان دریافت نمی‌کنید.</string>
     <string name="section_caution">احتیاط</string>
     <string name="caution_not_use_phone_emergency">در حین نصب به‌روزرسانی، حتی برای تماس‌های اضطراری، نمی‌توانید از تلفن خود استفاده کنید.</string>
     <string name="caution_settings_may_change">ممکن است بعد از به‌روزرسانی، برخی تنظیمات تغییر کنند.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">به کانال پیش‌انتشار تغییر یافت</string>
     <string name="channel_switched_release">به کانال انتشار اصلی تغییر یافت</string>
     <string name="channel_switched_internal">به کانال آزمایش داخلی تغییر یافت</string>
-    <string name="label_file_name">فایل: %1$s</string>
 </resources>

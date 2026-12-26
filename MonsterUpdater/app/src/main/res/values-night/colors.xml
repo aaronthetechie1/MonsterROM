@@ -8,10 +8,13 @@
     <color name="divider_color">#22FFFFFF</color>
     <color name="main_title_textcolor">#FFFAFAFF</color>
     <color name="main_body_textcolor">#FFB7B7BB</color>
+    <color name="main_body2_textcolor">#FFE9E9EC</color>
+    <color name="inactive_progress_view_textcolor">#FF3A3A3D</color>
     <color name="contents_description_textcolor">#FF99999E</color>
     <color name="medium_emphasis_button_bg">#FF2D2D30</color>
     <color name="medium_emphasis_button_text">#FFFAFAFF</color>
     <color name="progress_bar_track_color">#26FCFCFF</color>
     <color name="caution_icon_color">#fffcfcff</color>
+    <color name="description_link_textcolor">#FF5B92FF</color>
 </resources>
 

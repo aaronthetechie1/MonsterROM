@@ -82,8 +82,9 @@
     <string name="sw_info_updater">גרסת MonsterUpdater: %1$s (%2$d)</string>
     <string name="update_confirm_title">עדכן את הטלפון שלך</string>
     <string name="update_confirm_mobile_warning">הורדה באמצעות נתונים ניידים עשויה לגרור תוספת חיובים. מומלץ להשתמש ב-Wi-Fi.</string>
-    <string name="install_confirm_title_fota">העדכון מוכן להתקנה</string>
-    <string name="install_confirm_body_phone">לאחר התקנת העדכון, הטלפון יופעל מחדש.</string>
+    <string name="update_downloading_body_phone">אל תהסס להשתמש בטלפון בזמן התקנת העדכון. תקבל התראה כשיגיע הזמן לבצע הפעלה מחדש לסיום העדכון.</string>
+    <string name="install_confirm_title_fota">כמעט סיימת! כדי לסיים את העדכון, הפעל מחדש את הטלפון.</string>
+    <string name="install_confirm_body_phone">לאחר ההפעלה מחדש, לא תקבל התראות מחלק מהיישומים עד לביטול נעילת הטלפון.</string>
     <string name="section_caution">זהירות</string>
     <string name="caution_not_use_phone_emergency">לא תוכל להשתמש בטלפון עד סוף העדכון, אפילו לא לשיחות חירום.</string>
     <string name="caution_settings_may_change">ייתכן שיחולו שינויים בחלק מההגדרות בעקבות העדכון.</string>
@@ -110,5 +111,4 @@
     <string name="channel_switched_pre_release">הוחלף לערוץ טרום-הפצה</string>
     <string name="channel_switched_release">הוחלף לערוץ גרסת הפצה</string>
     <string name="channel_switched_internal">הוחלף לערוץ בדיקה פנימית</string>
-    <string name="label_file_name">קובץ: %1$s</string>
 </resources>
