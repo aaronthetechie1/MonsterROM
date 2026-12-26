@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/group_update_channel"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/action_channel_release"
+            android:title="@string/channel_release" />
+        <item
+            android:id="@+id/action_channel_pre_release"
+            android:title="@string/channel_pre_release" />
+        <item
+            android:id="@+id/action_channel_internal"
+            android:title="@string/channel_internal_test" />
+    </group>
+</menu>

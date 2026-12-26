@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="monster_accent">#387AFF</color>
+    <color name="samsung_blue">#387AFF</color>
+    <color name="card_surface">#1C1C1E</color>
+    <color name="text_primary">#FAFAFA</color>
+    <color name="text_secondary">#A1A1A6</color>
+    <color name="divider_color">#22FFFFFF</color>
+    <color name="main_title_textcolor">#FFFAFAFF</color>
+    <color name="main_body_textcolor">#FFB7B7BB</color>
+    <color name="contents_description_textcolor">#FF99999E</color>
+    <color name="medium_emphasis_button_bg">#FF2D2D30</color>
+    <color name="medium_emphasis_button_text">#FFFAFAFF</color>
+    <color name="progress_bar_track_color">#26FCFCFF</color>
+    <color name="caution_icon_color">#fffcfcff</color>
+</resources>
+

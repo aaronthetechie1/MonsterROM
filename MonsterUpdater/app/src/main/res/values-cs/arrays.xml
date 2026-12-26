@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="auto_check_entries">
+        <item>Vypnuto</item>
+        <item>Denně</item>
+        <item>Týdně</item>
+    </string-array>
+</resources>

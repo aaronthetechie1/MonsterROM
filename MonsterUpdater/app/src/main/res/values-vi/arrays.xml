@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="auto_check_entries">
+        <item>Tắt</item>
+        <item>Hàng ngày</item>
+        <item>Hàng tuần</item>
+    </string-array>
+</resources>

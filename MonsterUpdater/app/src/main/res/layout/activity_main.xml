@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?roundedCornerColor"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Full-screen hero container (Check / Up to date / Ready to install) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/hero_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imageview_oneui"
+            android:layout_width="@dimen/information_image_width"
+            android:layout_height="@dimen/information_image_height"
+            android:adjustViewBounds="true"
+            android:alpha="0"
+            android:importantForAccessibility="no"
+            android:maxWidth="@dimen/information_image_width"
+            android:maxHeight="@dimen/information_image_height"
+            android:scaleType="fitCenter"
+            android:scaleX="0"
+            android:scaleY="0"
+            android:src="@drawable/sec_software_update_bg"
+            app:layout_constrainedHeight="true"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.45" />
+
+        <TextView
+            android:id="@+id/tv_information_oneui"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="36dp"
+            android:alpha="0"
+            android:fontFamily="@font/samsungsharpsans_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:textColor="@color/text_primary"
+            android:textSize="40sp"
+            app:layout_constraintBottom_toBottomOf="@id/imageview_oneui"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imageview_oneui" />
+
+        <TextView
+            android:id="@+id/tv_information_body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="36dp"
+            android:layout_marginTop="12dp"
+            android:alpha="0"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_information_oneui" />
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 1-to-1 FotaAgent Update Available / Downloading Layout -->
+    <LinearLayout
+        android:id="@+id/update_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:weightSum="1.0"
+        app:layout_constraintBottom_toTopOf="@id/bottom_button_area"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/hero_card_left"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="64dp"
+            android:layout_weight="0.3"
+            android:visibility="gone"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/hero_image_left"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/software_update_image_square_minor" />
+        </androidx.cardview.widget.CardView>
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/update_scroll"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.0"
+            android:fillViewport="true"
+            android:scrollbarStyle="outsideOverlay">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="16dp">
+
+                <FrameLayout
+                    android:id="@+id/hero_image_top_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/hero_image_top"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/software_update_image_wide_minor" />
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="24dp">
+
+                    <TextView
+                        android:id="@+id/tv_main_oneui"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/samsungsharpsans_bold"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/main_title_textcolor"
+                        android:textSize="30sp" />
+
+                    <TextView
+                        android:id="@+id/update_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="sec"
+                        android:textColor="@color/main_title_textcolor"
+                        android:textFontWeight="600"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/tv_main_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="24dp"
+                        android:textColor="@color/main_body_textcolor"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="sec"
+                        android:text="@string/section_changelog"
+                        android:textColor="@color/main_title_textcolor"
+                        android:textFontWeight="600"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/changelog_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:lineSpacingMultiplier="1.2"
+                        android:textColor="@color/contents_description_textcolor"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="24dp"
+                        android:background="@color/divider_color" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:fontFamily="sec"
+                        android:text="@string/section_update_info"
+                        android:textColor="@color/main_title_textcolor"
+                        android:textFontWeight="600"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/update_meta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:lineSpacingMultiplier="1.2"
+                        android:textColor="@color/main_body_textcolor"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:id="@+id/caution_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="14dp"
+                            android:layout_marginBottom="24dp"
+                            android:background="@color/divider_color" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/fota_ic_caution" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="4dp"
+                                android:fontFamily="sec"
+                                android:text="@string/section_caution"
+                                android:textColor="@color/main_title_textcolor"
+                                android:textFontWeight="600"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/caution_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="10dp"
+                            android:fontFamily="sec"
+                            android:textColor="@color/main_body_textcolor"
+                            android:textFontWeight="400"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+
+
+    <View
+        android:id="@+id/gradation_view"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="@drawable/edge_dark_gradation"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Native SESL FloatingToolbarLayout over Hero/Update content -->
+    <com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout
+        android:id="@+id/floating_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:seslShowToolbarItemBackground="true">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/transparent"
+            app:title="" />
+    </com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout>
+
+    <!-- Bottom Progress + Samsung Pill Button Area (matching FotaAgent progress_bar_content + buttons_content) -->
+    <LinearLayout
+        android:id="@+id/bottom_button_area"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="@dimen/button_bottom_padding"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:id="@+id/progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/download_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                android:max="1000"
+                android:progressDrawable="@drawable/bg_progress_horizontal" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/progress_label"
+                    android:layout_width="0dp"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:textColor="@color/main_body_textcolor"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toStartOf="@id/progress_percent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/progress_percent"
+                    android:fontFeatureSettings="tnum"
+                    android:maxLines="1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:textColor="@color/main_body_textcolor"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_secondary"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="@string/btn_delete"
+            android:textColor="@color/samsung_blue"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/buttons_two_row"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:measureWithLargestChild="true"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btn_later"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/horizontal_margin_between_buttons"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_medium_button"
+                android:fontFamily="sec"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:stateListAnimator="?seslSmallTouchAnimator"
+                android:text="@string/btn_later"
+                android:textAllCaps="false"
+                android:textColor="@color/medium_emphasis_button_text"
+                android:textFontWeight="600"
+                android:textSize="17sp" />
+
+            <Button
+                android:id="@+id/btn_download_now"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pill_button"
+                app:backgroundTint="@null"
+                android:fontFamily="sec"
+                android:minHeight="52dp"
+                android:paddingHorizontal="16dp"
+                android:stateListAnimator="?seslSmallTouchAnimator"
+                android:text="@string/btn_download"
+                android:textAllCaps="false"
+                android:textColor="#FFFAFAFF"
+                android:textFontWeight="600"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/single_button_frame"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/btn_primary"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:alpha="0"
+                android:background="@drawable/bg_pill_button"
+                app:backgroundTint="@null"
+                android:fontFamily="sec"
+                android:minHeight="52dp"
+                android:paddingHorizontal="24dp"
+                android:stateListAnimator="?seslSmallTouchAnimator"
+                android:text="@string/btn_check"
+                android:textAllCaps="false"
+                android:textColor="#FFFAFAFF"
+                android:textFontWeight="600"
+                android:textSize="17sp" />
+
+            <ProgressBar
+                android:id="@+id/progress_circle"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="#FFFFFF"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

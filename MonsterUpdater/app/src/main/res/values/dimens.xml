@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="button_bottom_padding">20dp</dimen>
+    <dimen name="button_min_width_ratio">0.6</dimen>
+    <dimen name="button_max_width_ratio">0.75</dimen>
+    <dimen name="horizontal_margin_between_buttons">10dp</dimen>
+    <dimen name="spacing_horizontal_large">24dp</dimen>
+    <dimen name="spacing_horizontal_small">10dp</dimen>
+    <dimen name="information_image_width">320dp</dimen>
+    <dimen name="information_image_height">380dp</dimen>
+</resources>

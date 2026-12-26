@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_cat_sim">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="sim_enabled"
+            android:title="@string/pref_sim_enabled" />
+        <EditTextPreference
+            android:defaultValue="o1s"
+            android:key="sim_device"
+            android:title="@string/pref_sim_device"
+            app:useSimpleSummaryProvider="true" />
+        <EditTextPreference
+            android:defaultValue="9.6.0-b11cfe87"
+            android:key="sim_latest"
+            android:title="@string/pref_sim_latest"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:key="debug_download_ui_test"
+            android:summary="@string/pref_debug_download_ui_test_summary"
+            android:title="@string/pref_debug_download_ui_test" />
+        <Preference
+            android:key="debug_recovery_reboot_test"
+            android:summary="@string/pref_debug_recovery_reboot_test_summary"
+            android:title="@string/pref_debug_recovery_reboot_test" />
+        <Preference
+            android:key="debug_hide_menu"
+            android:summary="@string/pref_debug_hide_menu_summary"
+            android:title="@string/pref_debug_hide_menu" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

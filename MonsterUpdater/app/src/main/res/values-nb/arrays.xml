@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="auto_check_entries">
+        <item>Av</item>
+        <item>Daglig</item>
+        <item>Ukentlig</item>
+    </string-array>
+</resources>

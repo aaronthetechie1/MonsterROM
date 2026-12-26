@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="@string/pref_cat_source">
+        <EditTextPreference
+            android:key="json_url"
+            android:title="@string/pref_json_url"
+            android:widgetLayout="@layout/preference_info_tip"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/pref_cat_download">
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="download_over_wifi"
+            android:title="@string/pref_wifi_only" />
+        <ListPreference
+            android:defaultValue="1"
+            android:entries="@array/auto_check_entries"
+            android:entryValues="@array/auto_check_values"
+            android:key="update_check_interval"
+            android:title="@string/pref_auto_check"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory>
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="show_app_on_app_screen"
+            android:title="@string/pref_show_app_icon" />
+        <Preference
+            android:fragment="com.monsterrom.updater.ui.SettingsActivity$DebugPreferenceFragment"
+            android:key="open_debug_settings"
+            android:summary="@string/pref_cat_sim"
+            android:title="@string/pref_cat_debug" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

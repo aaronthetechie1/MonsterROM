@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_update_channel"
+        android:icon="@drawable/ic_oui_labs_outline"
+        android:title="@string/menu_update_channel"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_last_update"
+        android:title="@string/menu_last_update"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_software_info"
+        android:title="@string/menu_software_info"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_local_update"
+        android:title="@string/menu_local_update"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_settings"
+        android:title="@string/menu_settings"
+        app:showAsAction="never" />
+</menu>

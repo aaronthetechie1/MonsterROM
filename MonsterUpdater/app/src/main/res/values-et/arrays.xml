@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="auto_check_entries">
+        <item>Väljas</item>
+        <item>Iga päev</item>
+        <item>Iga nädal</item>
+    </string-array>
+</resources>

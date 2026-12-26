@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="auto_check_entries">
+        <item>Išjungta</item>
+        <item>Kasdien</item>
+        <item>Kas savaitę</item>
+    </string-array>
+</resources>
