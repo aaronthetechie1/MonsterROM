@@ -30,6 +30,14 @@ while IFS= read -r f; do
     fi
 done < <(find "$MODPATH/SecSettings.apk" -type f)
 
+# Refresh About MonsterROM contributor icons from GitHub (cached via HTTP ETag)
+if [ -f "$MODPATH/update_credit_icons.sh" ]; then
+    LOG "- Checking GitHub avatars for About MonsterROM credits"
+    bash "$MODPATH/update_credit_icons.sh" \
+        "$OUT_DIR/credit_icons" \
+        "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/res/drawable-nodpi" || true
+fi
+
 # Expose the renderer toggle on devices that do not default to Vulkan.
 if [[ "$(GET_PROP "ro.hwui.use_vulkan")" != "true" ]]; then
     SET_PROP "system" "persist.sys.unica.vulkan" "false"
