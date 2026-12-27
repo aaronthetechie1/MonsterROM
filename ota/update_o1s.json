@@ -1,15 +1,15 @@
 {
-  "rom_name": "MonsterROM 9.6.1",
+  "rom_name": "MonsterROM 9.6.2",
   "rom_device": "o1s",
   "updates": [
     {
-      "zip_name": "MonsterROM_9.6.0-537d567d-dirty-9.6.1-3f0520926-dirty-sign.zip",
-      "rom_version": "9.6.1-3f0520926-dirty",
-      "rom_date": "December 23, 2026",
-      "file_size": "1.00 GB",
-      "download_url": "https://downloads.sourceforge.net/project/monsterrom/o1s/MonsterROM_9.6.0-537d567d-dirty-9.6.1-3f0520926-dirty-sign.zip",
-      "sha256": "d2d6a1d57f12a34ede8dfa9295b195fd33a076105175c375fde2204250db27ff",
-      "changelog_md": "- Rebase system base to Galaxy S26 One UI 9.5 (SM-S942B ZZLC, Android 17 QPR2)\n- Update FloppyKernel 5.10 with Mali r54p1, KernelSU-Next, SUSFS, and disable TE_HW_SKIP_1 in 60HS mode on o1s (fixes flickering)\n- Preserve boot.img os_version/os_patch_level (16.0.0 / 2025-11) for seamless encrypted OTA upgrades\n- Update MonsterROM Settings, KnoxPatch, MonsterUpdater, and SetupWizard\n- Fix Smart View / Flip Cover, Document Scanner crashes, vibrator amplitude, and stock S21 wallpaper"
+      "zip_name": "MonsterROM_9.6.1-3f0520926-dirty-9.6.2-41197ee66-sign.zip",
+      "rom_version": "9.6.2-41197ee66",
+      "rom_date": "December 27, 2026",
+      "file_size": "267.82 MB",
+      "download_url": "https://downloads.sourceforge.net/project/monsterrom/o1s/MonsterROM_9.6.1-3f0520926-dirty-9.6.2-41197ee66-sign.zip",
+      "sha256": "a29e095e83eeb5fc853da0f2abf01b7c1b185769f5362dce7e9c0cbab7d61889",
+      "changelog_md": "- Update FloppyKernel 5.10 to latest upstream (sensorhub/GPS suspend fixes, fake uname 5.15.216, task & UID accounting, regenerated defconfig)\n- Fix selfie post-processing hang/crash (use stock FaceRestoration wrapper and settings)\n- Add HIDL 1.5 radio fixes for CellInfo and signal strength reporting criteria\n- Restore Portrait mode ImageSegmenter library, SoundAlive AlbumArt library, SDK 37 HFR runes, and DeKnox patches\n- Restore Hide developer status and launcher animation selector in MonsterROM Settings; fix live blur and Headline reboot dialogs\n- Add Headline Now Bar toggle and dynamic status bar sizing; update S942B debloat and SEPolicy lookups\n- Install MonsterUpdater as preloaded user app for One UI 9 notification icon styling (updated to v1.1.18 with SESL 9.5 highlights, pause/resume, and full localisations)\n- Complete translations across all 32 locales in MonsterROM Settings and add credits for thatjoshguy with automatic GitHub avatar refresh"
     }
   ]
 }
