@@ -535,6 +535,10 @@ if [[ "$TARGET_CAMERA_CONFIG_VENDOR_LIB_INFO" == *"super_night.mpi.v2"* ]]; then
             SET_METADATA "system" "system/lib64/$lib" 0 0 644 "u:object_r:system_lib_file:s0"
         fi
     done
+    if [ -f "$WORK_DIR/system/system/lib64/libAIQSolution_MPI.camera.samsung.so" ] && \
+            ! grep -qx "libAIQSolution_MPI.camera.samsung.so" "$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt" 2> /dev/null; then
+        EVAL "echo \"libAIQSolution_MPI.camera.samsung.so\" >> \"$WORK_DIR/system/system/etc/public.libraries-camera.samsung.txt\""
+    fi
 fi
 
 # Replace ARMv8.4 FEAT_LRCPC2 stlur* instructions with ARMv8.0 stur* for ARMv8.2 targets
