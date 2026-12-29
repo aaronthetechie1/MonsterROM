@@ -1,0 +1,4 @@
+# Restart Exynos EDEN runtime whenever the camera provider HAL restarts
+# so leaked NPU sessions (/dev/vertex10 / npu_run_wlock) cannot block Deep Sleep.
+on property:init.svc.sec-camera-provider-4-0=restarting
+    restart eden_runtime
